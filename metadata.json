@@ -1,0 +1,6 @@
+{
+  "name": "Viya Electric",
+  "description": "Viya Electric Private Limited — Devoted to Renewable Energy. Explore Viya EV Charging Solutions and Viya Solar Solutions across India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

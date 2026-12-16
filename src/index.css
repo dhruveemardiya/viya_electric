@@ -1,0 +1,834 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --viya-bg: #f3f8fd;
+  --viya-bg-secondary: #eaf3fcad;
+  --viya-bg-section: #e5f0fa9e;
+  --viya-card: #ffffffad;
+  --viya-card-elevated: #ffffffc7;
+  --viya-primary: #176ead;
+  --viya-accent: #3199d5;
+  --viya-heading: #153a59;
+  --viya-body: #405b73;
+  --viya-muted: #587590;
+  --viya-border: #bad6eeb8;
+  --viya-header-bg: #f4faff8f;
+  --viya-shadow: 0 12px 32px -12px #153a5924, inset 0 1px 0 #ffffffd9;
+  --viya-shadow-hover: 0 22px 46px -14px #176ead3d, inset 0 1px 0 #fffffff2;
+  color-scheme: light;
+}
+
+.dark {
+  --viya-bg: #152b43;
+  --viya-bg-secondary: #1b35529e;
+  --viya-bg-section: #203d5c8f;
+  --viya-card: #2949678f;
+  --viya-card-elevated: #314f70ad;
+  --viya-primary: #3b9be0;
+  --viya-accent: #55b5f2;
+  --viya-heading: #f2f7fc;
+  --viya-body: #d6e4f2;
+  --viya-muted: #afc4d9;
+  --viya-border: #93c5fd3d;
+  --viya-header-bg: #1023398a;
+  --viya-shadow: 0 14px 36px -12px #050e1a85, inset 0 1px 0 #bae6fd2e;
+  --viya-shadow-hover: 0 24px 48px -14px #050e1ab8, inset 0 1px 0 #bae6fd47;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--viya-bg);
+  color: var(--viya-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-tech {
+  font-variant-numeric: tabular-nums;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.viya-surface {
+  color: var(--viya-body);
+  background-color: transparent;
+}
+
+.viya-glass-header {
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+}
+
+.viya-surface-secondary {
+  background-color: var(--viya-bg-secondary);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+.viya-surface-section {
+  background-color: var(--viya-bg-section);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+
+.viya-card {
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--viya-border);
+  box-shadow: var(--viya-shadow);
+  background: linear-gradient(135deg, #ffffffbd, #eaf3fc8f);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.dark .viya-card {
+  background: linear-gradient(135deg, #2949679e, #1b355275);
+}
+
+.viya-card:hover {
+  box-shadow: var(--viya-shadow-hover);
+}
+
+.viya-card-elevated {
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid var(--viya-border);
+  box-shadow: var(--viya-shadow);
+  background: linear-gradient(135deg, #ffffffd6, #eaf3fcad);
+}
+
+.dark .viya-card-elevated {
+  background: linear-gradient(135deg, #314f70b8, #1b35528f);
+}
+
+.viya-heading {
+  color: var(--viya-heading);
+}
+
+.viya-body {
+  color: var(--viya-body);
+}
+
+.viya-muted {
+  color: var(--viya-muted);
+}
+
+.viya-border {
+  border-color: var(--viya-border);
+}
+
+.viya-primary-text {
+  color: var(--viya-primary);
+}
+
+.viya-accent-text {
+  color: var(--viya-accent);
+}
+
+.viya-btn-primary {
+  color: #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, #176ead, #3199d5);
+  border: 1px solid #ffffff47;
+  transition: filter 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
+  box-shadow: 0 8px 22px -6px #176ead6b, inset 0 1px #ffffff59;
+}
+
+.viya-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -8px #176ead8c, inset 0 1px #ffffff73;
+}
+
+.viya-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.viya-btn-outline {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--viya-primary);
+  border: 1px solid var(--viya-primary);
+  background-color: #ffffff73;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
+  box-shadow: inset 0 1px #ffffffa6;
+}
+
+.dark .viya-btn-outline {
+  background-color: #2949676b;
+  box-shadow: inset 0 1px #bae6fd2e;
+}
+
+.viya-btn-outline:hover {
+  background-color: var(--viya-primary);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.viya-btn-outline:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.dark .viya-logo-blue-adapt {
+  filter: brightness(0) invert() opacity(0.95);
+}
+
+.dark .viya-logo-ev-adapt {
+  filter: brightness(1.18) saturate(1.1);
+}
+
+@keyframes viya-ev-marquee {
+  0% {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(-50%);
+  }
+}
+
+.viya-ev-marquee-track {
+  will-change: transform;
+  width: max-content;
+  animation: 32s linear infinite viya-ev-marquee;
+  display: flex;
+}
+
+.viya-ev-marquee-viewport:hover .viya-ev-marquee-track,
+.viya-ev-marquee-viewport:focus-within .viya-ev-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes viya-header-shimmer {
+  0% {
+    transform: translate(-135%) skew(-20deg);
+  }
+  55%,
+  to {
+    transform: translate(240%) skew(-20deg);
+  }
+}
+
+.viya-header-shimmer {
+  will-change: transform;
+  animation: 3.2s cubic-bezier(0.25, 0.8, 0.25, 1) infinite viya-header-shimmer;
+}
+
+@keyframes viya-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.viya-active-gradient-ev {
+  background-image: linear-gradient(115deg, #0f5793 0%, #176ead 38%, #00a86b 72%, #176ead 100%);
+  background-size: 220% 220%;
+  animation: 6s ease-in-out infinite viya-gradient-flow;
+}
+
+.viya-active-gradient-solar {
+  background-image: linear-gradient(115deg, #13548e 0%, #1d7fc2 34%, #e5930b 72%, #f59e0b 100%);
+  background-size: 220% 220%;
+  animation: 6s ease-in-out infinite viya-gradient-flow;
+}
+
+[data-viya-division="solar"] {
+  --viya-bg: #fff9ee;
+  --viya-bg-secondary: #f7f0e3;
+  --viya-bg-section: #fff3d9;
+  --viya-card: #fff;
+  --viya-card-elevated: #fffaf0;
+  --viya-primary: #b8862d;
+  --viya-accent: #d9a441;
+  --viya-heading: #34352f;
+  --viya-body: #34352f;
+  --viya-muted: #777365;
+  --viya-border: #e9dfc9;
+  --viya-header-bg: #fffaf0e6;
+  --viya-shadow: 0 12px 32px -12px #b48c4424, inset 0 1px 0 #ffffffeb;
+  --viya-shadow-hover: 0 22px 46px -14px #d9a4413d, inset 0 1px 0 #fff;
+  color: var(--viya-body);
+  background-color: #fff9ee;
+  background-image: radial-gradient(circle at 14% 12%, #f3d18b3d, #0000 44%),
+    radial-gradient(circle at 86% 24%, #e8c77a33, #0000 46%),
+    radial-gradient(circle at 50% 88%, #a8b89a24, #0000 50%);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dark [data-viya-division="solar"] {
+  --viya-bg: #263b50;
+  --viya-bg-secondary: #304b62;
+  --viya-bg-section: #354f63;
+  --viya-card: #3b5569;
+  --viya-card-elevated: #435d70;
+  --viya-primary: #e8c77a;
+  --viya-accent: #f3d18b;
+  --viya-heading: #fff8e8;
+  --viya-body: #fff3d9;
+  --viya-muted: #e1d9c8;
+  --viya-border: #637487;
+  --viya-header-bg: #263b50e6;
+  --viya-shadow: 0 14px 36px -12px #1422306b, inset 0 1px 0 #fff3d924;
+  --viya-shadow-hover: 0 22px 48px -14px #e8c77a3d, inset 0 1px 0 #fff3d93d;
+  background-color: #263b50;
+  background-image: radial-gradient(circle at 16% 14%, #e8c77a24, #0000 44%),
+    radial-gradient(circle at 84% 26%, #f3d18b1f, #0000 46%),
+    radial-gradient(circle at 50% 88%, #304b628c, #0000 52%);
+}
+
+[data-viya-division="solar"] .viya-card {
+  background: linear-gradient(135deg, #fffffff5, #fffaf0e0);
+}
+
+.dark [data-viya-division="solar"] .viya-card {
+  background: linear-gradient(135deg, #435d70e0, #3b5569d1);
+}
+
+[data-viya-division="solar"] .viya-card-elevated {
+  background: linear-gradient(135deg, #fff, #fffaf0);
+}
+
+.dark [data-viya-division="solar"] .viya-card-elevated {
+  background: linear-gradient(135deg, #435d70, #3b5569);
+}
+
+[data-viya-division="solar"] .viya-btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #26231c;
+  background-color: #e8c77a;
+  background-image: linear-gradient(110deg, #f3d18b 0%, #e8c77a 36%, #d9a441 68%, #f5d896 100%);
+  background-size: 210% 100%;
+  background-position: 0% 50%;
+  border: 1px solid #c99432a6;
+  box-shadow: 0 10px 26px -8px rgba(217, 164, 65, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition:
+    background-position 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease;
+}
+
+[data-viya-division="solar"] .viya-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 252, 240, 0.48) 50%, transparent 78%);
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-viya-division="solar"] .viya-btn-primary > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-viya-division="solar"] .viya-btn-primary:hover {
+  filter: none;
+  background-position: 100% 50%;
+  border-color: #b88224;
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 16px 34px -8px rgba(217, 164, 65, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+[data-viya-division="solar"] .viya-btn-primary:hover::before {
+  transform: translateX(135%) skewX(-18deg);
+}
+
+[data-viya-division="solar"] .viya-btn-primary:active {
+  transform: translateY(0) scale(0.975);
+  box-shadow: 0 6px 16px -6px rgba(184, 134, 45, 0.5), inset 0 1px 2px rgba(143, 100, 29, 0.22);
+}
+
+.dark [data-viya-division="solar"] .viya-btn-primary {
+  color: #242119;
+  background-color: #e8c77a;
+  background-image: linear-gradient(110deg, #f8deb0 0%, #f3d18b 36%, #e3b454 68%, #f8deb0 100%);
+  border: 1px solid rgba(255, 243, 217, 0.55);
+  box-shadow: 0 12px 28px -8px rgba(232, 199, 122, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.dark [data-viya-division="solar"] .viya-btn-primary:hover {
+  border-color: rgba(255, 248, 232, 0.85);
+  box-shadow: 0 18px 36px -8px rgba(243, 209, 139, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-viya-division="solar"] .viya-btn-outline {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #7a5212;
+  background-color: rgba(255, 250, 240, 0.88);
+  border: 1.5px solid #d9ad59;
+  box-shadow: 0 6px 18px -8px rgba(180, 140, 68, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  transition:
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease;
+}
+
+[data-viya-division="solar"] .viya-btn-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, #f3d18b 0%, #e8c77a 52%, #d9a441 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-viya-division="solar"] .viya-btn-outline > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dark [data-viya-division="solar"] .viya-btn-outline {
+  color: #fff3d9;
+  background-color: rgba(59, 85, 105, 0.78);
+  border-color: rgba(232, 199, 122, 0.78);
+  box-shadow: 0 8px 20px -10px rgba(16, 28, 42, 0.55), inset 0 1px 0 rgba(255, 243, 217, 0.16);
+}
+
+.dark [data-viya-division="solar"] .viya-btn-outline::before {
+  background: linear-gradient(110deg, #f6daa0 0%, #e8c77a 55%, #d9a441 100%);
+}
+
+[data-viya-division="solar"] .viya-btn-outline:hover {
+  color: #242119;
+  background-color: rgba(255, 250, 240, 0.96);
+  border-color: #c99432;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(217, 164, 65, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+[data-viya-division="solar"] .viya-btn-outline:hover::before {
+  transform: scaleX(1);
+}
+
+.dark [data-viya-division="solar"] .viya-btn-outline:hover {
+  color: #242119;
+  background-color: rgba(59, 85, 105, 0.9);
+  border-color: #f3d18b;
+  box-shadow: 0 14px 30px -10px rgba(232, 199, 122, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+[data-viya-division="solar"] .viya-btn-outline:active {
+  transform: translateY(0) scale(0.975);
+}
+
+[data-viya-division="solar"] .viya-solar-btn-subtle {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #34352f;
+  background-color: rgba(255, 253, 247, 0.92);
+  border: 1px solid #e2d3b3;
+  box-shadow: 0 4px 12px -6px rgba(180, 140, 68, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-viya-division="solar"] .viya-solar-btn-subtle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, #fff5dc 0%, #fce8bc 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-viya-division="solar"] .viya-solar-btn-subtle > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dark [data-viya-division="solar"] .viya-solar-btn-subtle {
+  color: #fff8e8;
+  background-color: rgba(53, 79, 99, 0.88);
+  border-color: #637487;
+  box-shadow: 0 6px 16px -8px rgba(12, 22, 34, 0.45), inset 0 1px 0 rgba(255, 243, 217, 0.14);
+}
+
+.dark [data-viya-division="solar"] .viya-solar-btn-subtle::before {
+  background: linear-gradient(110deg, rgba(232, 199, 122, 0.24) 0%, rgba(243, 209, 139, 0.16) 100%);
+}
+
+[data-viya-division="solar"] .viya-solar-btn-subtle:hover {
+  border-color: #d9a441;
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 22px -8px rgba(217, 164, 65, 0.32);
+}
+
+[data-viya-division="solar"] .viya-solar-btn-subtle:hover::before {
+  transform: scaleX(1);
+}
+
+.dark [data-viya-division="solar"] .viya-solar-btn-subtle:hover {
+  border-color: #e8c77a;
+  color: #fff8e8;
+  box-shadow: 0 10px 24px -8px rgba(232, 199, 122, 0.28);
+}
+
+[data-viya-division="solar"] .viya-solar-btn-subtle:active {
+  transform: translateY(0) scale(0.975);
+}
+
+[data-viya-division="solar"] .viya-solar-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 3px;
+  transition:
+    color 0.25s ease,
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-viya-division="solar"] .viya-solar-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #d9a441 0%, #e8c77a 55%, #87976a 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+[data-viya-division="solar"] .viya-solar-link:hover::after,
+[data-viya-division="solar"] .viya-solar-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+[data-viya-division="solar"] .viya-solar-link:active {
+  transform: scale(0.98);
+}
+
+[data-viya-division="solar"] .viya-solar-icon-btn {
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-viya-division="solar"] .viya-solar-icon-btn:hover {
+  transform: translateY(-1.5px) scale(1.05);
+  box-shadow: 0 10px 22px -8px rgba(217, 164, 65, 0.4);
+}
+
+[data-viya-division="solar"] .viya-solar-icon-btn:active {
+  transform: translateY(0) scale(0.94);
+}
+
+[data-viya-division="ev"] {
+  --viya-bg: #f4faff;
+  --viya-bg-secondary: #ecf8f3;
+  --viya-bg-section: #e6f4fe;
+  --viya-card: #fff;
+  --viya-card-elevated: #f8fcff;
+  --viya-primary: #176ead;
+  --viya-accent: #00a859;
+  --viya-heading: #0f375c;
+  --viya-body: #334b5e;
+  --viya-muted: #5c7487;
+  --viya-border: #c7e3de;
+  --viya-header-bg: #f4faffe6;
+  --viya-shadow: 0 12px 32px -12px #0f579324, inset 0 1px 0 #ffffffeb;
+  --viya-shadow-hover: 0 22px 46px -14px #00a85938, inset 0 1px 0 #fff;
+  color: var(--viya-body);
+  background-color: #f4faff;
+  background-image: radial-gradient(circle at 14% 14%, #176ead1f, #0000 44%),
+    radial-gradient(circle at 86% 24%, #00a8591c, #0000 46%),
+    radial-gradient(circle at 50% 88%, #38a9e817, #0000 50%);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dark [data-viya-division="ev"] {
+  --viya-bg: #1b344d;
+  --viya-bg-secondary: #22415e;
+  --viya-bg-section: #274a69;
+  --viya-card: #2b4e6e;
+  --viya-card-elevated: #335a7c;
+  --viya-primary: #3ba3e8;
+  --viya-accent: #1fd17a;
+  --viya-heading: #f4faff;
+  --viya-body: #dce9f5;
+  --viya-muted: #adc2d6;
+  --viya-border: #4a6d8c;
+  --viya-header-bg: #1b344de6;
+  --viya-shadow: 0 14px 36px -12px #0c1a2a70, inset 0 1px 0 #ffffff1f;
+  --viya-shadow-hover: 0 22px 48px -14px #1fd17a38, inset 0 1px 0 #ffffff38;
+  background-color: #1b344d;
+  background-image: radial-gradient(circle at 14% 14%, #3ba3e829, #0000 44%),
+    radial-gradient(circle at 86% 24%, #1fd17a21, #0000 46%),
+    radial-gradient(circle at 50% 88%, #22415e8c, #0000 52%);
+}
+
+[data-viya-division="ev"] .viya-card {
+  background: linear-gradient(135deg, #fffffff5, #ecf8f3b8);
+}
+
+.dark [data-viya-division="ev"] .viya-card {
+  background: linear-gradient(135deg, #335a7ce0, #2b4e6ed6);
+}
+
+[data-viya-division="ev"] .viya-card-elevated {
+  background: linear-gradient(135deg, #fff, #f4faff);
+}
+
+.dark [data-viya-division="ev"] .viya-card-elevated {
+  background: linear-gradient(135deg, #335a7c, #2b4e6e);
+}
+
+[data-viya-division="ev"] .viya-btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #0f5793, #176ead 55%, #00a859);
+  border: 1px solid #ffffff4d;
+  box-shadow: 0 10px 24px -8px #0f57936b, inset 0 1px #ffffff59;
+}
+
+.dark [data-viya-division="ev"] .viya-btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #176ead, #2b92d6 55%, #00a859);
+  border: 1px solid #ffffff47;
+  box-shadow: 0 10px 24px -8px #00a85952, inset 0 1px #ffffff59;
+}
+
+[data-viya-division="ev"] .viya-btn-outline {
+  color: #008a48;
+  background-color: #ffffffc7;
+  border-color: #00a859;
+}
+
+.dark [data-viya-division="ev"] .viya-btn-outline {
+  color: #c9f7df;
+  background-color: #2b4e6eb3;
+  border-color: #1fd17a;
+}
+
+[data-viya-division="ev"] .viya-btn-outline:hover {
+  color: #fff;
+  background-color: #00a859;
+}
+
+.dark [data-viya-division="ev"] .viya-btn-outline:hover {
+  color: #0f293d;
+  background-color: #1fd17a;
+}
+
+[data-viya-division="portal"] {
+  --viya-bg: #fcfdfd;
+  --viya-bg-secondary: #f4f9f9;
+  --viya-bg-section: #fff8ec;
+  --viya-card: #fff;
+  --viya-card-elevated: #fffcf6;
+  --viya-primary: #176ead;
+  --viya-accent: #789941;
+  --viya-heading: #0f375c;
+  --viya-body: #334b5e;
+  --viya-muted: #5f7382;
+  --viya-border: #d8e6e4;
+  --viya-header-bg: #fcfdfde6;
+  --viya-shadow: 0 12px 32px -12px #0f375c1f, inset 0 1px 0 #fffffff0;
+  --viya-shadow-hover: 0 22px 46px -14px #176ead38, inset 0 1px 0 #fff;
+  color: var(--viya-body);
+  background-color: #fcfdfd;
+  background-image: radial-gradient(circle at 12% 14%, #176ead1a, #0000 44%),
+    radial-gradient(circle at 86% 18%, #e8c77a2e, #0000 44%),
+    radial-gradient(circle at 52% 86%, #00a85914, #0000 48%);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dark [data-viya-division="portal"] {
+  --viya-bg: #1d354e;
+  --viya-bg-secondary: #24405d;
+  --viya-bg-section: #2b4968;
+  --viya-card: #2e4e6e;
+  --viya-card-elevated: #36597b;
+  --viya-primary: #4bb2f0;
+  --viya-accent: #95bd5a;
+  --viya-heading: #f7fafc;
+  --viya-body: #dce8f4;
+  --viya-muted: #b2c4d6;
+  --viya-border: #4d6c8a;
+  --viya-header-bg: #1d354ee6;
+  --viya-shadow: 0 14px 36px -12px #0c1a2a6b, inset 0 1px 0 #ffffff1f;
+  --viya-shadow-hover: 0 22px 48px -14px #4bb2f038, inset 0 1px 0 #fff3;
+  background-color: #1d354e;
+  background-image: radial-gradient(circle at 14% 16%, #3ba3e829, #0000 44%),
+    radial-gradient(circle at 86% 20%, #e8c77a21, #0000 44%),
+    radial-gradient(circle at 50% 88%, #1fd17a1a, #0000 48%);
+}
+
+[data-viya-division="portal"] .viya-card {
+  background: linear-gradient(135deg, #fffffff5, #f4f9f9e0);
+}
+
+.dark [data-viya-division="portal"] .viya-card {
+  background: linear-gradient(135deg, #36597be6, #2e4e6ed9);
+}
+
+[data-viya-division="portal"] .viya-btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #0f5793, #176ead 55%, #00a859);
+  border: 1px solid #ffffff4d;
+  box-shadow: 0 10px 24px -8px #0f579366, inset 0 1px #ffffff59;
+}
+
+@keyframes viya-value-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes viya-value-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes viya-value-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes viya-value-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes viya-value-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  65%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.viya-value-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: viya-value-orbit 24s linear infinite;
+}
+
+.viya-value-orbit-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: viya-value-orbit-reverse 28s linear infinite;
+}
+
+.viya-value-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: viya-value-pulse 4.2s ease-in-out infinite;
+}
+
+.viya-value-float {
+  animation: viya-value-float 4.8s ease-in-out infinite;
+}
+
+.viya-value-sheen {
+  will-change: transform, opacity;
+  animation: viya-value-sheen 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+:focus-visible {
+  outline: 2px solid var(--viya-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  :before,
+  :after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .viya-ev-marquee-track,
+  .viya-header-shimmer,
+  .viya-active-gradient-ev,
+  .viya-active-gradient-solar,
+  .viya-value-orbit,
+  .viya-value-orbit-reverse,
+  .viya-value-pulse,
+  .viya-value-float,
+  .viya-value-sheen {
+    animation: none;
+  }
+  [data-viya-division="solar"] .viya-btn-primary::before,
+  [data-viya-division="solar"] .viya-btn-outline::before,
+  [data-viya-division="solar"] .viya-solar-btn-subtle::before,
+  [data-viya-division="solar"] .viya-solar-link::after {
+    transition: none;
+  }
+  [data-viya-division="solar"] .viya-btn-primary:hover,
+  [data-viya-division="solar"] .viya-btn-outline:hover,
+  [data-viya-division="solar"] .viya-solar-btn-subtle:hover,
+  [data-viya-division="solar"] .viya-solar-icon-btn:hover {
+    transform: none;
+  }
+}
