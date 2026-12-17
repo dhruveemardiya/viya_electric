@@ -1,14 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Briefcase } from 'lucide-react';
+import { ArrowRight, Briefcase, Calendar, Clock, MapPin } from 'lucide-react';
 import { SOLAR_CAREER_JOBS, SolarCareerJob } from '../../data/solarData';
 import { SafeImage } from '../../components/SafeImage';
 import { ClipReveal, VIYA_EASE } from '../../components/MotionPrimitives';
-import {
-  NormalizedVacancy,
-  VacancyDialog,
-  VacancyOpeningCard,
-} from '../../components/VacancyDialog';
+import { NormalizedVacancy, VacancyDialog } from '../../components/VacancyDialog';
 
 function mapSolarJobToVacancy(job: SolarCareerJob): NormalizedVacancy {
   const rawExperience = job.experienceDetails[0] || '';
@@ -39,7 +35,7 @@ function mapSolarJobToVacancy(job: SolarCareerJob): NormalizedVacancy {
 }
 
 export function SolarCareer() {
-  const prefersReduced = !!useReducedMotion();
+  const reducedMotion = !!useReducedMotion();
   const [selectedJob, setSelectedJob] = useState<NormalizedVacancy | null>(null);
 
   const vacancies = useMemo(() => SOLAR_CAREER_JOBS.map(mapSolarJobToVacancy), []);
@@ -55,7 +51,7 @@ export function SolarCareer() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/95 via-[#FFFAF0]/86 to-[#FFF3D9]/50 dark:from-[#263B50]/92 dark:via-[#304B62]/82 dark:to-[#263B50]/55" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: VIYA_EASE }}
           >
@@ -97,16 +93,68 @@ export function SolarCareer() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+          <div className="divide-y divide-[#E9DFC9] dark:divide-[#637487]">
             {vacancies.map((vacancy, idx) => (
-              <VacancyOpeningCard
+              <motion.article
                 key={vacancy.id}
-                vacancy={vacancy}
-                division="solar"
-                index={idx}
-                isSelected={selectedJob?.id === vacancy.id}
-                onSelect={() => setSelectedJob(vacancy)}
-              />
+                initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: VIYA_EASE }}
+                className="group py-8 sm:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+              >
+                <div className="flex items-start gap-5 sm:gap-7 min-w-0 flex-1">
+                  <span className="font-mono-tech text-2xl sm:text-3xl font-extrabold text-[#B8862D]/40 dark:text-[#E8C77A]/45 transition-colors group-hover:text-[#87976A] dark:group-hover:text-[#F3D18B] shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold viya-primary-text">
+                      <span>{vacancy.department}</span>
+                      <span aria-hidden="true" className="opacity-45">
+                        ·
+                      </span>
+                      <span className="viya-muted font-medium">{vacancy.employmentType}</span>
+                    </div>
+
+                    <h3 className="mt-1.5 font-display text-2xl font-extrabold viya-heading tracking-tight group-hover:text-[var(--viya-primary)] transition-colors">
+                      {vacancy.title}
+                    </h3>
+
+                    <p className="mt-2 max-w-3xl text-sm sm:text-base leading-relaxed viya-body">
+                      {vacancy.description}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs viya-muted">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock className="h-3.5 w-3.5 viya-primary-text shrink-0" />
+                        <span>Exp: {vacancy.experience}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 viya-primary-text shrink-0" />
+                        <span>{vacancy.location}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5 viya-primary-text shrink-0" />
+                        <span>Posted: {vacancy.datePosted}</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="shrink-0 lg:pl-6">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedJob(vacancy)}
+                    aria-haspopup="dialog"
+                    aria-expanded={selectedJob?.id === vacancy.id}
+                    className="group/btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full viya-btn-primary px-6 py-2.5 text-sm font-semibold cursor-pointer whitespace-nowrap"
+                  >
+                    <span>View Vacancy</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                  </button>
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>

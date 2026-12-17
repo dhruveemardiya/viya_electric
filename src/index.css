@@ -84,8 +84,9 @@ body {
   -webkit-backdrop-filter: blur(18px) saturate(165%);
   backdrop-filter: blur(18px) saturate(165%);
   border: 1px solid var(--viya-border);
+  border-radius: 12px;
   box-shadow: var(--viya-shadow);
-  background: linear-gradient(135deg, #ffffffbd, #eaf3fc8f);
+  background: linear-gradient(135deg, #ffffffcf, #eaf3fc9e);
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
     background 0.3s,
@@ -104,8 +105,9 @@ body {
   -webkit-backdrop-filter: blur(22px) saturate(175%);
   backdrop-filter: blur(22px) saturate(175%);
   border: 1px solid var(--viya-border);
+  border-radius: 12px;
   box-shadow: var(--viya-shadow);
-  background: linear-gradient(135deg, #ffffffd6, #eaf3fcad);
+  background: linear-gradient(135deg, #ffffffe0, #eaf3fcb8);
 }
 
 .dark .viya-card-elevated {

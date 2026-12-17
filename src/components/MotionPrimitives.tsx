@@ -230,16 +230,16 @@ export function ImageMaskReveal({
 
   const hiddenClip =
     direction === 'left'
-      ? 'inset(0% 10% 0% 0% round 14px)'
+      ? 'inset(0% 10% 0% 0%)'
       : direction === 'right'
-        ? 'inset(0% 0% 0% 10% round 14px)'
-        : 'inset(7% 0% 0% 0% round 14px)';
+        ? 'inset(0% 0% 0% 10%)'
+        : 'inset(7% 0% 0% 0%)';
 
   return (
     <motion.div
       initial={{ opacity: 0, clipPath: hiddenClip }}
-      animate={immediate ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 14px)' } : undefined}
-      whileInView={immediate ? undefined : { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 14px)' }}
+      animate={immediate ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
+      whileInView={immediate ? undefined : { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
       viewport={immediate ? undefined : { once: true, amount: 0.16 }}
       transition={{ duration: 0.84, delay, ease: VIYA_EASE }}
       className={`overflow-hidden ${className}`}

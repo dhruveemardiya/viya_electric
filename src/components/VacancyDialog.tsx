@@ -65,7 +65,7 @@ export function ViewVacancyButton({
       onClick={onClick}
       aria-haspopup="dialog"
       aria-expanded={isActive}
-      className={`group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+      className={`group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
         isEv
           ? 'min-h-[42px] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] bg-gradient-to-r from-[#0F5793] via-[#176EAD] to-[#00A859] text-white shadow-[0_10px_24px_-8px_rgba(23,110,173,0.52)] hover:shadow-[0_16px_32px_-8px_rgba(23,110,173,0.65)] focus-visible:ring-[#3199D5]'
           : 'min-h-[44px] viya-btn-primary focus-visible:ring-[#D9A441]'
@@ -111,7 +111,7 @@ export function VacancyOpeningCard({
         delay: reducedMotion ? 0 : index * 0.06,
         ease: VIYA_EASE,
       }}
-      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl viya-card p-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-xl viya-card p-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isSelected
           ? 'border-[var(--viya-primary)] ring-2 ring-[var(--viya-primary)]/25 -translate-y-0.5'
           : 'hover:-translate-y-1 hover:border-[var(--viya-primary)]/70'
@@ -328,7 +328,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
             transition={{ duration: reducedMotion ? 0 : 0.34, ease: VIYA_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl sm:rounded-3xl border viya-border bg-[var(--viya-card)] shadow-[0_28px_80px_-16px_rgba(7,20,36,0.48)]"
+            className="relative flex max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] w-full max-w-3xl flex-col overflow-hidden rounded-xl border viya-border bg-[var(--viya-card)] shadow-[0_28px_80px_-16px_rgba(7,20,36,0.48)]"
           >
             <div
               aria-hidden="true"

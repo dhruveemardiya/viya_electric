@@ -284,54 +284,25 @@ function CoreValueCard({
   id: string;
   title: string;
 }) {
-  const cardRef = useRef<HTMLElement>(null);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--val-mx', `${e.clientX - rect.left}px`);
-    el.style.setProperty('--val-my', `${e.clientY - rect.top}px`);
-  };
-
   return (
     <StaggerItem direction="up" className="h-full">
-      <TiltSurface intensity={3.5} className="h-full">
-        <article
-          ref={cardRef}
-          onMouseMove={handleMouseMove}
-          className="group relative flex h-full flex-row items-center gap-3.5 overflow-hidden rounded-2xl border border-[#E6DAC2] dark:border-[#345577] bg-white dark:bg-[#1C3550] p-3 shadow-[0_8px_24px_-14px_rgba(180,140,68,0.16)] dark:shadow-[0_12px_30px_-16px_rgba(4,16,30,0.55)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#D9A441]/80 dark:hover:border-[#E8C77A]/80 hover:shadow-[0_18px_38px_-14px_rgba(217,164,65,0.24)] dark:hover:shadow-[0_18px_38px_-14px_rgba(232,199,122,0.22)] sm:p-3.5"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            style={{
-              background:
-                'radial-gradient(200px circle at var(--val-mx, 50%) var(--val-my, 50%), rgba(232, 199, 122, 0.16), transparent 72%)',
-            }}
+      <article className="group flex h-full items-center gap-4 pb-5 border-b border-[#E6DAC2] dark:border-[#345577]">
+        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-[#D9A441]/45 bg-[#0C1F33] shadow-[0_10px_24px_-10px_rgba(12,31,51,0.55)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
+          <CoreValueVector
+            id={id}
+            className="block h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
           />
+        </div>
 
-          <div className="relative z-10 aspect-[4/3] w-[84px] shrink-0 overflow-hidden rounded-xl border border-[#2B527A]/55 bg-[#0C1F33] shadow-[0_8px_20px_-10px_rgba(12,31,51,0.6)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] sm:w-[92px] xl:w-[96px]">
-            <CoreValueVector
-              id={id}
-              className="block h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-[#F3D18B]/15 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-            />
+        <div className="flex min-w-0 flex-1 flex-col justify-center">
+          <h3 className="font-display text-[15px] font-extrabold leading-snug tracking-tight viya-heading transition-colors duration-200 group-hover:text-[#9A6F21] dark:group-hover:text-[#F3D18B] xl:text-base">
+            {title}
+          </h3>
+          <div className="mt-2 h-[2px] w-12 overflow-hidden rounded-full bg-[#EDE2CC] dark:bg-[#2E4D6E]">
+            <div className="h-full w-full origin-left scale-x-[0.42] bg-gradient-to-r from-[#D9A441] to-[#F3D18B] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
           </div>
-
-          <div className="relative z-10 flex min-w-0 flex-1 flex-col justify-center">
-            <h3 className="font-display text-[15px] font-extrabold leading-snug tracking-tight viya-heading transition-colors duration-200 group-hover:text-[#9A6F21] dark:group-hover:text-[#F3D18B] xl:text-base">
-              {title}
-            </h3>
-            <div className="mt-2 h-[2px] w-12 overflow-hidden rounded-full bg-[#EDE2CC] dark:bg-[#2E4D6E]">
-              <div className="h-full w-full origin-left scale-x-[0.42] bg-gradient-to-r from-[#D9A441] to-[#F3D18B] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
-            </div>
-          </div>
-        </article>
-      </TiltSurface>
+        </div>
+      </article>
     </StaggerItem>
   );
 }
@@ -377,21 +348,27 @@ export function SolarAbout() {
               </ClipReveal>
             </div>
             <div className="flex flex-col lg:col-span-6">
-              <ImageMaskReveal
-                immediate
-                delay={0.08}
-                className="group relative flex-1 min-h-[280px] sm:min-h-[360px] lg:min-h-[400px] rounded-2xl border viya-border bg-[#F7F0E3] dark:bg-[#304B62]"
-              >
-                <ParallaxFrame offset={18} className="h-full w-full">
-                  <SafeImage
-                    src={SOLAR_ABOUT_DATA.heroImage}
-                    alt="Viya Solar Solution monocrystalline photovoltaic installation at sunrise"
-                    loading="eager"
-                    fallbackLabel="Viya Solar Solution Installation"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                  />
-                </ParallaxFrame>
-              </ImageMaskReveal>
+              <div className="relative flex-1">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-tl-[130px] rounded-br-[130px] rounded-tr-[24px] rounded-bl-[24px] border border-[#D9A441]/35 bg-gradient-to-br from-[#F3D18B]/20 to-[#87976A]/18"
+                />
+                <ImageMaskReveal
+                  immediate
+                  delay={0.08}
+                  className="group relative h-full min-h-[280px] sm:min-h-[360px] lg:min-h-[400px] rounded-tl-[130px] rounded-br-[130px] rounded-tr-[24px] rounded-bl-[24px] border viya-border bg-[#F7F0E3] dark:bg-[#304B62] shadow-xl"
+                >
+                  <ParallaxFrame offset={18} className="h-full w-full">
+                    <SafeImage
+                      src={SOLAR_ABOUT_DATA.heroImage}
+                      alt="Viya Solar Solution monocrystalline photovoltaic installation at sunrise"
+                      loading="eager"
+                      fallbackLabel="Viya Solar Solution Installation"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                    />
+                  </ParallaxFrame>
+                </ImageMaskReveal>
+              </div>
             </div>
           </div>
         </div>
@@ -432,27 +409,25 @@ export function SolarAbout() {
         className="border-y viya-border viya-surface-secondary py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-2">
             <DirectionalReveal direction="left" className="h-full">
-              <article className="viya-card group flex h-full flex-col overflow-hidden rounded-2xl">
-                <div className="p-3 pb-0">
-                  <ImageMaskReveal className="aspect-[4/3] w-full rounded-[12px] border viya-border">
-                    <SafeImage
-                      src={SOLAR_ABOUT_DATA.visionImage}
-                      alt="Expansive utility-scale solar farm at golden hour representing Viya Solar vision"
-                      fallbackLabel="Our Vision"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
-                    />
-                  </ImageMaskReveal>
-                </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-8">
+              <article className="group flex h-full flex-col">
+                <ImageMaskReveal className="aspect-[4/3] w-full rounded-t-[160px] rounded-b-[24px] border viya-border shadow-lg">
+                  <SafeImage
+                    src={SOLAR_ABOUT_DATA.visionImage}
+                    alt="Expansive utility-scale solar farm at golden hour representing Viya Solar vision"
+                    fallbackLabel="Our Vision"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                  />
+                </ImageMaskReveal>
+                <div className="flex flex-1 flex-col pt-6">
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-mono-tech text-xs font-semibold viya-primary-text">01.</span>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border viya-border bg-slate-50 text-[#0369A1] transition-colors duration-200 group-hover:border-sky-500/40 dark:bg-[#0B1929] dark:text-sky-300">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border viya-border bg-slate-50 text-[#0369A1] transition-colors duration-200 group-hover:border-sky-500/40 dark:bg-[#0B1929] dark:text-sky-300">
                       <Eye className="h-5 w-5" aria-hidden="true" />
                     </span>
                   </div>
-                  <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight viya-heading sm:text-3xl">
+                  <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight viya-heading sm:text-3xl">
                     {SOLAR_ABOUT_DATA.visionHeading}
                   </h2>
                   <p className="mt-4 text-base leading-[1.7] viya-body">
@@ -463,25 +438,23 @@ export function SolarAbout() {
             </DirectionalReveal>
 
             <DirectionalReveal direction="right" className="h-full">
-              <article className="viya-card group flex h-full flex-col overflow-hidden rounded-2xl">
-                <div className="p-3 pb-0">
-                  <ImageMaskReveal delay={0.08} className="aspect-[4/3] w-full rounded-[12px] border viya-border">
-                    <SafeImage
-                      src={SOLAR_ABOUT_DATA.missionImage}
-                      alt="Solar project engineers inspecting commercial rooftop panels representing Viya Solar mission"
-                      fallbackLabel="Our Mission"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
-                    />
-                  </ImageMaskReveal>
-                </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-8">
+              <article className="group flex h-full flex-col">
+                <ImageMaskReveal delay={0.08} className="aspect-[4/3] w-full rounded-tl-[110px] rounded-br-[110px] rounded-tr-[24px] rounded-bl-[24px] border viya-border shadow-lg">
+                  <SafeImage
+                    src={SOLAR_ABOUT_DATA.missionImage}
+                    alt="Solar project engineers inspecting commercial rooftop panels representing Viya Solar mission"
+                    fallbackLabel="Our Mission"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                  />
+                </ImageMaskReveal>
+                <div className="flex flex-1 flex-col pt-6">
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-mono-tech text-xs font-semibold viya-primary-text">02.</span>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border viya-border bg-slate-50 text-[#0369A1] transition-colors duration-200 group-hover:border-sky-500/40 dark:bg-[#0B1929] dark:text-sky-300">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border viya-border bg-slate-50 text-[#0369A1] transition-colors duration-200 group-hover:border-sky-500/40 dark:bg-[#0B1929] dark:text-sky-300">
                       <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                     </span>
                   </div>
-                  <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight viya-heading sm:text-3xl">
+                  <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight viya-heading sm:text-3xl">
                     {SOLAR_ABOUT_DATA.missionHeading}
                   </h2>
                   <p className="mt-4 text-base leading-[1.7] viya-body">
@@ -505,38 +478,41 @@ export function SolarAbout() {
             </h2>
           </ClipReveal>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2">
             {SOLAR_ABOUT_DATA.capabilities.map((cap, idx) => {
               const IconComp = CAPABILITY_ICONS[cap.id] || Settings;
               return (
                 <DirectionalReveal key={cap.id} direction="scale" delay={idx * 0.06} className="h-full">
-                  <article className="viya-card group flex h-full flex-col overflow-hidden rounded-2xl">
-                    <div className="p-2.5 pb-0">
+                  <article className="group flex h-full flex-col sm:flex-row items-start gap-6 pb-8 border-b border-[#E9DFC9] dark:border-[#637487]">
+                    <div className="relative w-36 h-28 sm:w-40 sm:h-32 shrink-0">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-tl-[44px] rounded-br-[44px] rounded-tr-[12px] rounded-bl-[12px] border border-[#87976A]/45 bg-gradient-to-br from-[#F3D18B]/28 to-[#87976A]/22 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-hover:translate-y-2"
+                      />
                       <ImageMaskReveal
                         delay={idx * 0.05}
-                        className="h-32 sm:h-36 w-full rounded-[10px] border viya-border"
+                        className="relative z-10 h-full w-full rounded-tl-[44px] rounded-br-[44px] rounded-tr-[12px] rounded-bl-[12px] border border-[#D9A441]/45 dark:border-[#E8C77A]/40 shadow-[0_12px_26px_-10px_rgba(180,140,68,0.28)]"
                       >
                         <SafeImage
                           src={cap.image}
                           alt={cap.imageAlt}
                           fallbackLabel={cap.title}
-                          className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                         />
                       </ImageMaskReveal>
+                      <span className="absolute -bottom-2.5 -right-2.5 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#FFF9EE] dark:border-[#263B50] bg-gradient-to-br from-[#E8C77A] to-[#D9A441] text-[#292A26] shadow-md">
+                        <IconComp className="h-4 w-4" aria-hidden="true" />
+                      </span>
                     </div>
-                    <div className="flex flex-1 flex-col p-6 pt-5">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="font-mono-tech text-xs font-semibold viya-primary-text">
-                          {String(idx + 1).padStart(2, '0')}.
-                        </span>
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border viya-border bg-slate-50 text-[#0369A1] transition-colors duration-200 group-hover:border-sky-500/50 dark:bg-[#0B1929] dark:text-sky-300">
-                          <IconComp className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                      </div>
-                      <h3 className="mt-3 font-display text-xl font-bold tracking-tight viya-heading">
+
+                    <div className="min-w-0 flex-1">
+                      <p className="font-mono-tech text-xs font-semibold viya-primary-text">
+                        {String(idx + 1).padStart(2, '0')}.
+                      </p>
+                      <h3 className="mt-1 font-display text-xl font-bold tracking-tight viya-heading">
                         {cap.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed viya-body sm:text-[15px]">
+                      <p className="mt-2 text-sm leading-relaxed viya-body sm:text-[15px]">
                         {cap.description}
                       </p>
                     </div>

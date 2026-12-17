@@ -49,10 +49,17 @@ export function InquiryForm({
 
   const accentBeamGradient =
     division === 'solar'
-      ? 'from-[#D9A441] via-[#E8C77A] to-[#F3D18B]'
+      ? 'from-[#D9A441] via-[#E8C77A] to-[#87976A]'
       : division === 'ev'
         ? 'from-[#0F5793] via-[#3199D5] to-[#00A859]'
         : 'from-[#00A859] via-[#176EAD] to-[#E8C77A]';
+
+  const openSurfaceTint =
+    division === 'solar'
+      ? 'bg-gradient-to-br from-[#FFF9EE]/75 via-[#FFFAF0]/50 to-transparent dark:from-[#304B62]/55 dark:via-[#263B50]/35 dark:to-transparent'
+      : division === 'ev'
+        ? 'bg-gradient-to-br from-[#F4FAFF]/80 via-[#ECF8F3]/55 to-transparent dark:from-[#22415E]/55 dark:via-[#1B344D]/35 dark:to-transparent'
+        : 'bg-gradient-to-br from-[#F4F9F9]/85 via-[#FCFDFD]/60 to-transparent dark:from-[#24405D]/55 dark:via-[#1D354E]/35 dark:to-transparent';
 
   const spotlightTint =
     division === 'solar'
@@ -128,11 +135,13 @@ export function InquiryForm({
 
   const focusRingClass =
     division === 'solar'
-      ? 'focus:border-[var(--viya-primary)] focus:ring-4 focus:ring-[#E8C77A]/25'
-      : 'focus:border-[var(--viya-primary)] focus:ring-4 focus:ring-[#3199D5]/22';
+      ? 'focus:border-[#B8862D] dark:focus:border-[#E8C77A] focus:bg-[#FFF9EE]/90 dark:focus:bg-[#354F63]/75'
+      : division === 'ev'
+        ? 'focus:border-[#00A859] dark:focus:border-[#1FD17A] focus:bg-[#ECF8F3]/85 dark:focus:bg-[#22415E]/80'
+        : 'focus:border-[#176EAD] dark:focus:border-[#4BB2F0] focus:bg-white/95 dark:focus:bg-[#24405D]/80';
 
   const inputBaseClass =
-    'w-full rounded-xl border bg-[var(--viya-bg)] px-4 py-2.5 text-sm viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none';
+    'w-full rounded-t-2xl border-0 border-b-2 bg-[var(--viya-bg-secondary)]/60 dark:bg-white/[0.04] px-4 py-3.5 text-sm sm:text-[15px] viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none';
 
   return (
     <div
@@ -149,7 +158,7 @@ export function InquiryForm({
         <div
           ref={cardRef}
           onMouseMove={handleCardPointerMove}
-          className="group/form viya-card relative h-full overflow-hidden rounded-2xl p-6 sm:p-8 lg:p-9"
+          className={`group/form relative h-full overflow-hidden rounded-tl-[48px] rounded-br-[48px] rounded-tr-[18px] rounded-bl-[18px] ${openSurfaceTint} px-5 py-7 sm:px-9 sm:py-9 lg:px-11 lg:py-10`}
         >
           <div
             aria-hidden="true"
@@ -224,7 +233,7 @@ export function InquiryForm({
                     href={mailtoHref}
                     className={
                       division === 'solar'
-                        ? 'group/mail inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl viya-btn-primary px-5 py-2.5 text-sm font-semibold whitespace-nowrap'
+                        ? 'group/mail inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg viya-btn-primary px-5 py-2.5 text-sm font-semibold whitespace-nowrap'
                         : 'inline-flex items-center gap-2 rounded-lg viya-btn-primary px-5 py-2.5 text-sm font-semibold'
                     }
                   >
@@ -242,7 +251,7 @@ export function InquiryForm({
                     onClick={handleReset}
                     className={
                       division === 'solar'
-                        ? 'inline-flex min-h-[44px] items-center justify-center rounded-xl viya-solar-btn-subtle px-4 py-2.5 text-sm font-semibold cursor-pointer whitespace-nowrap'
+                        ? 'inline-flex min-h-[44px] items-center justify-center rounded-lg viya-solar-btn-subtle px-4 py-2.5 text-sm font-semibold cursor-pointer whitespace-nowrap'
                         : 'rounded-lg border viya-border px-4 py-2.5 text-sm font-semibold viya-heading hover:border-[var(--viya-primary)] cursor-pointer transition-colors'
                     }
                   >
@@ -251,9 +260,9 @@ export function InquiryForm({
                 </div>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-6">
                 <div
-                  className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${showSolarSideCard ? '' : 'lg:grid-cols-4'}`}
+                  className={`grid grid-cols-1 sm:grid-cols-2 gap-6 ${showSolarSideCard ? '' : 'lg:grid-cols-4'}`}
                 >
                   <motion.div
                     initial={prefersReduced ? false : { opacity: 0, y: 10 }}
@@ -457,10 +466,10 @@ export function InquiryForm({
                   </AnimatePresence>
                 </motion.div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t viya-border">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4">
                   <button
                     type="submit"
-                    className={`group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl viya-btn-primary px-7 py-3 text-sm font-bold cursor-pointer whitespace-nowrap self-start ${
+                    className={`group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full viya-btn-primary px-8 py-3.5 text-sm font-bold cursor-pointer whitespace-nowrap self-start ${
                       division === 'solar' ? 'min-h-[46px]' : ''
                     }`}
                   >

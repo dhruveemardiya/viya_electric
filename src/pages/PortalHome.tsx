@@ -127,7 +127,7 @@ function HeroActionButton({
     }
   };
 
-  const cls = `inline-flex items-center justify-center gap-2 rounded-xl px-5 sm:px-6 py-3 sm:py-3.5 text-sm font-semibold transition-all duration-200 whitespace-nowrap hover:-translate-y-0.5 active:translate-y-0 ${
+  const cls = `inline-flex items-center justify-center gap-2 rounded-lg px-5 sm:px-6 py-3 sm:py-3.5 text-sm font-semibold transition-all duration-200 whitespace-nowrap hover:-translate-y-0.5 active:translate-y-0 ${
     variant === 'primary'
       ? accent === 'solar'
         ? 'bg-gradient-to-r from-[#E8C77A] to-[#D9AD59] hover:brightness-105 text-[#292A26] shadow-[0_12px_28px_-8px_rgba(217,164,65,0.45)]'
@@ -286,7 +286,7 @@ function PortalHeroCarousel({
               transition={{ duration: prefersReduced ? 0 : 0.35 }}
             >
               <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md shadow-sm mb-5 ${badgeClasses}`}
+                className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md shadow-sm mb-5 ${badgeClasses}`}
               >
                 <SlideBadgeIcon icon={slide.badgeIcon} />
                 <span>{slide.badge}</span>
@@ -633,7 +633,7 @@ function OverviewPillarCard({
         <article
           ref={cardRef}
           onMouseMove={handleMouseMove}
-          className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#D4E5F5] dark:border-[#36597B] bg-white dark:bg-[#203C59] p-6 sm:p-7 lg:p-8 shadow-[0_14px_34px_-16px_rgba(21,58,89,0.13)] dark:shadow-[0_18px_42px_-16px_rgba(6,16,28,0.62)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${item.hoverBorder} hover:shadow-[0_24px_48px_-14px_rgba(23,110,173,0.24)] dark:hover:shadow-[0_26px_54px_-14px_rgba(59,155,224,0.32)]`}
+          className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-tl-[44px] rounded-br-[44px] rounded-tr-[14px] rounded-bl-[14px] border border-[#D4E5F5] dark:border-[#36597B] bg-white dark:bg-[#203C59] p-6 sm:p-7 lg:p-8 shadow-[0_14px_34px_-16px_rgba(21,58,89,0.13)] dark:shadow-[0_18px_42px_-16px_rgba(6,16,28,0.62)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${item.hoverBorder} hover:shadow-[0_24px_48px_-14px_rgba(23,110,173,0.24)] dark:hover:shadow-[0_26px_54px_-14px_rgba(59,155,224,0.32)]`}
         >
           <div
             aria-hidden="true"
@@ -672,7 +672,7 @@ function OverviewPillarCard({
                     />
                   </svg>
                 )}
-                <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-[#C6DDF2] dark:border-[#3D658C] bg-gradient-to-br from-[#EAF3FC] to-[#DCECF9] dark:from-[#17314D] dark:to-[#274666] text-[#176EAD] dark:text-[#7DD3FC] shadow-xs transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:border-[#3199D5] dark:group-hover:border-[#7DD3FC]">
+                <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#C6DDF2] dark:border-[#3D658C] bg-gradient-to-br from-[#EAF3FC] to-[#DCECF9] dark:from-[#17314D] dark:to-[#274666] text-[#176EAD] dark:text-[#7DD3FC] shadow-xs transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:border-[#3199D5] dark:group-hover:border-[#7DD3FC]">
                   <Icon
                     className={`h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                       idx === 0
@@ -771,14 +771,14 @@ function CompanyOverviewSection() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/ev/about-us/"
-                className="group inline-flex items-center gap-2 rounded-xl viya-btn-primary px-5 py-3 text-sm font-semibold whitespace-nowrap shadow-[0_10px_24px_-10px_rgba(23,110,173,0.55)]"
+                className="group inline-flex items-center gap-2 rounded-lg viya-btn-primary px-5 py-3 text-sm font-semibold whitespace-nowrap shadow-[0_10px_24px_-10px_rgba(23,110,173,0.55)]"
               >
                 <span>About Viya EV</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/solar/about-us/"
-                className="group inline-flex items-center gap-2 rounded-xl viya-btn-outline px-5 py-3 text-sm font-semibold whitespace-nowrap"
+                className="group inline-flex items-center gap-2 rounded-lg viya-btn-outline px-5 py-3 text-sm font-semibold whitespace-nowrap"
               >
                 <span>About Viya Solar</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -797,7 +797,7 @@ function CompanyOverviewSection() {
             className="lg:col-span-6"
           >
             <TiltSurface intensity={4.5} className="w-full">
-              <ImageMaskReveal className="group relative overflow-hidden rounded-2xl border border-[#CFE2F4] dark:border-[#36597B] bg-[#12263C] shadow-[0_22px_50px_-18px_rgba(21,58,89,0.24)] dark:shadow-[0_24px_54px_-18px_rgba(5,14,26,0.72)] aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] transition-[border-color,box-shadow] duration-500 hover:border-[#3199D5]/75 dark:hover:border-[#55B5F2]/75">
+              <ImageMaskReveal className="group relative overflow-hidden rounded-tl-[72px] rounded-br-[72px] rounded-tr-[20px] rounded-bl-[20px] border border-[#CFE2F4] dark:border-[#36597B] bg-[#12263C] shadow-[0_22px_50px_-18px_rgba(21,58,89,0.24)] dark:shadow-[0_24px_54px_-18px_rgba(5,14,26,0.72)] aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] transition-[border-color,box-shadow] duration-500 hover:border-[#3199D5]/75 dark:hover:border-[#55B5F2]/75">
                 <ParallaxFrame offset={16} className="h-full w-full">
                   <SafeImage
                     src="/assets/viya/viya-office-ahmedabad.jpg"
@@ -814,9 +814,9 @@ function CompanyOverviewSection() {
                   className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081728]/90 via-[#0C2138]/25 to-transparent" />
-                <div className="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 rounded-xl border border-white/20 bg-[#0A1D32]/78 backdrop-blur-md p-4 sm:p-5 shadow-lg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
+                <div className="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 rounded-2xl border border-white/20 bg-[#0A1D32]/78 backdrop-blur-md p-4 sm:p-5 shadow-lg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
                   <div className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#3199D5]/25 border border-sky-300/35 text-sky-300 transition-transform duration-300 group-hover:scale-105">
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#3199D5]/25 border border-sky-300/35 text-sky-300 transition-transform duration-300 group-hover:scale-105">
                       <MapPin className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
@@ -965,7 +965,7 @@ function DivisionShowcaseCard({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         aria-label={`${card.title} — ${card.ctaLabel}`}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white/95 dark:bg-[#1C3652]/95 transition-all duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#152B43] ${
+        className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-white/95 dark:bg-[#1C3652]/95 transition-all duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#152B43] ${
           isEv
             ? 'border-[#C1E4D4] dark:border-[#2C5D58] hover:border-[#00A859]/80 dark:hover:border-[#1FD17A]/80 shadow-[0_14px_38px_-16px_rgba(15,87,147,0.16)] dark:shadow-[0_18px_44px_-16px_rgba(4,16,30,0.62)] hover:shadow-[0_24px_54px_-16px_rgba(0,168,89,0.24)] dark:hover:shadow-[0_24px_54px_-16px_rgba(31,209,122,0.24)] focus-visible:ring-[#00A859] dark:focus-visible:ring-[#1FD17A]'
             : 'border-[#E8DFC7] dark:border-[#5D523A] hover:border-[#D9A441]/85 dark:hover:border-[#E8C77A]/85 shadow-[0_14px_38px_-16px_rgba(21,58,89,0.15)] dark:shadow-[0_18px_44px_-16px_rgba(4,16,30,0.62)] hover:shadow-[0_24px_54px_-16px_rgba(217,164,65,0.26)] dark:hover:shadow-[0_24px_54px_-16px_rgba(232,199,122,0.25)] focus-visible:ring-[#D9A441] dark:focus-visible:ring-[#E8C77A]'
@@ -1025,7 +1025,7 @@ function DivisionShowcaseCard({
           />
 
           <div className="pointer-events-none absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 flex items-end justify-between gap-3">
-            <div className="rounded-xl bg-white/95 px-3.5 py-2 shadow-md border border-white/70">
+            <div className="rounded-lg bg-white/95 px-3.5 py-2 shadow-md border border-white/70">
               <SafeImage
                 src={card.logoSrc}
                 alt={card.logoAlt}
@@ -1066,7 +1066,7 @@ function DivisionShowcaseCard({
           <div className="mt-7 pt-5 border-t border-[#E1EEF8] dark:border-[#2E5073] flex flex-wrap items-center justify-between gap-4">
             <span className="text-xs font-medium viya-muted">{card.capabilities}</span>
             <span
-              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-300 group-hover:brightness-105 ${
+              className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-300 group-hover:brightness-105 ${
                 isEv
                   ? 'bg-gradient-to-r from-[#0F5793] to-[#00A859] text-white shadow-[0_8px_20px_-6px_rgba(0,168,89,0.42)] group-hover:shadow-[0_12px_26px_-6px_rgba(0,168,89,0.54)]'
                   : 'bg-gradient-to-r from-[#C68A24] to-[#DDA846] dark:from-[#E8C77A] dark:to-[#D9AD59] text-white dark:text-[#1A222C] shadow-[0_8px_20px_-6px_rgba(217,164,65,0.42)] group-hover:shadow-[0_12px_26px_-6px_rgba(217,164,65,0.54)]'
@@ -1152,8 +1152,6 @@ function CleanEnergyDivisionsSection({
 
 export function PortalHome({
   resetToken = 0,
-  splitToken = 0,
-  skipInitialSplit = false,
   onSwitchDivision,
 }: {
   resetToken?: number;
@@ -1161,11 +1159,8 @@ export function PortalHome({
   skipInitialSplit?: boolean;
   onSwitchDivision?: (target: DivisionType) => void;
 }) {
-  const [showSplit] = useState(() => !skipInitialSplit);
-
   return (
     <div className="viya-surface">
-      {(showSplit || splitToken > 0) && <PortalSplitOpening triggerKey={splitToken} />}
       <PortalHeroCarousel resetToken={resetToken} onSwitchDivision={onSwitchDivision} />
 
       <CleanEnergyDivisionsSection onSwitchDivision={onSwitchDivision} />

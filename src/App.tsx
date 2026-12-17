@@ -14,7 +14,7 @@ import { DivisionType } from './data/siteData';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { RouteView, VIYA_EASE } from './components/MotionPrimitives';
-import { DivisionTransitionOverlay, Intro3DLogo } from './components/Transitions';
+import { DivisionTransitionOverlay } from './components/Transitions';
 import { PortalHome } from './pages/PortalHome';
 import { EvHome } from './pages/ev/EvHome';
 import { EvAbout } from './pages/ev/EvAbout';
@@ -50,10 +50,7 @@ function AppShell() {
   const prefersReduced = useReducedMotion();
 
   const [resetToken, setResetToken] = useState(0);
-  const [splitToken] = useState(0);
   const [targetSection, setTargetSection] = useState<DivisionType | null>(null);
-  const [introRunId, setIntroRunId] = useState<number | null>(1);
-  const introCounterRef = useRef(1);
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
@@ -61,11 +58,9 @@ function AppShell() {
     timersRef.current = [];
   }, []);
 
-  useEffect(() => () => clearTimers(), [clearTimers]);
-
-  const handleIntroComplete = useCallback(() => {
-    setIntroRunId(null);
-  }, []);
+  useEffect(() => {
+    return () => clearTimers();
+  }, [clearTimers]);
 
   const activeDivision: DivisionType = pathname.startsWith('/ev')
     ? 'ev'
@@ -75,7 +70,7 @@ function AppShell() {
 
   const handleSwitchDivision = useCallback(
     (target: DivisionType) => {
-      if (targetSection !== null || introRunId !== null) return;
+      if (targetSection !== null) return;
 
       const dest = target === 'ev' ? '/ev/' : target === 'solar' ? '/solar/' : '/';
       const currentClean = pathname.replace(/\/+$/, '') || '/';
@@ -86,82 +81,79 @@ function AppShell() {
         return;
       }
 
+      if (target === 'portal') {
+        clearTimers();
+        setResetToken((prev) => prev + 1);
+        navigate('/');
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'instant' as ScrollBehavior });
+        return;
+      }
+
       if (prefersReduced) {
-        if (target === 'portal') {
-          setResetToken((prev) => prev + 1);
-        }
         navigate(dest);
         window.scrollTo({ top: 0, behavior: 'auto' });
         return;
       }
 
       clearTimers();
-
-      if (target === 'portal') {
-        introCounterRef.current += 1;
-        setIntroRunId(introCounterRef.current);
-        setResetToken((prev) => prev + 1);
-        if (currentClean !== '/') {
-          navigate('/');
-        }
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-        return;
-      }
-
       setTargetSection(target);
 
-      const switchDelay = target === 'ev' ? 1860 : 1320;
-      const clearDelay = target === 'ev' ? 1980 : 1420;
-
-      const switchTimer = window.setTimeout(() => {
+      // Failsafe recovery timer so an unexpected chunk stall can never trap navigation
+      const failsafeTimer = window.setTimeout(() => {
         navigate(dest);
         window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-      }, switchDelay);
-
-      const clearTimer = window.setTimeout(() => {
         setTargetSection(null);
-      }, clearDelay);
-
-      timersRef.current.push(switchTimer, clearTimer);
+      }, 7200);
+      timersRef.current.push(failsafeTimer);
     },
-    [pathname, navigate, prefersReduced, clearTimers, targetSection, introRunId]
+    [pathname, navigate, prefersReduced, clearTimers, targetSection]
   );
+
+  const handleDivisionNavigateReady = useCallback(() => {
+    if (!targetSection || targetSection === 'portal') return;
+    navigate(targetSection === 'ev' ? '/ev/' : '/solar/');
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [targetSection, navigate]);
+
+  const handleDivisionComplete = useCallback(() => {
+    clearTimers();
+    setTargetSection(null);
+  }, [clearTimers]);
 
   const handlePortalLogoClick = useCallback(() => {
     handleSwitchDivision('portal');
   }, [handleSwitchDivision]);
 
-  const isIntroActive = introRunId !== null;
-
   return (
     <div data-viya-division={activeDivision} className="min-h-screen flex flex-col viya-surface">
       <ScrollToTop />
-      {isIntroActive && (
-        <Intro3DLogo key={introRunId} onComplete={handleIntroComplete} />
-      )}
-      <DivisionTransitionOverlay targetSection={targetSection} />
+      <DivisionTransitionOverlay
+        targetSection={targetSection}
+        onNavigateReady={handleDivisionNavigateReady}
+        onComplete={handleDivisionComplete}
+      />
       <Header
+        key={`header-reveal-${resetToken}`}
         section={activeDivision}
         onSwitchDivision={handleSwitchDivision}
-        hideLogoDuringIntro={isIntroActive && !prefersReduced}
+        hideLogoDuringIntro={false}
       />
 
       <motion.main
-        key={`division-shell-${activeDivision}`}
-        initial={prefersReduced ? false : { opacity: 0.72, scale: 0.99 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: prefersReduced ? 0 : 0.55, ease: VIYA_EASE }}
+        key={`division-shell-${activeDivision}-${resetToken}`}
+        initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: prefersReduced ? 0 : 0.55, delay: prefersReduced ? 0 : 0.08, ease: VIYA_EASE }}
         className={`flex-1 will-change-transform ${activeDivision === 'portal' ? '' : 'md:pt-[44px]'}`}
       >
-        <RouteView routeKey={pathname}>
+        <RouteView routeKey={`${pathname}-${resetToken}`}>
           <Routes>
             <Route
               path="/"
               element={
                 <PortalHome
+                  key={`portal-home-${resetToken}`}
                   resetToken={resetToken}
-                  splitToken={splitToken}
-                  skipInitialSplit={isIntroActive}
                   onSwitchDivision={handleSwitchDivision}
                 />
               }

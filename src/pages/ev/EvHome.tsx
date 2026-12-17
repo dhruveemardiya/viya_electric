@@ -15,10 +15,12 @@ import {
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
+  Star,
 } from 'lucide-react';
 import { SafeImage } from '../../components/SafeImage';
 import {
@@ -26,11 +28,10 @@ import {
   DirectionalReveal,
   EnergyDividerLine,
   ParallaxFrame,
-  TiltSurface,
   VIYA_EASE,
 } from '../../components/MotionPrimitives';
-import { DivisionMetricsGrid } from '../../components/MetricsSection';
 import { InquiryForm } from '../../components/InquiryForm';
+import { NumbersSection } from '../../components/MetricsSection';
 import {
   EV_HIGHLIGHTS,
   EV_HOME_SOLUTIONS_CARDS,
@@ -384,30 +385,6 @@ function MarqueeProductCard({
               style={{ clipPath: 'polygon(0 0, 100% 0, 100% 87%, 0 100%)' }}
             >
               <ArcGeometricBackdrop isActive={isActive} />
-
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute h-44 w-44 rounded-full blur-2xl transition-all duration-500 ease-out ${
-                  isActive
-                    ? 'scale-125 bg-[#3199D5]/28 dark:bg-[#55B5F2]/34'
-                    : 'scale-100 bg-[#3199D5]/14 dark:bg-[#55B5F2]/18'
-                }`}
-              />
-
-              {enableTilt && (
-                <motion.div
-                  aria-hidden="true"
-                  style={{ background: glowBg, opacity: pointerInside ? 1 : 0 }}
-                  className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-                />
-              )}
-
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute bottom-4 h-4 rounded-full bg-[#0E2B46]/20 dark:bg-[#05111F]/65 blur-md transition-all duration-500 ease-out ${
-                  isActive ? 'w-36 opacity-90' : 'w-28 opacity-65'
-                }`}
-              />
 
               <div className="relative z-10 flex h-full w-full items-center justify-center p-2.5 sm:p-3">
                 <SafeImage
@@ -841,7 +818,6 @@ function EcosystemCard({
   cta,
   index,
   reducedMotion,
-  canHoverTilt,
 }: {
   title: string;
   description: string;
@@ -849,115 +825,87 @@ function EcosystemCard({
   cta: string;
   index: number;
   reducedMotion: boolean;
-  canHoverTilt: boolean;
+  canHoverTilt?: boolean;
 }) {
-  const cardRef = useRef<HTMLElement>(null);
-  const [hovered, setHovered] = useState(false);
-  const enableTilt = canHoverTilt && !reducedMotion;
-
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const gx = useMotionValue(180);
-  const gy = useMotionValue(120);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [3.5, -3.5]), { stiffness: 210, damping: 25 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-3.5, 3.5]), { stiffness: 210, damping: 25 });
-  const glowBg = useMotionTemplate`radial-gradient(380px circle at ${gx}px ${gy}px, rgba(49, 153, 213, 0.14), transparent 72%)`;
-
-  const initial = reducedMotion
-    ? { opacity: 1, y: 0 }
-    : index % 2 === 0
-      ? { opacity: 0, x: -18, y: 16 }
-      : { opacity: 0, x: 18, y: 16 };
-
   return (
-    <motion.div
-      initial={initial}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+    <motion.article
+      initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.62, delay: index * 0.08, ease: VIYA_EASE }}
-      style={{ perspective: enableTilt ? '1200px' : undefined }}
-      className="h-full"
+      transition={{ duration: 0.5, delay: index * 0.06, ease: VIYA_EASE }}
+      className="group flex h-full flex-col justify-between pb-5 border-b border-[#CBE0F3]/80 dark:border-[#34567A]/80"
     >
-      <motion.article
-        ref={cardRef}
-        onMouseEnter={() => setHovered(true)}
-        onMouseMove={(e) => {
-          if (!enableTilt || !cardRef.current) return;
-          const rect = cardRef.current.getBoundingClientRect();
-          const px = e.clientX - rect.left;
-          const py = e.clientY - rect.top;
-          gx.set(px);
-          gy.set(py);
-          mx.set(px / rect.width - 0.5);
-          my.set(py / rect.height - 0.5);
-        }}
-        onMouseLeave={() => {
-          setHovered(false);
-          mx.set(0);
-          my.set(0);
-        }}
-        style={enableTilt ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined}
-        className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#CEE1F2] dark:border-[#395E84] bg-white dark:bg-[#213E5B] shadow-[0_14px_36px_-16px_rgba(21,58,89,0.14)] dark:shadow-[0_18px_42px_-16px_rgba(6,16,28,0.6)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#3199D5] dark:hover:border-[#55B5F2] hover:shadow-[0_24px_50px_-16px_rgba(23,110,173,0.28)] dark:hover:shadow-[0_24px_54px_-14px_rgba(59,155,224,0.34)] will-change-transform"
-      >
-        {enableTilt && (
-          <motion.div
-            aria-hidden="true"
-            style={{ background: glowBg, opacity: hovered ? 1 : 0 }}
-            className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
-          />
-        )}
-
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#10263D]">
-          <SafeImage
-            src={meta.showcaseImage}
-            alt={meta.imageAlt}
-            fallbackLabel={title}
-            className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-          />
+      <div>
+        <div className="relative mx-auto w-full max-w-[236px] h-36 sm:h-40">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091A2C]/80 via-[#091A2C]/15 to-transparent"
+            className="pointer-events-none absolute inset-0 translate-x-2 translate-y-2 rounded-tl-[60px] rounded-br-[60px] rounded-tr-[14px] rounded-bl-[14px] border border-[#00A859]/35 dark:border-[#1FD17A]/35 bg-gradient-to-br from-[#176EAD]/15 to-[#00A859]/20 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2.5 group-hover:translate-y-2.5"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-          />
-          <div className="absolute inset-x-5 bottom-4 flex items-center justify-between gap-3">
-            <span className="font-mono-tech text-xs font-semibold tracking-wider text-sky-200">
-              {meta.indexLabel} · {meta.pillarLabel}
-            </span>
+          <div className="relative z-10 h-full w-full overflow-hidden rounded-tl-[60px] rounded-br-[60px] rounded-tr-[14px] rounded-bl-[14px] border border-[#176EAD]/35 dark:border-[#55B5F2]/40 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.3)] transition-all duration-300 group-hover:border-[#00A859] dark:group-hover:border-[#1FD17A]">
+            <SafeImage
+              src={meta.showcaseImage}
+              alt={meta.imageAlt}
+              fallbackLabel={title}
+              className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+            />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 240 160"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            >
+              <path
+                d="M 8 64 C 8 24, 24 8, 64 8 L 150 8"
+                fill="none"
+                stroke="#38BDF8"
+                strokeOpacity="0.65"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 96 152 L 176 152 C 216 152, 232 136, 232 96"
+                fill="none"
+                stroke="#4ADE80"
+                strokeOpacity="0.7"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
         </div>
 
-        <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:p-7">
-          <div>
-            <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#153A59] dark:text-[#F2F7FC] tracking-tight transition-colors duration-200 group-hover:text-[#176EAD] dark:group-hover:text-[#7AC7F8]">
-              {title}
-            </h3>
-            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
-              {description}
-            </p>
-          </div>
+        <p className="mt-5 font-mono-tech text-[11px] font-semibold tracking-wider text-[#176EAD] dark:text-[#55B5F2]">
+          {meta.indexLabel} · {meta.pillarLabel}
+        </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#DFECF7] dark:border-[#34567A]">
-            <a
-              href="#ev-enquiry"
-              className="group/btn inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#176EAD] dark:bg-[#3B9BE0] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(23,110,173,0.5)] transition-all duration-200 ease-out hover:bg-[#3199D5] dark:hover:bg-[#55B5F2] hover:-translate-y-0.5 whitespace-nowrap"
-            >
-              <span>{cta}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
-            </a>
-            <Link
-              to={meta.secondaryHref}
-              className="group/link inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold text-[#176EAD] dark:text-[#7AC7F8] transition-colors duration-200 hover:bg-[#EAF3FC] dark:hover:bg-[#1B3552] hover:text-[#153A59] dark:hover:text-white whitespace-nowrap"
-            >
-              <span>{meta.secondaryLabel}</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-            </Link>
-          </div>
+        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#153A59] dark:text-[#F2F7FC] tracking-tight transition-colors duration-200 group-hover:text-[#176EAD] dark:group-hover:text-[#7AC7F8]">
+            {title}
+          </h3>
+          <Link
+            to={meta.secondaryHref}
+            className="group/link inline-flex items-center gap-1 text-xs font-semibold text-[#176EAD] dark:text-[#7AC7F8] transition-colors hover:text-[#153A59] dark:hover:text-white whitespace-nowrap"
+          >
+            <span>{meta.secondaryLabel}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+          </Link>
         </div>
-      </motion.article>
-    </motion.div>
+
+        <p className="mt-1.5 text-sm leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
+          {description}
+        </p>
+      </div>
+
+      <div className="mt-4">
+        <a
+          href="#ev-enquiry"
+          className="group/btn inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#008A48] dark:text-[#1FD17A] transition-colors hover:text-[#0F5793] dark:hover:text-[#55B5F2] whitespace-nowrap"
+        >
+          <span>{cta}</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
+        </a>
+      </div>
+    </motion.article>
   );
 }
 
@@ -986,59 +934,38 @@ function EvEcosystemSection() {
     <section
       ref={sectionRef}
       aria-labelledby="ev-ecosystem-heading"
-      className="relative w-full overflow-hidden border-y border-[#CDE0F2] dark:border-[#2F5275] bg-gradient-to-b from-[#EAF3FC] via-[#F2F8FE] to-[#E4F0FA] dark:from-[#162D46] dark:via-[#1B3552] dark:to-[#152B43] py-16 lg:py-24"
+      className="relative w-full overflow-hidden border-y border-[#CDE0F2] dark:border-[#2F5275] bg-gradient-to-b from-[#EAF3FC] via-[#F2F8FE] to-[#E4F0FA] dark:from-[#162D46] dark:via-[#1B3552] dark:to-[#152B43] py-12 lg:py-16"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div
-          style={reducedMotion ? undefined : { y: orbTopY }}
-          animate={reducedMotion ? undefined : { opacity: [0.32, 0.54, 0.32], scale: [1, 1.06, 1] }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -left-24 top-10 h-[380px] w-[380px] rounded-full bg-[#3199D5]/16 dark:bg-[#3B9BE0]/20 blur-[110px]"
-        />
-        <motion.div
-          style={reducedMotion ? undefined : { y: orbBottomY }}
-          animate={reducedMotion ? undefined : { opacity: [0.28, 0.48, 0.28], scale: [1.04, 0.96, 1.04] }}
-          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -right-24 bottom-8 h-[400px] w-[400px] rounded-full bg-[#00A859]/12 dark:bg-[#1FD17A]/14 blur-[115px]"
-        />
-      </div>
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <motion.p
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.5, ease: VIYA_EASE }}
-            className="text-sm font-semibold text-[#176EAD] dark:text-[#55B5F2]"
-          >
-            End-to-End EV Infrastructure
-          </motion.p>
-          <motion.h2
-            id="ev-ecosystem-heading"
-            initial={
-              reducedMotion
-                ? { opacity: 1 }
-                : { opacity: 0, clipPath: 'inset(0 0 28% 0)', y: 14 }
-            }
-            whileInView={{ opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.7, delay: 0.05, ease: VIYA_EASE }}
-            className="mt-2 font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-[#153A59] dark:text-[#F2F7FC] leading-[1.12]"
-          >
-            Our Products, Solutions &amp; Network
-          </motion.h2>
-          <motion.div
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#CDE0F2]/80 dark:border-[#2F5275]/80">
+          <div>
+            <motion.p
+              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.45, ease: VIYA_EASE }}
+              className="text-xs sm:text-sm font-semibold text-[#176EAD] dark:text-[#55B5F2]"
+            >
+              End-to-End EV Infrastructure
+            </motion.p>
+            <motion.h2
+              id="ev-ecosystem-heading"
+              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55, delay: 0.04, ease: VIYA_EASE }}
+              className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#153A59] dark:text-[#F2F7FC] leading-[1.15]"
+            >
+              Our Products, Solutions &amp; Network
+            </motion.h2>
+          </div>
+          <div
             aria-hidden="true"
-            initial={reducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.72, delay: 0.14, ease: VIYA_EASE }}
-            className="mt-5 h-[3px] w-24 origin-left rounded-full bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859]"
+            className="h-[3px] w-20 rounded-full bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859] shrink-0"
           />
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 lg:gap-6">
           {EV_HOME_SOLUTIONS_CARDS.map((card, index) => (
             <EcosystemCard
               key={card.title}
@@ -1065,13 +992,9 @@ function EvPartnerBanner() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.65, ease: VIYA_EASE }}
-      className="relative mt-14 overflow-hidden rounded-3xl border border-[#CBE0F3] dark:border-[#34597E] bg-gradient-to-br from-[#F6FBFF] via-[#EAF4FD] to-[#DDECF9] dark:from-[#132941] dark:via-[#193553] dark:to-[#12263C] p-6 sm:p-8 lg:p-11 shadow-[0_22px_54px_-20px_rgba(21,58,89,0.18)] dark:shadow-[0_26px_60px_-20px_rgba(4,12,24,0.7)]"
+      className="relative"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#3199D5]/18 dark:bg-[#3B9BE0]/24 blur-[90px]" />
-        <div className="absolute -left-16 -bottom-20 h-56 w-56 rounded-full bg-[#176EAD]/12 dark:bg-[#55B5F2]/16 blur-[85px]" />
-      </div>
-      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="max-w-3xl">
           <p className="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#176EAD] dark:text-[#55B5F2]">
             Viya EV Partner Network
@@ -1083,7 +1006,7 @@ function EvPartnerBanner() {
         <div className="shrink-0">
           <Link
             to="/ev/contact-us/"
-            className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#176EAD] via-[#2484C6] to-[#3199D5] hover:from-[#1E7FC2] hover:to-[#55B5F2] px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_-8px_rgba(23,110,173,0.58)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-8px_rgba(49,153,213,0.72)] whitespace-nowrap"
+            className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0F5793] via-[#176EAD] to-[#00A859] px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_-8px_rgba(23,110,173,0.58)] transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5 whitespace-nowrap"
           >
             <span>Contact Us</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -1291,7 +1214,7 @@ export function EvHome() {
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous hero slide"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-sky-300/60 cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-sky-300/60 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -1299,7 +1222,7 @@ export function EvHome() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next hero slide"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-sky-300/60 cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-sky-300/60 cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -1313,12 +1236,8 @@ export function EvHome() {
       <EvEcosystemSection />
 
       <section className="relative py-16 lg:py-24 viya-surface overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-32 top-1/4 h-96 w-96 rounded-full bg-[#3B9BE0]/10 blur-[110px]"
-        />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="viya-card-elevated rounded-3xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <DirectionalReveal direction="left" className="lg:col-span-6 flex flex-col justify-center">
               <div className="inline-flex self-start items-center gap-2 text-xs font-bold tracking-wider uppercase viya-primary-text">
                 <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -1326,7 +1245,7 @@ export function EvHome() {
               </div>
               <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.12] tracking-tight viya-heading">
                 Let's find{' '}
-                <span className="bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#55B5F2] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859] bg-clip-text text-transparent">
                   EV Products
                 </span>{' '}
                 that's perfect for you
@@ -1337,14 +1256,14 @@ export function EvHome() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/ev/contact-us/"
-                  className="inline-flex items-center gap-2 rounded-xl viya-btn-primary px-6 py-3.5 text-sm font-semibold whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-full viya-btn-primary px-6 py-3.5 text-sm font-semibold whitespace-nowrap"
                 >
                   <span>Chat With An Expert</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/ev/products/"
-                  className="inline-flex items-center gap-2 rounded-xl viya-btn-outline dark:text-sky-200 dark:border-sky-300/45 px-6 py-3.5 text-sm font-semibold whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-full viya-btn-outline dark:text-sky-200 dark:border-sky-300/45 px-6 py-3.5 text-sm font-semibold whitespace-nowrap"
                 >
                   <span>Compare Technical Specs</span>
                 </Link>
@@ -1355,7 +1274,7 @@ export function EvHome() {
               <motion.div
                 whileHover={reducedMotion ? undefined : { y: -4 }}
                 transition={{ duration: 0.35, ease: VIYA_EASE }}
-                className="group relative min-h-[320px] sm:min-h-[380px] rounded-2xl overflow-hidden border viya-border bg-gradient-to-br from-[#0A1D33] via-[#122D4A] to-[#174877] p-6 sm:p-8 flex flex-col justify-between shadow-xl"
+                className="group relative min-h-[340px] sm:min-h-[400px] rounded-t-[180px] rounded-b-[24px] overflow-hidden bg-gradient-to-br from-[#0A1D33] via-[#122D4A] to-[#174877] p-6 sm:p-8 flex flex-col justify-between shadow-xl"
               >
                 <ParallaxFrame offset={14} className="pointer-events-none absolute inset-0">
                   <SafeImage
@@ -1368,8 +1287,9 @@ export function EvHome() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,rgba(56,189,248,0.28),transparent_62%)]"
                 />
-                <div className="relative z-10 flex items-center justify-between gap-2 text-xs font-semibold text-sky-200">
+                <div className="relative z-10 flex items-center justify-center gap-3 text-xs font-semibold text-sky-200">
                   <span className="uppercase tracking-wider">Safety Validated</span>
+                  <span aria-hidden="true">·</span>
                   <span className="font-mono-tech text-sky-200/85">IEC 61851</span>
                 </div>
 
@@ -1381,7 +1301,7 @@ export function EvHome() {
                   />
                 </div>
 
-                <div className="relative z-10 flex items-center justify-between gap-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2.5 text-xs text-sky-100">
+                <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/15 pt-3 text-xs text-sky-100">
                   <span className="font-semibold text-white">DC CCS2 · AC Type-2 · Combo</span>
                   <span className="font-mono-tech text-sky-200">3.3 kW – 240 kW</span>
                 </div>
@@ -1389,73 +1309,163 @@ export function EvHome() {
             </DirectionalReveal>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
-            {EV_HIGHLIGHTS.map((item, idx) => {
-              const cardMeta = HIGHLIGHT_CARDS_META[idx] ?? HIGHLIGHT_CARDS_META[0];
-              return (
-                <DirectionalReveal key={item.title} direction="up" delay={idx * 0.08} className="h-full">
-                  <TiltSurface intensity={3.5} className="h-full">
-                    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#CBE0F3] dark:border-[#395F85] bg-white dark:bg-[#213E5B] shadow-[0_14px_34px_-16px_rgba(21,58,89,0.14)] dark:shadow-[0_18px_40px_-16px_rgba(6,16,28,0.58)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#3199D5] dark:hover:border-[#55B5F2] hover:shadow-[0_22px_46px_-14px_rgba(23,110,173,0.28)] dark:hover:shadow-[0_24px_50px_-14px_rgba(59,155,224,0.34)]">
-                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#10263D]">
-                        <SafeImage
-                          src={cardMeta.image}
-                          alt={cardMeta.imageAlt}
-                          fallbackLabel={item.title}
-                          className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091A2C]/65 via-transparent to-transparent"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-                        />
-                      </div>
+          <div className="mt-14 pt-10 border-t viya-border space-y-12">
+            {/* 2. EV Products – Open Asymmetrical Hardware Showcase */}
+            {EV_HIGHLIGHTS[0] && (
+              <DirectionalReveal direction="up">
+                <article className="group grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center pb-10 border-b border-[#DFECF7] dark:border-[#34567A]">
+                  <div className="md:col-span-4 lg:col-span-4 flex justify-center">
+                    <div className="relative w-44 sm:w-48 aspect-square overflow-hidden rounded-full border-2 border-[#00A859]/40 dark:border-[#1FD17A]/40 ring-4 ring-[#176EAD]/15 dark:ring-[#55B5F2]/20 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.26)]">
+                      <SafeImage
+                        src={HIGHLIGHT_CARDS_META[0].image}
+                        alt={HIGHLIGHT_CARDS_META[0].imageAlt}
+                        fallbackLabel={EV_HIGHLIGHTS[0].title}
+                        className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                      />
+                    </div>
+                  </div>
+                  <div className="md:col-span-8 lg:col-span-8">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#176EAD] dark:text-[#7AC7F8]">
+                      {HIGHLIGHT_CARDS_META[0].category}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-2xl sm:text-[1.65rem] font-extrabold tracking-tight viya-heading">
+                      {EV_HIGHLIGHTS[0].title}
+                    </h3>
+                    <p className="mt-2 text-sm sm:text-base leading-relaxed viya-body max-w-2xl">
+                      {EV_HIGHLIGHTS[0].description}
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs viya-muted">
+                      {HIGHLIGHT_CARDS_META[0].highlights.map((hl) => (
+                        <span key={hl} className="inline-flex items-center gap-1.5">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#00A859] dark:text-[#1FD17A]" />
+                          <span>{hl}</span>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-5">
+                      <Link
+                        to={HIGHLIGHT_CARDS_META[0].to}
+                        className="group/cta inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0F5793] to-[#176EAD] px-5 py-2 text-xs sm:text-sm font-bold text-white transition-all hover:brightness-110 whitespace-nowrap"
+                      >
+                        <span>{HIGHLIGHT_CARDS_META[0].ctaLabel}</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </DirectionalReveal>
+            )}
 
-                      <div className="flex flex-1 flex-col justify-between p-6">
-                        <div>
-                          <p className="text-xs font-semibold text-[#176EAD] dark:text-[#7AC7F8]">
-                            {cardMeta.category}
-                          </p>
-                          <h3 className="mt-1.5 font-display text-xl font-extrabold tracking-tight viya-heading transition-colors duration-200 group-hover:text-[var(--viya-primary)]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-2.5 text-sm leading-relaxed viya-body">
-                            {item.description}
-                          </p>
-                          <ul className="mt-4 space-y-1.5 text-xs viya-muted">
-                            {cardMeta.highlights.map((hl) => (
-                              <li key={hl} className="flex items-start gap-2">
-                                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#00A859] dark:text-[#1FD17A]" />
-                                <span>{hl}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+            {/* 3. Top Rated Products – Reversed Composition with Rating Indicator */}
+            {EV_HIGHLIGHTS[1] && (
+              <DirectionalReveal direction="up" delay={0.05}>
+                <article className="group grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center pb-10 border-b border-[#DFECF7] dark:border-[#34567A]">
+                  <div className="md:col-span-8 lg:col-span-8 order-2 md:order-1">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#008A48] dark:text-[#1FD17A]">
+                        {HIGHLIGHT_CARDS_META[1].category}
+                      </p>
+                      <span
+                        aria-label="Top rated EV charging solutions"
+                        className="inline-flex items-center gap-0.5 text-amber-500 dark:text-amber-400"
+                      >
+                        {[0, 1, 2, 3, 4].map((starIdx) => (
+                          <Star key={starIdx} className="h-3.5 w-3.5 fill-current" />
+                        ))}
+                      </span>
+                    </div>
+                    <h3 className="mt-1.5 font-display text-2xl sm:text-[1.65rem] font-extrabold tracking-tight viya-heading">
+                      {EV_HIGHLIGHTS[1].title}
+                    </h3>
+                    <p className="mt-2 text-sm sm:text-base leading-relaxed viya-body max-w-2xl">
+                      {EV_HIGHLIGHTS[1].description}
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs viya-muted">
+                      {HIGHLIGHT_CARDS_META[1].highlights.map((hl) => (
+                        <span key={hl} className="inline-flex items-center gap-1.5">
+                          <Star className="h-3.5 w-3.5 shrink-0 text-[#176EAD] dark:text-[#55B5F2]" />
+                          <span>{hl}</span>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-5">
+                      <Link
+                        to={HIGHLIGHT_CARDS_META[1].to}
+                        className="group/cta inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#176EAD] to-[#00A859] px-5 py-2 text-xs sm:text-sm font-bold text-white transition-all hover:brightness-110 whitespace-nowrap"
+                      >
+                        <span>{HIGHLIGHT_CARDS_META[1].ctaLabel}</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
+                      </Link>
+                    </div>
+                  </div>
+                  <div className="md:col-span-4 lg:col-span-4 order-1 md:order-2 flex justify-center">
+                    <div className="relative w-44 sm:w-48 aspect-square overflow-hidden rounded-full border-2 border-[#00A859]/40 dark:border-[#1FD17A]/40 ring-4 ring-[#176EAD]/15 dark:ring-[#55B5F2]/20 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.26)]">
+                      <SafeImage
+                        src={HIGHLIGHT_CARDS_META[1].image}
+                        alt={HIGHLIGHT_CARDS_META[1].imageAlt}
+                        fallbackLabel={EV_HIGHLIGHTS[1].title}
+                        className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                      />
+                    </div>
+                  </div>
+                </article>
+              </DirectionalReveal>
+            )}
 
-                        <div className="mt-5 pt-4 border-t border-[#DFECF7] dark:border-[#34567A]">
-                          <Link
-                            to={cardMeta.to}
-                            className="group/cta inline-flex items-center gap-2 text-sm font-bold text-[#176EAD] dark:text-[#7AC7F8] transition-colors hover:text-[#153A59] dark:hover:text-white whitespace-nowrap"
-                          >
-                            <span>{cardMeta.ctaLabel}</span>
-                            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  </TiltSurface>
-                </DirectionalReveal>
-              );
-            })}
+            {/* 4. Legit Products – Authenticity & Certification Trust Section */}
+            {EV_HIGHLIGHTS[2] && (
+              <DirectionalReveal direction="up" delay={0.1}>
+                <article className="group grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center">
+                  <div className="md:col-span-4 lg:col-span-4 flex justify-center">
+                    <div className="relative w-44 sm:w-48 aspect-square overflow-hidden rounded-full border-2 border-[#00A859]/40 dark:border-[#1FD17A]/40 ring-4 ring-[#176EAD]/15 dark:ring-[#55B5F2]/20 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.26)]">
+                      <SafeImage
+                        src={HIGHLIGHT_CARDS_META[2].image}
+                        alt={HIGHLIGHT_CARDS_META[2].imageAlt}
+                        fallbackLabel={EV_HIGHLIGHTS[2].title}
+                        className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                      />
+                    </div>
+                  </div>
+                  <div className="md:col-span-8 lg:col-span-8">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#176EAD] dark:text-[#7AC7F8]">
+                      <BadgeCheck className="h-4 w-4 text-[#00A859] dark:text-[#1FD17A]" />
+                      <span>{HIGHLIGHT_CARDS_META[2].category}</span>
+                    </div>
+                    <h3 className="mt-1.5 font-display text-2xl sm:text-[1.65rem] font-extrabold tracking-tight viya-heading">
+                      {EV_HIGHLIGHTS[2].title}
+                    </h3>
+                    <p className="mt-2 text-sm sm:text-base leading-relaxed viya-body max-w-2xl">
+                      {EV_HIGHLIGHTS[2].description}
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs viya-muted">
+                      {HIGHLIGHT_CARDS_META[2].highlights.map((hl) => (
+                        <span key={hl} className="inline-flex items-center gap-1.5">
+                          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#00A859] dark:text-[#1FD17A]" />
+                          <span>{hl}</span>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-5">
+                      <Link
+                        to={HIGHLIGHT_CARDS_META[2].to}
+                        className="group/cta inline-flex items-center gap-2 rounded-full border border-[#176EAD] dark:border-[#55B5F2] px-5 py-2 text-xs sm:text-sm font-bold text-[#176EAD] dark:text-[#7AC7F8] transition-all hover:bg-[#176EAD] hover:text-white dark:hover:bg-[#55B5F2] dark:hover:text-[#0B1B2B] whitespace-nowrap"
+                      >
+                        <span>{HIGHLIGHT_CARDS_META[2].ctaLabel}</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </DirectionalReveal>
+            )}
           </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden py-16 lg:py-20 border-y viya-border bg-gradient-to-b from-[#EDF6FD] via-[#E4F2FC] to-[#EBF5FD] dark:from-[#162D46] dark:via-[#1B3654] dark:to-[#152B43]">
+      <NumbersSection variant="ev" />
+
+      <section className="relative overflow-hidden py-12 lg:py-16 border-b viya-border bg-gradient-to-b from-[#EDF6FD] via-[#E4F2FC] to-[#EBF5FD] dark:from-[#162D46] dark:via-[#1B3654] dark:to-[#152B43]">
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <DivisionMetricsGrid idPrefix="ev-home" />
           <EvPartnerBanner />
         </div>
       </section>
@@ -1468,7 +1478,7 @@ export function EvHome() {
               Connect with Viya EV Solutions
             </h2>
           </ClipReveal>
-          <InquiryForm division="ev" />
+          <InquiryForm division="ev" hideContactInfo />
         </div>
       </section>
     </div>

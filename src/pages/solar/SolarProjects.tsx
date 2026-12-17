@@ -78,7 +78,7 @@ function SolarProjectDetail({ project }: { project: SolarProject }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <DirectionalReveal direction="left" className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden border viya-border h-full min-h-[300px] shadow-md">
+              <div className="rounded-xl overflow-hidden border viya-border h-full min-h-[300px] shadow-md">
                 <SafeImage
                   src={project.detailImage}
                   alt={project.title}
@@ -104,7 +104,7 @@ function SolarProjectDetail({ project }: { project: SolarProject }) {
           <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
             {project.sections.map((section, idx) => (
               <DirectionalReveal key={section.heading} direction="scale" delay={idx * 0.06}>
-                <div className="viya-card rounded-2xl p-7 h-full">
+                <div className="viya-card rounded-xl p-7 h-full">
                   <p className="font-mono-tech text-xs font-semibold viya-primary-text">
                     {String(idx + 1).padStart(2, '0')}.
                   </p>
@@ -125,7 +125,7 @@ function SolarProjectDetail({ project }: { project: SolarProject }) {
               </div>
               <Link
                 to={`/solar/projects/${otherProjects[0].slug}`}
-                className="group inline-flex min-h-[46px] items-center gap-2 rounded-xl viya-btn-primary px-6 py-3 text-sm font-semibold whitespace-nowrap"
+                className="group inline-flex min-h-[46px] items-center gap-2 rounded-lg viya-btn-primary px-6 py-3 text-sm font-semibold whitespace-nowrap"
               >
                 <span>View Project</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
@@ -241,7 +241,7 @@ export function SolarProjects() {
                 className="h-full"
               >
                 <TiltSurface intensity={5} className="h-full">
-                  <article className="viya-card rounded-2xl overflow-hidden flex flex-col h-full group hover:border-[var(--viya-primary)]">
+                  <article className="viya-card rounded-xl overflow-hidden flex flex-col h-full group hover:border-[var(--viya-primary)]">
                     <Link
                       to={`/solar/projects/${project.slug}`}
                       onClick={handleProjectClick}

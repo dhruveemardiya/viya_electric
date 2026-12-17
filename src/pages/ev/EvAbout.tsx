@@ -70,15 +70,7 @@ function PillarOrbitIcon({ index, reducedMotion }: { index: number; reducedMotio
           </linearGradient>
         </defs>
       </motion.svg>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-1.5 rounded-full bg-[#00B557]/18 dark:bg-[#00B557]/24 blur-md scale-90 opacity-60 transition-all duration-500 ease-out group-hover:scale-115 group-hover:opacity-100"
-      />
-      <motion.div
-        animate={reducedMotion ? undefined : { y: [0, -3.5, 0] }}
-        transition={{ duration: 4.2 + index * 0.45, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative z-10 flex h-[70px] w-[70px] items-center justify-center rounded-full border-[1.75px] border-[#00B557] bg-white shadow-[0_10px_24px_-8px_rgba(0,181,87,0.42)] transition-transform duration-300 ease-out group-hover:scale-108 group-hover:-translate-y-1"
-      >
+      <div className="relative z-10 flex h-[70px] w-[70px] items-center justify-center rounded-full border-[1.75px] border-[#00B557] bg-white shadow-[0_10px_24px_-8px_rgba(0,181,87,0.42)] transition-transform duration-300 ease-out group-hover:scale-108 group-hover:-translate-y-1">
         {index === 0 && (
           <svg viewBox="0 0 24 24" className="h-9 w-9 text-[#00B557] transition-transform duration-300 group-hover:scale-105" fill="currentColor" aria-hidden="true">
             <path d="M12.67 3.28a1 1 0 0 0-1.34 0L2.5 11.2a.75.75 0 0 0 .5 1.3h1.75v7.25A1.25 1.25 0 0 0 6 21h4v-5.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75V21h4a1.25 1.25 0 0 0 1.25-1.25V12.5H21a.75.75 0 0 0 .5-1.3l-3.25-2.92V4.5a.75.75 0 0 0-.75-.75h-1.75a.75.75 0 0 0-.75.75v1.34l-2.33-2.56Z" />
@@ -105,7 +97,7 @@ function PillarOrbitIcon({ index, reducedMotion }: { index: number; reducedMotio
             </g>
           </svg>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -123,115 +115,43 @@ function StrategicPillarCard({
   title,
   description,
   reducedMotion,
-  canHoverTilt,
   className = '',
 }: {
   index: number;
   title: string;
   description: string;
   reducedMotion: boolean;
-  canHoverTilt: boolean;
+  canHoverTilt?: boolean;
   className?: string;
 }) {
-  const cardRef = useRef<HTMLElement>(null);
-  const [hovered, setHovered] = useState(false);
-  const enableTilt = canHoverTilt && !reducedMotion;
-  const offset = PILLAR_OFFSETS[index % PILLAR_OFFSETS.length];
-
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const gx = useMotionValue(160);
-  const gy = useMotionValue(120);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [5.5, -5.5]), { stiffness: 210, damping: 24 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-5.5, 5.5]), { stiffness: 210, damping: 24 });
-  const glowBg = useMotionTemplate`radial-gradient(340px circle at ${gx}px ${gy}px, rgba(0, 181, 87, 0.14), rgba(49, 153, 213, 0.12) 45%, transparent 75%)`;
-
   return (
-    <motion.div
-      initial={
-        reducedMotion
-          ? { opacity: 1, x: 0, y: 0, scale: 1 }
-          : {
-              opacity: 0,
-              x: offset.x,
-              y: offset.y,
-              rotateX: offset.rotateX,
-              rotateY: offset.rotateY,
-              scale: offset.scale,
-            }
-      }
-      whileInView={{ opacity: 1, x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1 }}
+    <motion.article
+      initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.78, delay: index * 0.1, ease: VIYA_EASE }}
-      style={{ perspective: enableTilt ? '1150px' : undefined }}
-      className={`h-full ${className}`}
+      transition={{ duration: 0.65, delay: index * 0.08, ease: VIYA_EASE }}
+      className={`group relative flex h-full flex-col justify-between pt-6 pb-8 border-t border-[#CBE0F3] dark:border-[#34567A] ${className}`}
     >
-      <motion.article
-        ref={cardRef}
-        onMouseEnter={() => setHovered(true)}
-        onMouseMove={(e) => {
-          if (!enableTilt || !cardRef.current) return;
-          const rect = cardRef.current.getBoundingClientRect();
-          const px = e.clientX - rect.left;
-          const py = e.clientY - rect.top;
-          gx.set(px);
-          gy.set(py);
-          mx.set(px / rect.width - 0.5);
-          my.set(py / rect.height - 0.5);
-        }}
-        onMouseLeave={() => {
-          setHovered(false);
-          mx.set(0);
-          my.set(0);
-        }}
-        style={enableTilt ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined}
-        className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#CEE1F2] dark:border-[#395F85] bg-white/95 dark:bg-[#22405E]/95 p-7 sm:p-8 shadow-[0_16px_38px_-16px_rgba(21,58,89,0.14)] dark:shadow-[0_20px_44px_-16px_rgba(6,16,28,0.6)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:border-[#00B557]/80 dark:hover:border-[#55B5F2] hover:shadow-[0_28px_58px_-16px_rgba(23,110,173,0.3)] dark:hover:shadow-[0_28px_60px_-14px_rgba(59,155,224,0.36)] will-change-transform"
-      >
-        {enableTilt && (
-          <motion.div
-            aria-hidden="true"
-            style={{ background: glowBg, opacity: hovered ? 1 : 0 }}
-            className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
-          />
-        )}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#3199D5]/10 dark:via-sky-300/12 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#00B557] via-[#3199D5] to-[#7DD3FC] transition-transform duration-500 ease-out group-hover:scale-x-100"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -bottom-4 font-display text-[5.5rem] font-black leading-none text-[#176EAD]/[0.05] dark:text-[#55B5F2]/[0.07] select-none transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:text-[#00B557]/[0.1]"
-        >
-          {String(index + 1).padStart(2, '0')}
-        </span>
-
-        <div className="relative z-10">
-          <div className="flex items-center justify-between gap-4">
-            <PillarOrbitIcon index={index} reducedMotion={reducedMotion} />
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E6F6] dark:border-[#375D83] bg-[#F2F8FD] dark:bg-[#19334E] px-3 py-1 font-mono-tech text-xs font-bold tracking-wider text-[#176EAD] dark:text-[#55B5F2] transition-colors duration-300 group-hover:border-[#00B557]/50 group-hover:text-[#00B557] dark:group-hover:text-[#4ADE80]">
-              {String(index + 1).padStart(2, '0')} / 05
-            </span>
-          </div>
-          <h3 className="mt-6 text-xl sm:text-[1.35rem] font-extrabold text-[#153A59] dark:text-[#F2F7FC] tracking-tight transition-colors duration-300 group-hover:text-[#176EAD] dark:group-hover:text-[#7AC7F8]">
-            {title}
-          </h3>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
-            {description}
-          </p>
+      <div>
+        <div className="flex items-center justify-between gap-4">
+          <PillarOrbitIcon index={index} reducedMotion={reducedMotion} />
+          <span className="font-mono-tech text-xs font-bold tracking-wider text-[#176EAD] dark:text-[#55B5F2] transition-colors duration-300 group-hover:text-[#00B557] dark:group-hover:text-[#4ADE80]">
+            {String(index + 1).padStart(2, '0')} / 05
+          </span>
         </div>
+        <h3 className="mt-6 text-xl sm:text-[1.35rem] font-extrabold text-[#153A59] dark:text-[#F2F7FC] tracking-tight transition-colors duration-300 group-hover:text-[#176EAD] dark:group-hover:text-[#7AC7F8]">
+          {title}
+        </h3>
+        <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
+          {description}
+        </p>
+      </div>
 
-        <div
-          aria-hidden="true"
-          className="relative z-10 mt-6 h-[2px] w-full overflow-hidden rounded-full bg-[#E3EFFA] dark:bg-[#2D4F72]"
-        >
-          <div className="h-full w-1/3 rounded-full bg-gradient-to-r from-[#00B557] via-[#3199D5] to-[#7DD3FC] transition-all duration-500 ease-out group-hover:w-full" />
-        </div>
-      </motion.article>
-    </motion.div>
+      <div
+        aria-hidden="true"
+        className="mt-6 h-[2px] w-16 overflow-hidden rounded-full bg-gradient-to-r from-[#00B557] via-[#3199D5] to-[#7DD3FC] transition-all duration-500 ease-out group-hover:w-full"
+      />
+    </motion.article>
   );
 }
 
@@ -365,62 +285,42 @@ export function EvAbout() {
             </DirectionalReveal>
 
             <div className="lg:col-span-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 h-full">
-                <TiltSurface intensity={4} className="h-full">
-                  <ImageMaskReveal
-                    direction="left"
-                    delay={0.05}
-                    className="group relative h-full min-h-[260px] lg:min-h-[340px] rounded-2xl overflow-hidden border border-[#CEE1F2] dark:border-[#395F85] bg-[#12263C] shadow-[0_14px_34px_-14px_rgba(21,58,89,0.16)] dark:shadow-[0_16px_38px_-14px_rgba(6,16,28,0.58)] transition-[border-color,box-shadow] duration-500 hover:border-[#3199D5]/80 dark:hover:border-[#55B5F2]/80"
-                  >
-                    <ParallaxFrame offset={14} className="h-full w-full">
-                      <SafeImage
-                        src="/assets/viya/viya-office-ahmedabad.jpg"
-                        alt="Viya Electric Office Ahmedabad"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
-                      />
-                    </ParallaxFrame>
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/18 to-transparent transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-full"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 h-full">
+                <ImageMaskReveal
+                  direction="left"
+                  delay={0.05}
+                  className="group relative h-full min-h-[280px] lg:min-h-[360px] rounded-t-[120px] rounded-b-[18px] overflow-hidden bg-[#12263C] shadow-lg"
+                >
+                  <ParallaxFrame offset={14} className="h-full w-full">
+                    <SafeImage
+                      src="/assets/viya/viya-office-ahmedabad.jpg"
+                      alt="Viya Electric Office Ahmedabad"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                     />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00B557] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-                    />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D1E31]/90 via-[#0D1E31]/42 to-transparent p-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5">
-                      <p className="text-xs font-semibold text-sky-300">Corporate HQ</p>
-                      <p className="text-sm font-bold text-white">Ahmedabad, Gujarat</p>
-                    </div>
-                  </ImageMaskReveal>
-                </TiltSurface>
+                  </ParallaxFrame>
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D1E31]/90 via-[#0D1E31]/42 to-transparent p-5">
+                    <p className="text-xs font-semibold text-sky-300">Corporate HQ</p>
+                    <p className="text-sm font-bold text-white">Ahmedabad, Gujarat</p>
+                  </div>
+                </ImageMaskReveal>
 
-                <TiltSurface intensity={4} className="h-full">
-                  <ImageMaskReveal
-                    direction="right"
-                    delay={0.14}
-                    className="group relative h-full min-h-[260px] lg:min-h-[340px] rounded-2xl overflow-hidden border border-[#CEE1F2] dark:border-[#395F85] bg-[#12263C] shadow-[0_14px_34px_-14px_rgba(21,58,89,0.16)] dark:shadow-[0_16px_38px_-14px_rgba(6,16,28,0.58)] transition-[border-color,box-shadow] duration-500 hover:border-[#00B557]/80 dark:hover:border-[#55B5F2]/80"
-                  >
-                    <ParallaxFrame offset={14} className="h-full w-full">
-                      <SafeImage
-                        src="/assets/ev/ev-hero-banner.jpg"
-                        alt="Electric Vehicle Fast Charging Infrastructure"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
-                      />
-                    </ParallaxFrame>
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/18 to-transparent transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-full"
+                <ImageMaskReveal
+                  direction="right"
+                  delay={0.14}
+                  className="group relative h-full min-h-[280px] lg:min-h-[360px] rounded-t-[120px] rounded-b-[18px] overflow-hidden bg-[#12263C] shadow-lg sm:mt-8"
+                >
+                  <ParallaxFrame offset={14} className="h-full w-full">
+                    <SafeImage
+                      src="/assets/ev/ev-hero-banner.jpg"
+                      alt="Electric Vehicle Fast Charging Infrastructure"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                     />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#00B557] via-[#3199D5] to-[#7DD3FC] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-                    />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D1E31]/90 via-[#0D1E31]/42 to-transparent p-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5">
-                      <p className="text-xs font-semibold text-sky-300">Clean Mobility</p>
-                      <p className="text-sm font-bold text-white">Nationwide EV Charging</p>
-                    </div>
-                  </ImageMaskReveal>
-                </TiltSurface>
+                  </ParallaxFrame>
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D1E31]/90 via-[#0D1E31]/42 to-transparent p-5">
+                    <p className="text-xs font-semibold text-sky-300">Clean Mobility</p>
+                    <p className="text-sm font-bold text-white">Nationwide EV Charging</p>
+                  </div>
+                </ImageMaskReveal>
               </div>
             </div>
           </div>
@@ -477,30 +377,31 @@ export function EvAbout() {
             />
           </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-7">
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
             {EV_ABOUT_DATA.services.map((service, idx) => (
-              <motion.div
+              <motion.article
                 key={service.title}
-                initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+                initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.6, delay: idx * 0.08, ease: VIYA_EASE }}
-                className="h-full"
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: VIYA_EASE }}
+                className="group flex items-start gap-5 pb-8 border-b border-white/20"
               >
-                <article className="group relative flex h-full flex-col items-center text-center overflow-hidden rounded-2xl border border-[#00B557]/55 dark:border-[#3F6890]/80 bg-white/95 dark:bg-[#1E3B59]/94 backdrop-blur-md p-7 sm:p-8 shadow-[0_18px_40px_-14px_rgba(7,18,32,0.38)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#00B557] dark:hover:border-[#55B5F2] hover:shadow-[0_26px_52px_-14px_rgba(23,110,173,0.45)]">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#00B557] via-[#3199D5] to-[#7DD3FC] transition-transform duration-500 ease-out group-hover:scale-x-100"
-                  />
+                <div className="shrink-0">
                   <CapabilityServiceIcon index={idx} />
-                  <h3 className="mt-5 text-xl font-extrabold text-[#153A59] dark:text-[#F2F7FC] tracking-tight">
+                </div>
+                <div className="min-w-0">
+                  <span className="font-mono-tech text-xs font-bold text-sky-300">
+                    {String(idx + 1).padStart(2, '0')} · CAPABILITY
+                  </span>
+                  <h3 className="mt-1.5 text-xl font-extrabold text-white tracking-tight">
                     {service.title}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
+                  <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-sky-100/90">
                     {service.description}
                   </p>
-                </article>
-              </motion.div>
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>
@@ -511,72 +412,43 @@ export function EvAbout() {
         aria-labelledby="ev-vision-heading"
         className="relative overflow-hidden py-20 lg:py-28 border-b border-[#CDE0F2] dark:border-[#2F5275] bg-gradient-to-b from-[#EDF6FD] via-[#F4F9FE] to-[#E5F0FA] dark:from-[#162E47] dark:via-[#1B3552] dark:to-[#152B43]"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <motion.div
-            animate={reducedMotion ? undefined : { opacity: [0.3, 0.52, 0.3], scale: [1, 1.07, 1] }}
-            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -left-24 top-16 h-96 w-96 rounded-full bg-[#3199D5]/16 dark:bg-[#3B9BE0]/20 blur-[110px]"
-          />
-          <motion.div
-            animate={reducedMotion ? undefined : { opacity: [0.25, 0.45, 0.25], scale: [1.05, 0.96, 1.05] }}
-            transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-[#00B557]/12 dark:bg-[#55B5F2]/16 blur-[120px]"
-          />
-        </div>
-
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <motion.div
               initial={reducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, x: -24, scale: 0.96 }}
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.78, delay: 0.1, ease: VIYA_EASE }}
-              className="lg:col-span-5 relative flex items-stretch"
+              className="lg:col-span-5 relative"
             >
-              <motion.div
-                aria-hidden="true"
-                style={reducedMotion ? undefined : { y: visionIllusY }}
-                animate={reducedMotion ? undefined : { rotate: [0, -3.5, 0] }}
-                transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -bottom-8 -left-5 h-56 w-56 sm:h-64 sm:w-64 opacity-25 dark:opacity-30 will-change-transform"
-              >
-                <SafeImage src="/assets/ev/ev-illustration.png" alt="" className="h-full w-full object-contain" />
-              </motion.div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-6 -right-6 h-48 w-48 rounded-full bg-[#3199D5]/22 dark:bg-[#55B5F2]/22 blur-3xl"
-              />
-              <div className="group relative z-10 flex w-full flex-col overflow-hidden rounded-3xl border border-[#CBE0F3] dark:border-[#3D658C] bg-white dark:bg-[#1E3B59] p-2.5 shadow-[0_24px_56px_-18px_rgba(21,58,89,0.24)] dark:shadow-[0_26px_60px_-16px_rgba(5,15,28,0.68)]">
-                <div className="relative min-h-[360px] lg:min-h-full flex-1 w-full overflow-hidden rounded-2xl bg-[#DCEBF8] dark:bg-[#162E47]">
-                  <motion.div
-                    style={reducedMotion ? undefined : { y: visionImgY }}
-                    className="h-[114%] w-full -mt-[7%] will-change-transform"
-                  >
-                    <SafeImage
-                      src="/assets/ev/ev-renewable-energy.jpg"
-                      alt="Renewable Energy Powering India's Electric Mobility Future"
-                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </motion.div>
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D2137]/92 via-[#0D2137]/50 to-transparent p-6 sm:p-7">
-                    <p className="text-xs font-semibold tracking-wider text-sky-300">
-                      New Era of Sustainability
-                    </p>
-                    <p className="mt-1.5 text-xl font-extrabold text-white leading-snug">
-                      Clean Energy &amp; Nationwide EV Mobility
-                    </p>
-                  </div>
+              <div className="group relative min-h-[380px] lg:min-h-[480px] w-full overflow-hidden rounded-t-[190px] rounded-b-[24px] bg-[#DCEBF8] dark:bg-[#162E47] shadow-xl">
+                <motion.div
+                  style={reducedMotion ? undefined : { y: visionImgY }}
+                  className="h-[114%] w-full -mt-[7%] will-change-transform"
+                >
+                  <SafeImage
+                    src="/assets/ev/ev-renewable-energy.jpg"
+                    alt="Renewable Energy Powering India's Electric Mobility Future"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </motion.div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D2137]/92 via-[#0D2137]/50 to-transparent p-7">
+                  <p className="text-xs font-semibold tracking-wider text-sky-300">
+                    New Era of Sustainability
+                  </p>
+                  <p className="mt-1.5 text-xl font-extrabold text-white leading-snug">
+                    Clean Energy &amp; Nationwide EV Mobility
+                  </p>
                 </div>
               </div>
             </motion.div>
 
-            <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-7 flex flex-col justify-between gap-10">
               <motion.article
                 initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.68, delay: 0.08, ease: VIYA_EASE }}
-                className="group relative overflow-hidden rounded-3xl border border-[#CBE0F3] dark:border-[#3B628A] bg-white/95 dark:bg-[#22405E]/95 p-7 sm:p-9 shadow-[0_18px_44px_-18px_rgba(21,58,89,0.16)] dark:shadow-[0_22px_48px_-16px_rgba(5,15,28,0.62)] transition-all duration-300 hover:border-[#3199D5] dark:hover:border-[#55B5F2]"
               >
                 <div className="flex items-center justify-between gap-4">
                   <div>
@@ -590,8 +462,8 @@ export function EvAbout() {
                       {EV_ABOUT_DATA.visionHeading}
                     </h2>
                   </div>
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#CDE0F2] dark:border-[#3D658C] bg-gradient-to-br from-[#EAF3FC] to-[#D6E9FA] dark:from-[#17314D] dark:to-[#24486D] text-[#176EAD] dark:text-[#55B5F2] transition-transform duration-300 group-hover:scale-105">
-                    <Eye className="h-6 w-6" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#CDE0F2] dark:border-[#3D658C] text-[#176EAD] dark:text-[#55B5F2]">
+                    <Eye className="h-5 w-5" />
                   </div>
                 </div>
                 <motion.div
@@ -605,69 +477,52 @@ export function EvAbout() {
                 <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#2C4A66] dark:text-[#E2EEF9] font-medium">
                   {EV_ABOUT_DATA.visionText}
                 </p>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00B557] transition-transform duration-500 ease-out group-hover:scale-x-100"
-                />
               </motion.article>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 flex-1">
+              <div className="pt-8 border-t border-[#CBE0F3] dark:border-[#34567A] grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <motion.article
-                  initial={reducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -18, y: 12 }}
-                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  initial={reducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 'some' }}
-                  transition={{ duration: 0.62, delay: 0.14, ease: VIYA_EASE }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#CEE1F2] dark:border-[#395F85] bg-white/95 dark:bg-[#23415F]/95 p-6 sm:p-7 shadow-[0_14px_34px_-16px_rgba(21,58,89,0.13)] dark:shadow-[0_18px_40px_-16px_rgba(6,16,28,0.56)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#3199D5] dark:hover:border-[#55B5F2]"
+                  transition={{ duration: 0.6, delay: 0.12, ease: VIYA_EASE }}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono-tech text-xs font-semibold text-[#176EAD] dark:text-[#55B5F2]">
-                        02 · Commitment
-                      </span>
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3FC] dark:bg-[#18334E] text-[#176EAD] dark:text-[#55B5F2] transition-transform duration-300 group-hover:scale-105">
-                        <Zap className="h-5 w-5" />
-                      </div>
-                    </div>
-                    <h3 className="mt-3 text-lg sm:text-xl font-extrabold text-[#153A59] dark:text-[#F2F7FC] tracking-tight">
-                      {EV_ABOUT_DATA.chargingHeading}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
-                      {EV_ABOUT_DATA.chargingText}
-                    </p>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#176EAD]/10 dark:bg-[#55B5F2]/15 text-[#176EAD] dark:text-[#55B5F2]">
+                      <Zap className="h-4 w-4" />
+                    </span>
+                    <span className="font-mono-tech text-xs font-semibold text-[#176EAD] dark:text-[#55B5F2]">
+                      02 · Commitment
+                    </span>
                   </div>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#176EAD] to-[#3199D5] transition-transform duration-500 ease-out group-hover:scale-x-100"
-                  />
+                  <h3 className="mt-3 text-lg sm:text-xl font-extrabold text-[#153A59] dark:text-[#F2F7FC] tracking-tight">
+                    {EV_ABOUT_DATA.chargingHeading}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
+                    {EV_ABOUT_DATA.chargingText}
+                  </p>
                 </motion.article>
 
                 <motion.article
-                  initial={reducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 18, y: 12 }}
-                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  initial={reducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 'some' }}
-                  transition={{ duration: 0.62, delay: 0.2, ease: VIYA_EASE }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#CEE1F2] dark:border-[#395F85] bg-gradient-to-br from-white via-[#F4FAFF] to-[#E6F3FD] dark:from-[#1B3A5B] dark:via-[#1F466E] dark:to-[#162F4A] p-6 sm:p-7 shadow-[0_14px_34px_-16px_rgba(21,58,89,0.13)] dark:shadow-[0_18px_40px_-16px_rgba(6,16,28,0.56)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#3199D5] dark:hover:border-[#55B5F2]"
+                  transition={{ duration: 0.6, delay: 0.18, ease: VIYA_EASE }}
+                  className="sm:border-l sm:border-[#CBE0F3] dark:sm:border-[#34567A] sm:pl-8"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono-tech text-xs font-semibold text-[#176EAD] dark:text-[#55B5F2]">
-                        03 · Our Purpose
-                      </span>
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF3FC] dark:bg-[#18334E] text-[#176EAD] dark:text-[#55B5F2] transition-transform duration-300 group-hover:scale-105">
-                        <Target className="h-5 w-5" />
-                      </div>
-                    </div>
-                    <h3 className="mt-3 text-lg sm:text-xl font-extrabold tracking-[0.26em] text-[#153A59] dark:text-[#F2F7FC]">
-                      {EV_ABOUT_DATA.aimHeading}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
-                      {EV_ABOUT_DATA.aimText}
-                    </p>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#00A859]/10 dark:bg-[#1FD17A]/15 text-[#00A859] dark:text-[#1FD17A]">
+                      <Target className="h-4 w-4" />
+                    </span>
+                    <span className="font-mono-tech text-xs font-semibold text-[#00A859] dark:text-[#1FD17A]">
+                      03 · Our Purpose
+                    </span>
                   </div>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00B557] dark:from-[#55B5F2] dark:to-[#00B557] transition-transform duration-500 ease-out group-hover:scale-x-100"
-                  />
+                  <h3 className="mt-3 text-lg sm:text-xl font-extrabold tracking-[0.26em] text-[#153A59] dark:text-[#F2F7FC]">
+                    {EV_ABOUT_DATA.aimHeading}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
+                    {EV_ABOUT_DATA.aimText}
+                  </p>
                 </motion.article>
               </div>
             </div>
@@ -676,19 +531,6 @@ export function EvAbout() {
       </section>
 
       <section className="relative overflow-hidden py-20 lg:py-28 viya-surface">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <motion.div
-            animate={reducedMotion ? undefined : { opacity: [0.22, 0.42, 0.22], scale: [1, 1.08, 1] }}
-            transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-[#00B557]/12 dark:bg-[#00B557]/16 blur-[110px]"
-          />
-          <motion.div
-            animate={reducedMotion ? undefined : { opacity: [0.25, 0.48, 0.25], scale: [1.05, 0.96, 1.05] }}
-            transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-[#3199D5]/14 dark:bg-[#3B9BE0]/20 blur-[120px]"
-          />
-        </div>
-
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <motion.p

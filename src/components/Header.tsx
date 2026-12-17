@@ -5,6 +5,7 @@ import { ArrowRight, Menu, Sun, X, Zap } from 'lucide-react';
 import { ThemeToggle, useTheme } from '../context/ThemeContext';
 import { DivisionType, EV_NAV_ITEMS, NavItem, SOLAR_NAV_ITEMS } from '../data/siteData';
 import { SafeImage } from './SafeImage';
+import { useTransparentViyaLogo } from './TransparentViyaLogo';
 
 interface HeaderProps {
   section: DivisionType;
@@ -20,6 +21,7 @@ export function Header({
   const location = useLocation();
   const prefersReduced = useReducedMotion();
   const { isNight } = useTheme();
+  const transparentLogoSrc = useTransparentViyaLogo();
   const activeDivision: 'ev' | 'solar' | null =
     section === 'ev' ? 'ev' : section === 'solar' ? 'solar' : null;
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -99,33 +101,37 @@ export function Header({
             transition={{ type: 'spring', stiffness: 420, damping: 22 }}
             aria-label="Viya Electric Private Limited — Go to Main Company Portal"
             title="Switch to Viya Electric Main Company Portal"
-            className="group relative inline-flex items-center rounded-xl focus-visible:outline-2 cursor-pointer"
+            className="group relative inline-flex items-center focus-visible:outline-2 focus-visible:outline-[#176EAD] focus-visible:outline-offset-4 rounded-lg cursor-pointer"
           >
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute -inset-1 rounded-xl bg-gradient-to-tr from-[#176EAD]/35 via-[#3B9BE0]/25 to-[#00B557]/25 blur-md transition-opacity duration-300 ${
-                section === 'portal' || hoveredTarget === 'portal'
-                  ? 'opacity-90'
-                  : 'opacity-0 group-hover:opacity-80'
-              }`}
-            />
             <div
               id="viya-header-logo-target"
-              className={`relative h-14 sm:h-16 w-auto overflow-hidden rounded-xl bg-white px-3 py-1.5 border border-[#B8D7F2] shadow-sm flex items-center justify-center shrink-0 ${
+              className={`relative h-[58px] sm:h-[68px] md:h-[74px] w-auto flex items-center justify-start shrink-0 ${
                 hideLogoDuringIntro ? 'opacity-0' : 'opacity-100'
               }`}
             >
+              <SafeImage
+                src={transparentLogoSrc}
+                alt="Viya Electric Private Limited"
+                className="relative z-10 h-full w-auto object-contain select-none"
+              />
               {!prefersReduced && (section === 'portal' || hoveredTarget === 'portal') && (
                 <span
                   aria-hidden="true"
-                  className="viya-header-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-sky-200/75 to-transparent"
-                />
+                  style={{
+                    WebkitMaskImage: `url('${transparentLogoSrc}')`,
+                    maskImage: `url('${transparentLogoSrc}')`,
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskPosition: 'center',
+                    maskPosition: 'center',
+                  }}
+                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+                >
+                  <span className="viya-header-shimmer block h-full w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
+                </span>
               )}
-              <SafeImage
-                src="/assets/viya/viya-logo-white-bg.png"
-                alt="Viya Electric Private Limited"
-                className="relative z-10 h-full w-auto object-contain"
-              />
             </div>
           </motion.a>
         </motion.div>
