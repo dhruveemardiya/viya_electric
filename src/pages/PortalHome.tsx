@@ -12,11 +12,9 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Compass,
   MapPin,
   Sparkles,
   Sun,
-  Target,
   Zap,
 } from 'lucide-react';
 import { COMPANY_INFO, DivisionType, HeroSlide, PORTAL_HERO_SLIDES } from '../data/siteData';
@@ -554,176 +552,84 @@ function PortalSplitOpening({ triggerKey = 0 }: { triggerKey?: number }) {
   );
 }
 
-const OVERVIEW_PILLARS = [
+const PORTAL_PILLAR_ITEMS = [
   {
-    number: '01',
-    title: COMPANY_OVERVIEW.missionHeading,
+    id: 'mission',
+    heading: COMPANY_OVERVIEW.missionHeading,
     text: COMPANY_OVERVIEW.missionText,
-    icon: Compass,
-    gradient: 'from-[#176EAD] via-[#3199D5] to-[#7DD3FC]',
-    glowColor: 'rgba(49, 153, 213, 0.16)',
-    ringColor: '#3199D5',
-    hoverBorder: 'hover:border-[#3199D5]/80 dark:hover:border-[#55B5F2]/80',
+    imageSrc: '/src/assets/images/viya_hero_solar_farm_1797235957634.jpg',
+    imageAlt: 'Viya Electric solar energy landscape supporting our mission',
+    accentBar: 'from-[#D9A441] via-[#3199D5] to-[#7DD3FC]',
+    ringBorder: 'border-[#E8C77A]/60 dark:border-[#E8C77A]/35',
   },
   {
-    number: '02',
-    title: COMPANY_OVERVIEW.chargingHeading,
+    id: 'charging',
+    heading: COMPANY_OVERVIEW.chargingHeading,
     text: COMPANY_OVERVIEW.chargingText,
-    icon: Zap,
-    gradient: 'from-[#00A859] via-[#176EAD] to-[#55B5F2]',
-    glowColor: 'rgba(0, 168, 89, 0.16)',
-    ringColor: '#00A859',
-    hoverBorder: 'hover:border-[#00A859]/80 dark:hover:border-[#1FD17A]/80',
+    imageSrc: '/src/assets/images/viya_hero_ev_charging_1797235955986.jpg',
+    imageAlt: 'Viya EV fast charging station powering sustainable mobility',
+    accentBar: 'from-[#00A859] via-[#176EAD] to-[#55B5F2]',
+    ringBorder: 'border-[#00A859]/45 dark:border-[#1FD17A]/35',
   },
   {
-    number: '03',
-    title: COMPANY_OVERVIEW.aimHeading,
+    id: 'aim',
+    heading: COMPANY_OVERVIEW.aimHeading,
     text: COMPANY_OVERVIEW.aimText,
-    icon: Target,
-    gradient: 'from-[#D9A441] via-[#3199D5] to-[#7DD3FC]',
-    glowColor: 'rgba(217, 164, 65, 0.16)',
-    ringColor: '#D9A441',
-    hoverBorder: 'hover:border-[#D9A441]/80 dark:hover:border-[#E8C77A]/80',
+    imageSrc: '/src/assets/images/viya_hero_clean_mobility_1797235954899.jpg',
+    imageAlt: 'Integrated solar canopy and EV fast-charging hub representing Viya Electric AIM',
+    accentBar: 'from-[#D9A441] via-[#176EAD] to-[#00A859]',
+    ringBorder: 'border-[#3199D5]/45 dark:border-[#55B5F2]/35',
   },
 ];
 
-function OverviewPillarCard({
-  item,
-  idx,
-  cardsInView,
-  prefersReduced,
-}: {
-  item: (typeof OVERVIEW_PILLARS)[number];
-  idx: number;
-  cardsInView: boolean;
-  prefersReduced: boolean;
-}) {
-  const Icon = item.icon;
-  const cardRef = useRef<HTMLElement>(null);
-  const delay = idx * 0.11;
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--pillar-mx', `${e.clientX - rect.left}px`);
-    el.style.setProperty('--pillar-my', `${e.clientY - rect.top}px`);
-  };
-
-  const initialPos = prefersReduced
-    ? { opacity: 0 }
-    : idx === 0
-      ? { opacity: 0, x: -20, y: 18, scale: 0.96 }
-      : idx === 1
-        ? { opacity: 0, x: 0, y: 26, scale: 0.95 }
-        : { opacity: 0, x: 20, y: 18, scale: 0.96 };
-
+function OverviewPillarsShowcase({ prefersReduced }: { prefersReduced: boolean }) {
   return (
-    <motion.div
-      initial={initialPos}
-      animate={cardsInView ? { opacity: 1, x: 0, y: 0, scale: 1 } : undefined}
-      transition={
-        prefersReduced
-          ? { duration: 0.25 }
-          : { duration: 0.68, delay, ease: VIYA_EASE }
-      }
-      className="h-full"
-    >
-      <TiltSurface intensity={4} className="h-full">
-        <article
-          ref={cardRef}
-          onMouseMove={handleMouseMove}
-          className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-tl-[44px] rounded-br-[44px] rounded-tr-[14px] rounded-bl-[14px] border border-[#D4E5F5] dark:border-[#36597B] bg-white dark:bg-[#203C59] p-6 sm:p-7 lg:p-8 shadow-[0_14px_34px_-16px_rgba(21,58,89,0.13)] dark:shadow-[0_18px_42px_-16px_rgba(6,16,28,0.62)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${item.hoverBorder} hover:shadow-[0_24px_48px_-14px_rgba(23,110,173,0.24)] dark:hover:shadow-[0_26px_54px_-14px_rgba(59,155,224,0.32)]`}
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            style={{
-              background: `radial-gradient(300px circle at var(--pillar-mx, 50%) var(--pillar-my, 25%), ${item.glowColor}, transparent 72%)`,
+    <div className="mt-14 lg:mt-18 pt-12 lg:pt-14 border-t viya-border">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 items-start">
+        {PORTAL_PILLAR_ITEMS.map((item, idx) => (
+          <motion.article
+            key={item.id}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{
+              duration: prefersReduced ? 0.2 : 0.55,
+              delay: prefersReduced ? 0 : idx * 0.1,
+              ease: VIYA_EASE,
             }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-full"
-          />
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r ${item.gradient} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100`}
-          />
-
-          <div className="relative z-10">
-            <div className="flex items-center justify-between gap-4">
-              <div className="relative flex h-14 w-14 items-center justify-center">
-                {!prefersReduced && (
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 56 56"
-                    className="pointer-events-none absolute inset-0 h-full w-full viya-value-orbit"
-                  >
-                    <circle
-                      cx="28"
-                      cy="28"
-                      r="26"
-                      fill="none"
-                      stroke={item.ringColor}
-                      strokeOpacity="0.42"
-                      strokeWidth="1.25"
-                      strokeDasharray="4 6"
-                    />
-                  </svg>
-                )}
-                <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#C6DDF2] dark:border-[#3D658C] bg-gradient-to-br from-[#EAF3FC] to-[#DCECF9] dark:from-[#17314D] dark:to-[#274666] text-[#176EAD] dark:text-[#7DD3FC] shadow-xs transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:border-[#3199D5] dark:group-hover:border-[#7DD3FC]">
-                  <Icon
-                    className={`h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      idx === 0
-                        ? 'group-hover:rotate-45'
-                        : idx === 1
-                          ? 'group-hover:-translate-y-0.5 group-hover:scale-110'
-                          : 'group-hover:scale-115'
-                    }`}
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-
-              <span className="font-mono-tech text-xl font-extrabold tracking-tight text-[#176EAD]/55 dark:text-[#7DD3FC]/60 transition-colors duration-300 group-hover:text-[#176EAD] dark:group-hover:text-[#7DD3FC]">
-                {item.number}
-              </span>
-            </div>
-
-            <h3 className="mt-5 font-display text-xl font-extrabold tracking-tight viya-heading transition-colors duration-200 group-hover:text-[var(--viya-primary)]">
-              {item.title}
-            </h3>
-            <p className="mt-3 text-sm sm:text-[15px] leading-[1.7] viya-body">
-              {item.text}
-            </p>
-          </div>
-
-          <div className="relative z-10 mt-6 pt-4 border-t border-[#E1EEF9] dark:border-[#335474]">
-            <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#E1EEF9] dark:bg-[#17304B]">
-              <motion.div
-                initial={{ scaleX: prefersReduced ? 1 : 0 }}
-                animate={cardsInView ? { scaleX: 1 } : undefined}
-                transition={{
-                  duration: prefersReduced ? 0 : 1.05,
-                  delay: prefersReduced ? 0 : delay + 0.16,
-                  ease: VIYA_EASE,
-                }}
-                className={`h-full w-full origin-left rounded-full bg-gradient-to-r ${item.gradient}`}
+            className="group flex flex-col items-center text-center pt-2"
+          >
+            <div
+              className={`w-40 sm:w-44 md:w-36 lg:w-44 aspect-[4/3] mx-auto overflow-hidden rounded-2xl border ${item.ringBorder} bg-[#0F243A] shadow-md`}
+            >
+              <SafeImage
+                src={item.imageSrc}
+                alt={item.imageAlt}
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
               />
             </div>
-          </div>
-        </article>
-      </TiltSurface>
-    </motion.div>
+
+            <h3 className="mt-5 md:min-h-[3.25rem] flex items-center justify-center font-display text-lg sm:text-xl font-extrabold leading-snug tracking-tight viya-heading text-balance transition-colors duration-200 group-hover:text-[var(--viya-primary)]">
+              {item.heading}
+            </h3>
+
+            <div
+              className={`mx-auto mt-3.5 h-[2.5px] w-14 rounded-full bg-gradient-to-r ${item.accentBar} transition-all duration-500 group-hover:w-24`}
+            />
+
+            <p className="mt-4 text-sm sm:text-[15px] leading-[1.78] viya-body max-w-[34ch] mx-auto text-pretty">
+              {item.text}
+            </p>
+          </motion.article>
+        ))}
+      </div>
+    </div>
   );
 }
 
 function CompanyOverviewSection() {
   const topRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
   const topInView = useInView(topRef, { once: true, amount: 0.2 });
-  const cardsInView = useInView(cardsRef, { once: true, amount: 0.2 });
   const prefersReduced = !!useReducedMotion();
 
   return (
@@ -796,13 +702,13 @@ function CompanyOverviewSection() {
             }}
             className="lg:col-span-6"
           >
-            <TiltSurface intensity={4.5} className="w-full">
-              <ImageMaskReveal className="group relative overflow-hidden rounded-tl-[72px] rounded-br-[72px] rounded-tr-[20px] rounded-bl-[20px] border border-[#CFE2F4] dark:border-[#36597B] bg-[#12263C] shadow-[0_22px_50px_-18px_rgba(21,58,89,0.24)] dark:shadow-[0_24px_54px_-18px_rgba(5,14,26,0.72)] aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] transition-[border-color,box-shadow] duration-500 hover:border-[#3199D5]/75 dark:hover:border-[#55B5F2]/75">
+            <TiltSurface intensity={4.5} className="w-full max-w-[460px] sm:max-w-[480px] lg:max-w-[500px] mx-auto">
+              <ImageMaskReveal className="group relative aspect-square w-full overflow-hidden rounded-3xl border border-[#CFE2F4] dark:border-[#36597B] bg-[#12263C] shadow-[0_22px_50px_-18px_rgba(21,58,89,0.24)] dark:shadow-[0_24px_54px_-18px_rgba(5,14,26,0.72)] transition-[border-color,box-shadow] duration-500 hover:border-[#3199D5]/75 dark:hover:border-[#55B5F2]/75">
                 <ParallaxFrame offset={16} className="h-full w-full">
                   <SafeImage
                     src="/assets/viya/viya-office-ahmedabad.jpg"
                     alt="Viya Electric Private Limited Corporate Office Ahmedabad"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                   />
                 </ParallaxFrame>
                 <div
@@ -835,19 +741,7 @@ function CompanyOverviewSection() {
           </motion.div>
         </div>
 
-        <div ref={cardsRef} className="mt-16 lg:mt-20 pt-14 lg:pt-16 border-t viya-border">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch">
-            {OVERVIEW_PILLARS.map((item, idx) => (
-              <OverviewPillarCard
-                key={item.number}
-                item={item}
-                idx={idx}
-                cardsInView={cardsInView}
-                prefersReduced={prefersReduced}
-              />
-            ))}
-          </div>
-        </div>
+        <OverviewPillarsShowcase prefersReduced={prefersReduced} />
       </div>
     </section>
   );
@@ -944,12 +838,12 @@ function DivisionShowcaseCard({
 
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: 0 } : undefined}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
+      animate={inView ? { opacity: 1 } : undefined}
       transition={{
-        duration: prefersReduced ? 0.25 : 0.72,
+        duration: prefersReduced ? 0.2 : 0.28,
         delay: prefersReduced ? 0 : card.delay,
-        ease: VIYA_EASE,
+        ease: [0.22, 1, 0.36, 1],
       }}
       className="h-full"
     >
@@ -982,14 +876,22 @@ function DivisionShowcaseCard({
 
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#DCEBF7] dark:bg-[#152B43]">
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0.72, scale: 1.09 }}
-            animate={inView ? { opacity: 1, scale: 1.03 } : undefined}
+            initial={
+              prefersReduced
+                ? { opacity: 1 }
+                : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 1 }
+            }
+            animate={
+              inView
+                ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
+                : undefined
+            }
             transition={{
-              duration: prefersReduced ? 0 : 0.95,
+              duration: prefersReduced ? 0.2 : 0.95,
               delay: prefersReduced ? 0 : card.delay,
-              ease: VIYA_EASE,
+              ease: [0.22, 1, 0.36, 1],
             }}
-            className="h-full w-full will-change-transform"
+            className="h-full w-full will-change-[clip-path]"
           >
             <motion.div
               style={prefersReduced ? undefined : { x: parallaxX, y: parallaxY }}
@@ -1000,7 +902,6 @@ function DivisionShowcaseCard({
               <SafeImage
                 src={card.imageSrc}
                 alt={card.imageAlt}
-                loading="lazy"
                 decoding="async"
                 draggable={false}
                 className="h-full w-full object-cover object-center select-none"
@@ -1024,7 +925,16 @@ function DivisionShowcaseCard({
             }`}
           />
 
-          <div className="pointer-events-none absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 flex items-end justify-between gap-3">
+          <motion.div
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+            animate={inView ? { opacity: 1, y: 0 } : undefined}
+            transition={{
+              duration: prefersReduced ? 0.2 : 0.35,
+              delay: prefersReduced ? 0 : card.delay + 0.72,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="pointer-events-none absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 flex items-end justify-between gap-3"
+          >
             <div className="rounded-lg bg-white/95 px-3.5 py-2 shadow-md border border-white/70">
               <SafeImage
                 src={card.logoSrc}
@@ -1035,11 +945,19 @@ function DivisionShowcaseCard({
             <span className="text-xs sm:text-[13px] font-semibold text-[#F2F8FF] tracking-wide drop-shadow-[0_1px_6px_rgba(8,24,42,0.75)]">
               {card.mediaBadgeText}
             </span>
-          </div>
+          </motion.div>
         </div>
 
         <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-          <div>
+          <motion.div
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+            animate={inView ? { opacity: 1, y: 0 } : undefined}
+            transition={{
+              duration: prefersReduced ? 0.2 : 0.5,
+              delay: prefersReduced ? 0 : card.delay + 0.95,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
             <p
               className={`text-xs font-bold tracking-[0.14em] uppercase ${
                 isEv
@@ -1061,9 +979,18 @@ function DivisionShowcaseCard({
             <p className="mt-3 text-sm sm:text-[15px] leading-relaxed viya-body">
               {card.description}
             </p>
-          </div>
+          </motion.div>
 
-          <div className="mt-7 pt-5 border-t border-[#E1EEF8] dark:border-[#2E5073] flex flex-wrap items-center justify-between gap-4">
+          <motion.div
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            animate={inView ? { opacity: 1, y: 0 } : undefined}
+            transition={{
+              duration: prefersReduced ? 0.2 : 0.45,
+              delay: prefersReduced ? 0 : card.delay + 1.07,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mt-7 pt-5 border-t border-[#E1EEF8] dark:border-[#2E5073] flex flex-wrap items-center justify-between gap-4"
+          >
             <span className="text-xs font-medium viya-muted">{card.capabilities}</span>
             <span
               className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-300 group-hover:brightness-105 ${
@@ -1078,7 +1005,7 @@ function DivisionShowcaseCard({
                 aria-hidden="true"
               />
             </span>
-          </div>
+          </motion.div>
         </div>
       </Link>
     </motion.div>
@@ -1091,7 +1018,7 @@ function CleanEnergyDivisionsSection({
   onSwitchDivision?: (target: DivisionType) => void;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.14 });
+  const inView = useInView(sectionRef, { once: true, amount: 'some' });
   const prefersReduced = !!useReducedMotion();
 
   return (

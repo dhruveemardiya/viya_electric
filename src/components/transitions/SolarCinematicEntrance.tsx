@@ -71,7 +71,7 @@ const SUN_MOTES = [
   { cx: '88%', cy: '44%', size: 3.5, delay: 0.5, color: '#FFF3D9' },
 ];
 
-function SolarEquipmentStation({
+const SolarEquipmentStation = React.memo(function SolarEquipmentStation({
   invX,
   invY,
   bessX,
@@ -83,7 +83,6 @@ function SolarEquipmentStation({
   pylonTopY,
   showInverterActive,
   showStorageActive,
-  storageLevel,
   showDistributionActive,
   reducedMotion,
 }: {
@@ -98,7 +97,7 @@ function SolarEquipmentStation({
   pylonTopY: number;
   showInverterActive: boolean;
   showStorageActive: boolean;
-  storageLevel: number;
+  storageLevel?: number;
   showDistributionActive: boolean;
   reducedMotion: boolean;
 }) {
@@ -205,36 +204,42 @@ function SolarEquipmentStation({
           strokeWidth="1.3"
         />
 
-        {/* 4 Progressive Vertical Battery Cells Filling Upward */}
+        {/* 4 Progressive Vertical Battery Cells Filling Upward via GPU-friendly Framer Motion */}
         {[0, 1, 2, 3].map((cellIdx) => {
-          const threshold = (cellIdx + 1) * 25;
-          const active = showStorageActive && storageLevel >= threshold - 18;
           const barX = 22 + cellIdx * 15;
-          const barHeight = active
-            ? Math.max(4, Math.round((Math.min(storageLevel, threshold) / threshold) * 38))
-            : 4;
           return (
             <g key={cellIdx}>
               <rect x={barX} y="30" width="10" height="40" rx="2" fill="#0F2638" />
-              <rect
+              <motion.rect
                 x={barX + 1}
-                y={31 + (38 - barHeight)}
+                y="31"
                 width="8"
-                height={barHeight}
+                height="38"
                 rx="1.5"
-                fill={active ? '#4ADE80' : '#334155'}
+                style={{ originX: 0.5, originY: 1, transformBox: 'fill-box' }}
+                initial={{ scaleY: 0.12 }}
+                animate={{
+                  scaleY: showStorageActive ? 1 : 0.12,
+                  fill: showStorageActive ? '#4ADE80' : '#334155',
+                }}
+                transition={{
+                  duration: reducedMotion ? 0.1 : 0.34,
+                  delay: reducedMotion || !showStorageActive ? 0 : cellIdx * 0.16,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               />
             </g>
           );
         })}
 
-        <rect
+        <motion.rect
           x="22"
           y="74"
           width="56"
           height="2.5"
           rx="1"
-          fill={showStorageActive && storageLevel >= 95 ? '#4ADE80' : '#334155'}
+          animate={{ fill: showStorageActive ? '#4ADE80' : '#334155' }}
+          transition={{ duration: 0.25, delay: showStorageActive && !reducedMotion ? 0.65 : 0 }}
         />
       </g>
 
@@ -329,9 +334,9 @@ function SolarEquipmentStation({
       </g>
     </>
   );
-}
+});
 
-function EnergyPathList({
+const EnergyPathList = React.memo(function EnergyPathList({
   paths,
   active,
   baseDelay,
@@ -403,7 +408,7 @@ function EnergyPathList({
       ))}
     </>
   );
-}
+});
 
 export default function SolarCinematicEntrance({
   onNavigateReady,
@@ -489,7 +494,6 @@ export default function SolarCinematicEntrance({
     }
 
     const timers: number[] = [];
-    let rafId = 0;
 
     // 1. Faster Sunrise & Panel Activation Right -> Left (0.58s)
     timers.push(window.setTimeout(() => setEnergyStage('activate'), 580));
@@ -497,24 +501,16 @@ export default function SolarCinematicEntrance({
     // 2. Electricity flows from panels -> Inverter (1.18s)
     timers.push(window.setTimeout(() => setEnergyStage('generate'), 1180));
 
-    // 3. Energy converted -> Battery Storage fills -> Grid Distribution (1.72s -> 2.57s)
+    // 3. Energy converted -> Battery Storage fills -> Grid Distribution (1.72s -> 2.57s) without per-frame React re-renders
     timers.push(
       window.setTimeout(() => {
         setEnergyStage('storage');
-        const start = performance.now();
-        const dur = 850;
-        const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / dur);
-          const eased = 1 - Math.pow(1 - t, 2.2);
-          setStorageLevel(Math.round(24 + eased * 76));
-          if (t < 1 && !finishedRef.current) {
-            rafId = window.requestAnimationFrame(tick);
-          } else {
-            setStorageLevel(100);
-          }
-        };
-        rafId = window.requestAnimationFrame(tick);
       }, 1720)
+    );
+    timers.push(
+      window.setTimeout(() => {
+        setStorageLevel(100);
+      }, 2480)
     );
 
     // 4. Complete Luminous Solar Vista Hold (2.62s -> 3.38s)
@@ -541,7 +537,6 @@ export default function SolarCinematicEntrance({
     );
 
     return () => {
-      window.cancelAnimationFrame(rafId);
       timers.forEach((id) => window.clearTimeout(id));
     };
   }, [prefersReduced]);
@@ -564,20 +559,20 @@ export default function SolarCinematicEntrance({
       role="dialog"
       aria-modal="true"
       aria-label="Solar energy generation sequence"
-      initial={prefersReduced ? { opacity: 1 } : { clipPath: 'inset(0 0 0 100%)', opacity: 1 }}
+      initial={prefersReduced ? { opacity: 1 } : { x: '100%', opacity: 1 }}
       animate={
         skipping
-          ? { opacity: 0, clipPath: 'inset(0 0 0 0%)' }
+          ? { opacity: 0, x: '0%' }
           : revealExit
-            ? { clipPath: 'inset(0 100% 0 0%)', opacity: 1 }
-            : { clipPath: 'inset(0 0 0 0%)', opacity: 1 }
+            ? { x: '-100%', opacity: 1 }
+            : { x: '0%', opacity: 1 }
       }
       exit={{ opacity: 0 }}
       transition={{
-        clipPath: { duration: revealExit ? 0.38 : 0.32, ease: [0.16, 1, 0.3, 1] },
+        x: { duration: revealExit ? 0.36 : 0.3, ease: [0.16, 1, 0.3, 1] },
         opacity: { duration: skipping ? 0.2 : 0.14 },
       }}
-      className={`fixed inset-0 z-[100] w-screen min-h-[100svh] h-[100svh] pointer-events-auto overflow-hidden select-none ${
+      className={`fixed inset-0 z-[100] w-screen min-h-[100svh] h-[100svh] pointer-events-auto overflow-hidden select-none will-change-transform ${
         isNight ? 'bg-[#1D2D3D]' : 'bg-[#FFF8E8]'
       }`}
     >

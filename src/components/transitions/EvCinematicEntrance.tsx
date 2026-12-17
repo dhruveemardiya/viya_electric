@@ -81,10 +81,16 @@ function BatteryPackGraphic({
   percent,
   phase,
   reducedMotion,
+  pctTextRef,
+  batFillRef,
+  batGlossRef,
 }: {
   percent: number;
   phase: string;
   reducedMotion: boolean;
+  pctTextRef?: React.RefObject<HTMLSpanElement | null>;
+  batFillRef?: React.RefObject<SVGRectElement | null>;
+  batGlossRef?: React.RefObject<SVGRectElement | null>;
 }) {
   const isLow = percent < 32 && phase === 'approach';
   const isCharging = phase === 'charging';
@@ -151,6 +157,7 @@ function BatteryPackGraphic({
           />
           <rect x="6" y="8" width="100" height="36" rx="5" fill="#0F2033" />
           <rect
+            ref={batFillRef}
             x="6"
             y="8"
             width={fillWidth}
@@ -159,6 +166,7 @@ function BatteryPackGraphic({
             fill="url(#ev-hud-bat-fill)"
           />
           <rect
+            ref={batGlossRef}
             x="7"
             y="9.5"
             width={Math.max(4, fillWidth - 2)}
@@ -231,6 +239,7 @@ function BatteryPackGraphic({
             />
           )}
           <span
+            ref={pctTextRef}
             className={`font-mono text-2xl sm:text-[26px] font-extrabold leading-none tabular-nums transition-colors duration-150 ${colors.textClass}`}
           >
             {percent}%
@@ -258,7 +267,7 @@ function BatteryPackGraphic({
   );
 }
 
-function TurbineWheel({
+const TurbineWheel = React.memo(function TurbineWheel({
   cx,
   cy,
   wheelRotate,
@@ -328,7 +337,7 @@ function TurbineWheel({
       </motion.g>
     </g>
   );
-}
+});
 
 export default function EvCinematicEntrance({
   onNavigateReady,
@@ -337,6 +346,9 @@ export default function EvCinematicEntrance({
   const { isNight } = useTheme();
   const prefersReduced = !!useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
+  const pctTextRef = useRef<HTMLSpanElement>(null);
+  const batFillRef = useRef<SVGRectElement>(null);
+  const batGlossRef = useRef<SVGRectElement>(null);
 
   const onNavigateReadyRef = useRef(onNavigateReady);
   onNavigateReadyRef.current = onNavigateReady;
@@ -560,17 +572,28 @@ export default function EvCinematicEntrance({
       }, 950)
     );
 
-    // 3. Smooth Fast Battery Charging 18% -> 100% (1.22s -> 2.27s)
+    // 3. Smooth Fast Battery Charging 18% -> 100% (1.22s -> 2.27s) without per-frame React re-renders
     timers.push(
       window.setTimeout(() => {
         setPhase('charging');
         const startTime = performance.now();
         const chargeDur = 1050;
+        let lastTier = 0;
         const tick = (now: number) => {
           const t = Math.min(1, (now - startTime) / chargeDur);
           const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
           const nextPct = Math.round(18 + eased * 82);
-          setBatteryPercent(nextPct);
+          const fillW = Math.max(8, Math.round(nextPct));
+          if (pctTextRef.current) pctTextRef.current.textContent = `${nextPct}%`;
+          if (batFillRef.current) batFillRef.current.setAttribute('width', String(fillW));
+          if (batGlossRef.current) batGlossRef.current.setAttribute('width', String(Math.max(4, fillW - 2)));
+
+          const tier = nextPct >= 85 ? 3 : nextPct >= 62 ? 2 : nextPct >= 32 ? 1 : 0;
+          if (tier !== lastTier) {
+            lastTier = tier;
+            setBatteryPercent(nextPct);
+          }
+
           if (t < 1 && !finishedRef.current) {
             rafId = window.requestAnimationFrame(tick);
           }
@@ -660,20 +683,20 @@ export default function EvCinematicEntrance({
       role="dialog"
       aria-modal="true"
       aria-label="EV charging sequence"
-      initial={prefersReduced ? { opacity: 1 } : { clipPath: 'inset(0 100% 0 0)', opacity: 1 }}
+      initial={prefersReduced ? { opacity: 1 } : { x: '-100%', opacity: 1 }}
       animate={
         skipping
-          ? { opacity: 0, clipPath: 'inset(0 0% 0 0)' }
+          ? { opacity: 0, x: '0%' }
           : revealExit
-            ? { clipPath: 'inset(0 0% 0 100%)', opacity: 1 }
-            : { clipPath: 'inset(0 0% 0 0)', opacity: 1 }
+            ? { x: '100%', opacity: 1 }
+            : { x: '0%', opacity: 1 }
       }
       exit={{ opacity: 0 }}
       transition={{
-        clipPath: { duration: revealExit ? 0.38 : 0.28, ease: [0.16, 1, 0.3, 1] },
+        x: { duration: revealExit ? 0.36 : 0.28, ease: [0.16, 1, 0.3, 1] },
         opacity: { duration: skipping ? 0.2 : 0.14 },
       }}
-      className={`fixed inset-0 z-[100] w-screen min-h-[100svh] h-[100svh] pointer-events-auto overflow-hidden select-none ${
+      className={`fixed inset-0 z-[100] w-screen min-h-[100svh] h-[100svh] pointer-events-auto overflow-hidden select-none will-change-transform ${
         isNight ? 'bg-[#081F3A]' : 'bg-[#DDF2FA]'
       }`}
     >
@@ -1352,6 +1375,9 @@ export default function EvCinematicEntrance({
             percent={batteryPercent}
             phase={phase}
             reducedMotion={prefersReduced}
+            pctTextRef={pctTextRef}
+            batFillRef={batFillRef}
+            batGlossRef={batGlossRef}
           />
         </div>
       </motion.div>

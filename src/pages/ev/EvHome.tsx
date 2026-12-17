@@ -836,41 +836,18 @@ function EcosystemCard({
       className="group flex h-full flex-col justify-between pb-5 border-b border-[#CBE0F3]/80 dark:border-[#34567A]/80"
     >
       <div>
-        <div className="relative mx-auto w-full max-w-[236px] h-36 sm:h-40">
+        <div className="relative mx-auto w-full max-w-[250px] h-64 sm:h-72">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 translate-x-2 translate-y-2 rounded-tl-[60px] rounded-br-[60px] rounded-tr-[14px] rounded-bl-[14px] border border-[#00A859]/35 dark:border-[#1FD17A]/35 bg-gradient-to-br from-[#176EAD]/15 to-[#00A859]/20 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2.5 group-hover:translate-y-2.5"
+            className="pointer-events-none absolute inset-0 translate-x-2 translate-y-2 rounded-t-[180px] rounded-b-[24px] border border-[#00A859]/35 dark:border-[#1FD17A]/35 bg-gradient-to-br from-[#176EAD]/15 to-[#00A859]/20 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2.5 group-hover:translate-y-2.5"
           />
-          <div className="relative z-10 h-full w-full overflow-hidden rounded-tl-[60px] rounded-br-[60px] rounded-tr-[14px] rounded-bl-[14px] border border-[#176EAD]/35 dark:border-[#55B5F2]/40 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.3)] transition-all duration-300 group-hover:border-[#00A859] dark:group-hover:border-[#1FD17A]">
+          <div className="relative z-10 h-full w-full overflow-hidden rounded-t-[180px] rounded-b-[24px] border border-[#176EAD]/35 dark:border-[#55B5F2]/40 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.3)] transition-all duration-300 group-hover:border-[#00A859] dark:group-hover:border-[#1FD17A]">
             <SafeImage
               src={meta.showcaseImage}
               alt={meta.imageAlt}
               fallbackLabel={title}
               className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
             />
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 240 160"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-            >
-              <path
-                d="M 8 64 C 8 24, 24 8, 64 8 L 150 8"
-                fill="none"
-                stroke="#38BDF8"
-                strokeOpacity="0.65"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 96 152 L 176 152 C 216 152, 232 136, 232 96"
-                fill="none"
-                stroke="#4ADE80"
-                strokeOpacity="0.7"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
           </div>
         </div>
 
@@ -1274,7 +1251,7 @@ export function EvHome() {
               <motion.div
                 whileHover={reducedMotion ? undefined : { y: -4 }}
                 transition={{ duration: 0.35, ease: VIYA_EASE }}
-                className="group relative min-h-[340px] sm:min-h-[400px] rounded-t-[180px] rounded-b-[24px] overflow-hidden bg-gradient-to-br from-[#0A1D33] via-[#122D4A] to-[#174877] p-6 sm:p-8 flex flex-col justify-between shadow-xl"
+                className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#0A1D33] via-[#122D4A] to-[#174877] p-5 sm:p-7 flex flex-col justify-between shadow-xl"
               >
                 <ParallaxFrame offset={14} className="pointer-events-none absolute inset-0">
                   <SafeImage
@@ -1293,11 +1270,11 @@ export function EvHome() {
                   <span className="font-mono-tech text-sky-200/85">IEC 61851</span>
                 </div>
 
-                <div className="relative z-10 my-4 flex items-center justify-center">
+                <div className="relative z-10 my-2 flex flex-1 min-h-0 items-center justify-center">
                   <SafeImage
                     src="/assets/ev/products/dc-ccs2-charger-detail.png"
                     alt="Viya EV DC CCS2 Fast Charger"
-                    className="h-52 sm:h-64 w-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:scale-105"
+                    className="max-h-full w-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
 
@@ -1464,7 +1441,53 @@ export function EvHome() {
 
       <NumbersSection variant="ev" />
 
-      <section className="relative overflow-hidden py-12 lg:py-16 border-b viya-border bg-gradient-to-b from-[#EDF6FD] via-[#E4F2FC] to-[#EBF5FD] dark:from-[#162D46] dark:via-[#1B3654] dark:to-[#152B43]">
+      <section className="relative overflow-hidden pt-16 pb-14 lg:pt-20 lg:pb-16 border-b viya-border bg-gradient-to-r from-[#F4FAFF] via-[#ECF8F3] to-[#E6F4FE] dark:from-[#1B344D] dark:via-[#22415E] dark:to-[#1B344D]">
+        {/* Layered Curved Wave Background inspired by reference, using EV Blue/Green palette */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient id="ev-partner-wave-base" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="currentColor" stopOpacity="1" />
+              <stop offset="55%" stopColor="currentColor" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="currentColor" stopOpacity="0.86" />
+            </linearGradient>
+          </defs>
+
+          {/* Upper subtle accent rim wave */}
+          <path
+            d="M0,18 C280,52 620,26 960,12 C1190,2 1340,14 1440,34 L1440,240 L0,240 Z"
+            className="fill-[#BBE0F7]/70 dark:fill-[#1D4872]/65"
+          />
+
+          {/* Main sweeping wave body */}
+          <path
+            d="M0,28 C300,60 660,34 1000,18 C1220,8 1350,20 1440,42 L1440,240 L0,240 Z"
+            className="fill-[#EDF6FD] dark:fill-[#193554]"
+          />
+
+          {/* Right-side sweeping layered curve 1 */}
+          <path
+            d="M930,240 C1030,148 1190,94 1440,78 L1440,240 Z"
+            className="fill-[#D7ECFA]/75 dark:fill-[#144466]/65"
+          />
+
+          {/* Right-side sweeping layered curve 2 */}
+          <path
+            d="M1065,240 C1150,172 1280,128 1440,114 L1440,240 Z"
+            className="fill-[#C5E7E4]/65 dark:fill-[#0F4D5A]/60"
+          />
+        </svg>
+
+        {/* Subtle EV radial glow on left/right */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(49,153,213,0.16)_0%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(56,189,248,0.14)_0%,transparent_72%)]"
+        />
+
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <EvPartnerBanner />
         </div>

@@ -1,24 +1,8 @@
-import React, { Component, Suspense, lazy, useCallback } from 'react';
+import React, { Component, useCallback } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { DivisionType } from '../data/siteData';
-
-const EvCinematicEntrance = lazy(() => import('./transitions/EvCinematicEntrance'));
-const SolarCinematicEntrance = lazy(() => import('./transitions/SolarCinematicEntrance'));
-
-function TransitionBackdropFallback({ target }: { target: DivisionType }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`fixed inset-0 z-[100] w-screen min-h-[100svh] h-[100svh] pointer-events-auto ${
-        target === 'ev'
-          ? 'bg-[#04172E]'
-          : target === 'solar'
-            ? 'bg-[#FBF2DA]'
-            : 'bg-[#F4FAFF]'
-      }`}
-    />
-  );
-}
+import EvCinematicEntrance from './transitions/EvCinematicEntrance';
+import SolarCinematicEntrance from './transitions/SolarCinematicEntrance';
 
 interface TransitionErrorBoundaryProps {
   onFallback: () => void;
@@ -63,24 +47,20 @@ export function DivisionTransitionOverlay({
     <AnimatePresence>
       {targetSection === 'ev' && (
         <TransitionErrorBoundary key="ev-boundary" onFallback={handleErrorFallback}>
-          <Suspense fallback={<TransitionBackdropFallback target="ev" />}>
-            <EvCinematicEntrance
-              key="ev"
-              onNavigateReady={onNavigateReady}
-              onComplete={onComplete}
-            />
-          </Suspense>
+          <EvCinematicEntrance
+            key="ev"
+            onNavigateReady={onNavigateReady}
+            onComplete={onComplete}
+          />
         </TransitionErrorBoundary>
       )}
       {targetSection === 'solar' && (
         <TransitionErrorBoundary key="solar-boundary" onFallback={handleErrorFallback}>
-          <Suspense fallback={<TransitionBackdropFallback target="solar" />}>
-            <SolarCinematicEntrance
-              key="solar"
-              onNavigateReady={onNavigateReady}
-              onComplete={onComplete}
-            />
-          </Suspense>
+          <SolarCinematicEntrance
+            key="solar"
+            onNavigateReady={onNavigateReady}
+            onComplete={onComplete}
+          />
         </TransitionErrorBoundary>
       )}
     </AnimatePresence>

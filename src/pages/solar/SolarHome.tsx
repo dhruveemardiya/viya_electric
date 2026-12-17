@@ -180,42 +180,92 @@ const VALUE_CARDS = [
   {
     icon: ShieldCheck,
     tag: 'Partnership',
+    colClass: 'md:col-span-2 lg:col-span-7',
+    shellShape: 'rounded-tl-[56px] rounded-br-[56px] rounded-tr-[20px] rounded-bl-[20px]',
+    surfaceBg:
+      'bg-gradient-to-br from-[#FFFDF7] via-[#FFF6E3] to-[#F8EBD0]/75 dark:from-[#324D64]/90 dark:via-[#2B4358]/80 dark:to-[#24384B]/85',
+    glowBg:
+      'bg-[radial-gradient(circle_at_85%_18%,rgba(217,164,65,0.22)_0%,rgba(135,151,106,0.10)_45%,transparent_72%)]',
+    iconShape: 'rounded-[18px_28px_18px_28px]',
     iconBg:
-      'bg-[#FFF3D9] dark:bg-[#435D70] text-[#B8862D] dark:text-[#E8C77A] border-[#E8C77A]/55 dark:border-[#637487]',
-    topBar: 'from-[#D9A441] via-[#F3D18B] to-[#87976A]',
-    ringColor: 'text-[#D9A441]/45 dark:text-[#E8C77A]/45',
+      'bg-[#FFF3D9] dark:bg-[#435D70] text-[#B8862D] dark:text-[#F3D18B] border-[#E8C77A]/65 dark:border-[#637487]',
+    accentBar: 'from-[#D9A441] via-[#F3D18B] to-[#87976A]',
+    borderTone: 'border-[#E6D3AA]/80 dark:border-[#5B6F82]/80',
+    backdropLayer:
+      'rounded-tl-[56px] rounded-br-[56px] rounded-tr-[20px] rounded-bl-[20px] translate-x-2.5 translate-y-2.5 bg-gradient-to-br from-[#E8C77A]/22 to-[#87976A]/14 dark:from-[#E8C77A]/12 dark:to-[#87976A]/10',
+    staggerOffset: '',
   },
   {
     icon: Lightbulb,
     tag: 'Future-Ready',
+    colClass: 'md:col-span-1 lg:col-span-5',
+    shellShape: 'rounded-tr-[56px] rounded-bl-[56px] rounded-tl-[20px] rounded-br-[20px]',
+    surfaceBg:
+      'bg-gradient-to-bl from-[#FAF7EF] via-[#F5F1E4] to-[#E8EDE0]/75 dark:from-[#2E495F]/90 dark:via-[#294155]/85 dark:to-[#2B434A]/80',
+    glowBg:
+      'bg-[radial-gradient(circle_at_18%_82%,rgba(135,151,106,0.24)_0%,rgba(232,199,122,0.12)_48%,transparent_74%)]',
+    iconShape: 'rounded-t-[24px] rounded-b-[10px]',
     iconBg:
-      'bg-[#F7F0E3] dark:bg-[#435D70] text-[#7A8C5E] dark:text-[#F3D18B] border-[#A8B89A]/55 dark:border-[#637487]',
-    topBar: 'from-[#87976A] via-[#E8C77A] to-[#D9A441]',
-    ringColor: 'text-[#87976A]/45 dark:text-[#A8B89A]/45',
+      'bg-[#F2F4EA] dark:bg-[#3B5566] text-[#6F8254] dark:text-[#BFD1A6] border-[#A8B89A]/65 dark:border-[#5C7284]',
+    accentBar: 'from-[#87976A] via-[#E8C77A] to-[#D9A441]',
+    borderTone: 'border-[#D5DEC8]/85 dark:border-[#576D7E]/80',
+    backdropLayer:
+      'rounded-tr-[56px] rounded-bl-[56px] rounded-tl-[20px] rounded-br-[20px] -translate-x-2 translate-y-2.5 bg-gradient-to-bl from-[#87976A]/18 to-[#F3D18B]/18 dark:from-[#87976A]/14 dark:to-[#E8C77A]/10',
+    staggerOffset: '',
   },
   {
     icon: Zap,
     tag: 'Momentum',
+    colClass: 'md:col-span-1 lg:col-span-4',
+    shellShape: 'rounded-[40px_16px_44px_16px]',
+    surfaceBg:
+      'bg-gradient-to-br from-[#FFFBF2] via-[#FFF4DD] to-[#F7E8C6]/70 dark:from-[#304A61]/90 dark:via-[#283E53]/85 dark:to-[#25384B]/85',
+    glowBg:
+      'bg-[radial-gradient(circle_at_82%_20%,rgba(232,199,122,0.26)_0%,rgba(217,164,65,0.08)_50%,transparent_75%)]',
+    iconShape: 'rounded-[14px_26px_14px_26px]',
     iconBg:
-      'bg-[#FFF3D9] dark:bg-[#435D70] text-[#C68E28] dark:text-[#E8C77A] border-[#E8C77A]/55 dark:border-[#637487]',
-    topBar: 'from-[#E8C77A] via-[#D9A441] to-[#F3D18B]',
-    ringColor: 'text-[#D9A441]/45 dark:text-[#F3D18B]/45',
+      'bg-[#FFF3D9] dark:bg-[#435D70] text-[#C68E28] dark:text-[#F3D18B] border-[#E8C77A]/65 dark:border-[#637487]',
+    accentBar: 'from-[#E8C77A] via-[#D9A441] to-[#F3D18B]',
+    borderTone: 'border-[#E7D5AE]/80 dark:border-[#5A6F82]/80',
+    backdropLayer:
+      'rounded-[40px_16px_44px_16px] translate-x-2 translate-y-2 bg-gradient-to-br from-[#F3D18B]/20 to-transparent dark:from-[#E8C77A]/10 dark:to-transparent',
+    staggerOffset: '',
   },
   {
     icon: Users,
     tag: 'Inclusion',
+    colClass: 'md:col-span-1 lg:col-span-4',
+    shellShape: 'rounded-[18px_48px_18px_48px]',
+    surfaceBg:
+      'bg-gradient-to-tr from-[#F7F6EE] via-[#F2EFE3] to-[#E6ECDC]/80 dark:from-[#2C465A]/90 dark:via-[#273E52]/85 dark:to-[#294048]/85',
+    glowBg:
+      'bg-[radial-gradient(circle_at_50%_15%,rgba(168,184,154,0.24)_0%,rgba(232,199,122,0.12)_50%,transparent_75%)]',
+    iconShape: 'rounded-t-[22px] rounded-b-[12px]',
     iconBg:
-      'bg-[#F7F0E3] dark:bg-[#435D70] text-[#7A8C5E] dark:text-[#A8B89A] border-[#A8B89A]/55 dark:border-[#637487]',
-    topBar: 'from-[#A8B89A] via-[#E8C77A] to-[#D9A441]',
-    ringColor: 'text-[#87976A]/45 dark:text-[#A8B89A]/45',
+      'bg-[#F2F4EA] dark:bg-[#3B5566] text-[#6F8254] dark:text-[#BFD1A6] border-[#A8B89A]/65 dark:border-[#5C7284]',
+    accentBar: 'from-[#A8B89A] via-[#E8C77A] to-[#D9A441]',
+    borderTone: 'border-[#D5DEC8]/85 dark:border-[#576D7E]/80',
+    backdropLayer:
+      'rounded-[18px_48px_18px_48px] -translate-x-2 translate-y-2 bg-gradient-to-tr from-[#87976A]/18 to-[#E8C77A]/14 dark:from-[#87976A]/12 dark:to-transparent',
+    staggerOffset: 'lg:-translate-y-2.5',
   },
   {
     icon: Award,
     tag: 'Quality',
+    colClass: 'md:col-span-1 lg:col-span-4',
+    shellShape: 'rounded-[44px_20px_48px_16px]',
+    surfaceBg:
+      'bg-gradient-to-bl from-[#FFFDF7] via-[#FDF3DC] to-[#EFEAD8]/80 dark:from-[#334F67]/90 dark:via-[#2B4358]/85 dark:to-[#253B4E]/85',
+    glowBg:
+      'bg-[radial-gradient(circle_at_80%_80%,rgba(217,164,65,0.22)_0%,rgba(135,151,106,0.14)_48%,transparent_76%)]',
+    iconShape: 'rounded-[24px_12px_24px_12px]',
     iconBg:
-      'bg-[#FFF3D9] dark:bg-[#435D70] text-[#B8862D] dark:text-[#F3D18B] border-[#E8C77A]/55 dark:border-[#637487]',
-    topBar: 'from-[#D9A441] via-[#E8C77A] to-[#87976A]',
-    ringColor: 'text-[#D9A441]/45 dark:text-[#E8C77A]/45',
+      'bg-[#FFF3D9] dark:bg-[#435D70] text-[#B8862D] dark:text-[#F3D18B] border-[#E8C77A]/65 dark:border-[#637487]',
+    accentBar: 'from-[#D9A441] via-[#E8C77A] to-[#87976A]',
+    borderTone: 'border-[#E6D3AA]/85 dark:border-[#5B6F82]/80',
+    backdropLayer:
+      'rounded-[44px_20px_48px_16px] translate-x-2 translate-y-2 bg-gradient-to-bl from-[#D9A441]/20 to-[#87976A]/14 dark:from-[#E8C77A]/12 dark:to-[#87976A]/10',
+    staggerOffset: 'lg:translate-y-1',
   },
 ];
 
@@ -223,58 +273,97 @@ function SolarValueCard({
   title,
   description,
   idx,
-  colClass,
   prefersReduced,
 }: {
   title: string;
   description: string;
   idx: number;
-  colClass: string;
   prefersReduced: boolean;
-  canHoverTilt?: boolean;
 }) {
   const meta = VALUE_CARDS[idx] ?? VALUE_CARDS[0];
   const IconComp = meta.icon;
+  const isFeatured = idx === 0;
 
   return (
-    <motion.article
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
+    <motion.div
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: prefersReduced ? 0 : 0.5, delay: prefersReduced ? 0 : idx * 0.07, ease: VIYA_EASE }}
-      className={`group relative flex h-full flex-col justify-between pt-6 pb-7 border-t border-[#E9DFC9] dark:border-[#637487] ${colClass}`}
+      transition={{
+        duration: prefersReduced ? 0 : 0.6,
+        delay: prefersReduced ? 0 : idx * 0.08,
+        ease: VIYA_EASE,
+      }}
+      whileHover={prefersReduced ? undefined : { y: -5 }}
+      className={`group relative h-full ${meta.colClass} ${meta.staggerOffset}`}
     >
-      <div>
-        <div className="flex items-center justify-between gap-3">
-          <div className="relative flex h-14 w-14 items-center justify-center">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full border border-[#D9A441]/35 dark:border-[#E8C77A]/35 transition-transform duration-300 group-hover:scale-110"
-            />
+      {/* Subtle offset organic silhouette layer */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 ${meta.backdropLayer} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:translate-y-3`}
+      />
+
+      <article
+        className={`relative flex h-full flex-col justify-between overflow-hidden border ${meta.borderTone} ${meta.shellShape} ${meta.surfaceBg} p-6 sm:p-8 shadow-[0_14px_38px_-18px_rgba(143,100,29,0.22)] dark:shadow-[0_18px_40px_-18px_rgba(12,24,38,0.55)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-16px_rgba(184,134,45,0.28)] dark:group-hover:shadow-[0_24px_50px_-16px_rgba(232,199,122,0.16)]`}
+      >
+        {/* Soft sunlit hover aura */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 ${meta.glowBg} opacity-65 transition-opacity duration-500 group-hover:opacity-100`}
+        />
+
+        {/* Delicate subtle watermark number */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-3 right-5 select-none font-display text-7xl sm:text-8xl font-extrabold leading-none tracking-tighter text-[#D9A441]/[0.08] dark:text-[#F3D18B]/[0.07] transition-transform duration-500 group-hover:scale-105"
+        >
+          0{idx + 1}
+        </span>
+
+        <div className="relative z-10">
+          <div className="flex items-center justify-between gap-3">
             <div
-              className={`relative flex h-11 w-11 items-center justify-center rounded-full border shadow-xs transition-transform duration-300 group-hover:scale-105 ${meta.iconBg}`}
+              className={`relative flex h-12 w-12 items-center justify-center border ${meta.iconShape} ${meta.iconBg} shadow-xs transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:rotate-3`}
             >
               <IconComp className="h-5 w-5" aria-hidden="true" />
             </div>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9A441]/30 dark:border-[#E8C77A]/25 bg-[#FFFDF8]/75 dark:bg-[#1F3345]/55 px-3 py-1 font-mono-tech text-[11px] font-bold tracking-widest uppercase text-[#9A6E21] dark:text-[#F3D18B]">
+              <span>0{idx + 1}</span>
+              <span className="opacity-50">·</span>
+              <span>{meta.tag}</span>
+            </span>
           </div>
-          <span className="font-mono-tech text-xs font-bold tracking-widest uppercase text-[#B8862D] dark:text-[#E8C77A]">
-            0{idx + 1} · {meta.tag}
-          </span>
+
+          <h3
+            className={`mt-6 font-display font-extrabold tracking-tight viya-heading transition-colors duration-300 group-hover:text-[var(--viya-primary)] ${
+              isFeatured ? 'text-2xl sm:text-[1.65rem]' : 'text-xl sm:text-[1.32rem]'
+            }`}
+          >
+            {title}
+          </h3>
+
+          <p
+            className={`mt-3 leading-[1.75] viya-body ${
+              isFeatured ? 'text-[15px] sm:text-base max-w-2xl' : 'text-sm sm:text-[15px]'
+            }`}
+          >
+            {description}
+          </p>
         </div>
 
-        <h3 className="mt-5 font-display text-xl font-extrabold tracking-tight viya-heading transition-colors duration-200 group-hover:text-[var(--viya-primary)]">
-          {title}
-        </h3>
-        <p className="mt-2.5 text-sm sm:text-[15px] leading-[1.7] viya-body">
-          {description}
-        </p>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className={`mt-6 h-[2.5px] w-14 rounded-full bg-gradient-to-r ${meta.topBar} transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full`}
-      />
-    </motion.article>
+        <div className="relative z-10 mt-7 flex items-center gap-2.5">
+          <div
+            aria-hidden="true"
+            className={`h-[3px] w-12 rounded-full bg-gradient-to-r ${meta.accentBar} transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-28`}
+          />
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-full bg-[#D9A441]/55 dark:bg-[#E8C77A]/55 transition-transform duration-500 group-hover:scale-125"
+          />
+        </div>
+      </article>
+    </motion.div>
   );
 }
 
@@ -619,6 +708,44 @@ export function SolarHome() {
       </section>
 
       <section className="relative py-16 lg:py-24 viya-surface-secondary border-y viya-border overflow-hidden">
+        {/* Ambient Sunlight & Natural Sage Organic Backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(243,209,139,0.28)_0%,rgba(217,164,65,0.08)_48%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(232,199,122,0.14)_0%,transparent_70%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(135,151,106,0.20)_0%,rgba(168,184,154,0.06)_50%,transparent_74%)] dark:bg-[radial-gradient(circle,rgba(135,151,106,0.12)_0%,transparent_72%)]"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 360"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[320px] w-full opacity-45 dark:opacity-25"
+        >
+          <defs>
+            <linearGradient id="ourValueWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(217,164,65,0)" />
+              <stop offset="30%" stopColor="rgba(217,164,65,0.45)" />
+              <stop offset="68%" stopColor="rgba(135,151,106,0.45)" />
+              <stop offset="100%" stopColor="rgba(135,151,106,0)" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,190 C280,90 540,285 880,170 C1120,88 1290,195 1440,140"
+            fill="none"
+            stroke="url(#ourValueWaveGrad)"
+            strokeWidth="1.6"
+          />
+          <path
+            d="M0,225 C340,130 610,305 940,195 C1160,120 1320,220 1440,175"
+            fill="none"
+            stroke="url(#ourValueWaveGrad)"
+            strokeWidth="1"
+            strokeDasharray="6 8"
+          />
+        </svg>
+
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ClipReveal className="max-w-2xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase viya-primary-text">
@@ -641,27 +768,16 @@ export function SolarHome() {
             />
           </ClipReveal>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
-            {SOLAR_HOME_DATA.values.map((val, idx) => {
-              const colClass =
-                idx === 3
-                  ? 'lg:col-span-2 lg:col-start-2'
-                  : idx === 4
-                    ? 'sm:col-span-2 sm:w-full sm:max-w-[calc(50%-0.75rem)] sm:mx-auto lg:max-w-none lg:mx-0 lg:col-span-2 lg:col-start-4'
-                    : 'lg:col-span-2';
-
-              return (
-                <SolarValueCard
-                  key={val.title}
-                  title={val.title}
-                  description={val.description}
-                  idx={idx}
-                  colClass={colClass}
-                  prefersReduced={prefersReduced}
-                  canHoverTilt={canHoverTilt}
-                />
-              );
-            })}
+          <div className="mt-12 lg:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-7 lg:gap-8 items-stretch">
+            {SOLAR_HOME_DATA.values.map((val, idx) => (
+              <SolarValueCard
+                key={val.title}
+                title={val.title}
+                description={val.description}
+                idx={idx}
+                prefersReduced={prefersReduced}
+              />
+            ))}
           </div>
         </div>
       </section>

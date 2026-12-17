@@ -13,6 +13,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { DivisionType } from './data/siteData';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { BackToTopButton } from './components/BackToTopButton';
 import { RouteView, VIYA_EASE } from './components/MotionPrimitives';
 import { DivisionTransitionOverlay } from './components/Transitions';
 import { PortalHome } from './pages/PortalHome';
@@ -196,6 +197,8 @@ function AppShell() {
         onPortalLogoClick={handlePortalLogoClick}
         onSwitchDivision={handleSwitchDivision}
       />
+
+      <BackToTopButton section={activeDivision} hidden={targetSection !== null} />
     </div>
   );
 }

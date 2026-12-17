@@ -67,7 +67,7 @@ export function NumbersSection({
     variant === 'solar'
       ? 'bg-[#FFF3D9]/70 dark:bg-[#304B62] border-y border-[#E9DFC9] dark:border-[#637487]'
       : variant === 'ev'
-        ? 'bg-gradient-to-r from-[#F4FAFF] via-[#ECF8F3] to-[#E6F4FE] dark:from-[#1B344D] dark:via-[#22415E] dark:to-[#1B344D] border-y border-[#C7E3DE] dark:border-[#4A6D8C]'
+        ? 'bg-gradient-to-r from-[#F4FAFF] via-[#ECF8F3] to-[#E6F4FE] dark:from-[#1B344D] dark:via-[#22415E] dark:to-[#1B344D] border-t border-[#C7E3DE] dark:border-[#4A6D8C]'
         : 'bg-[#F4F9F9] dark:bg-[#24405D] border-y border-[#D8E6E4] dark:border-[#4D6C8A]';
 
   const dividerClasses =

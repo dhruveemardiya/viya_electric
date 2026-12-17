@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Menu, Sun, X, Zap } from 'lucide-react';
@@ -26,6 +26,7 @@ export function Header({
     section === 'ev' ? 'ev' : section === 'solar' ? 'solar' : null;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const scrolledRef = useRef(false);
   const [hoveredTarget, setHoveredTarget] = useState<'portal' | 'ev' | 'solar' | null>(null);
 
   useEffect(() => {
@@ -33,10 +34,29 @@ export function Header({
   }, [location.pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let rafId = 0;
+    const syncScrollState = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      // Hysteresis prevents rapid toggling/flicker near the top threshold
+      const next = scrolledRef.current ? y > 12 : y > 28;
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next;
+        setScrolled(next);
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(syncScrollState);
+    };
+
+    syncScrollState();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const isTransparentHeroHeader = isNight && section === 'portal' && !scrolled && !mobileOpen;
@@ -69,10 +89,14 @@ export function Header({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: prefersReduced ? 0 : 0.55, ease: [0.16, 1, 0.3, 1] }}
       onMouseLeave={() => setHoveredTarget(null)}
-      className={`viya-glass-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`viya-glass-header fixed top-0 left-0 right-0 z-50 ${
+        prefersReduced ? '' : 'transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
+      } ${
         isTransparentHeroHeader
           ? 'bg-[#091828]/42 border-b border-white/18 shadow-[0_14px_40px_-14px_rgba(3,12,24,0.72),inset_0_1px_0_rgba(255,255,255,0.16)]'
-          : 'border-b border-white/60 dark:border-sky-300/20 shadow-[0_12px_36px_-14px_rgba(21,58,89,0.22),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_14px_40px_-12px_rgba(4,12,24,0.72),inset_0_1px_0_rgba(147,197,253,0.18)]'
+          : scrolled
+            ? 'backdrop-blur-xl border-b border-[#CFE0F0]/80 dark:border-sky-300/25 shadow-[0_14px_38px_-12px_rgba(16,45,74,0.24),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_16px_44px_-12px_rgba(4,12,24,0.82),inset_0_1px_0_rgba(147,197,253,0.2)]'
+            : 'border-b border-white/60 dark:border-sky-300/20 shadow-[0_12px_36px_-14px_rgba(21,58,89,0.22),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_14px_40px_-12px_rgba(4,12,24,0.72),inset_0_1px_0_rgba(147,197,253,0.18)]'
       }`}
       style={isTransparentHeroHeader ? undefined : { backgroundColor: 'var(--viya-header-bg)' }}
     >
@@ -84,7 +108,11 @@ export function Header({
             : 'bg-gradient-to-b from-white/45 via-white/10 to-transparent dark:from-sky-200/[0.08] dark:via-transparent dark:to-transparent'
         }`}
       />
-      <div className="relative z-10 mx-auto flex md:grid md:grid-cols-[1fr_auto_1fr] h-[76px] sm:h-[84px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div
+        className={`relative z-10 mx-auto flex md:grid md:grid-cols-[1fr_auto_1fr] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 ${
+          prefersReduced ? '' : 'transition-[height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
+        } ${scrolled ? 'h-[60px] sm:h-[64px]' : 'h-[76px] sm:h-[84px]'}`}
+      >
         <motion.div
           initial={prefersReduced || hideLogoDuringIntro ? false : { opacity: 0, x: -14 }}
           animate={{ opacity: 1, x: 0 }}
@@ -105,9 +133,13 @@ export function Header({
           >
             <div
               id="viya-header-logo-target"
-              className={`relative h-[58px] sm:h-[68px] md:h-[74px] w-auto flex items-center justify-start shrink-0 ${
-                hideLogoDuringIntro ? 'opacity-0' : 'opacity-100'
-              }`}
+              className={`relative w-auto flex items-center justify-start shrink-0 ${
+                prefersReduced ? '' : 'transition-[height,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
+              } ${
+                scrolled
+                  ? 'h-[44px] sm:h-[48px] md:h-[52px]'
+                  : 'h-[58px] sm:h-[68px] md:h-[74px]'
+              } ${hideLogoDuringIntro ? 'opacity-0' : 'opacity-100'}`}
             >
               <SafeImage
                 src={transparentLogoSrc}
@@ -140,7 +172,9 @@ export function Header({
           <div
             role="tablist"
             aria-label="Select Viya Electric Division"
-            className={`hidden md:inline-flex justify-self-center items-center gap-1 p-1.5 rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
+            className={`hidden md:inline-flex justify-self-center items-center gap-1 rounded-2xl border backdrop-blur-xl ${
+              prefersReduced ? '' : 'transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
+            } ${scrolled ? 'p-1' : 'p-1.5'} ${
               isTransparentHeroHeader
                 ? 'border-white/25 bg-white/10 shadow-[0_8px_28px_-6px_rgba(4,16,32,0.65),inset_0_1px_0_rgba(255,255,255,0.2)]'
                 : 'border-white/75 dark:border-sky-300/25 bg-white/50 dark:bg-[#0E243C]/50 shadow-[0_10px_28px_-12px_rgba(23,110,173,0.25),inset_0_1px_1px_rgba(255,255,255,0.85)] dark:shadow-[0_10px_28px_-12px_rgba(4,12,24,0.65),inset_0_1px_0_rgba(147,197,253,0.18)]'
@@ -166,7 +200,9 @@ export function Header({
                   whileHover={prefersReduced ? undefined : { scale: 1.02 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                   transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className={`relative flex items-center gap-2 overflow-hidden rounded-xl px-4.5 py-2 text-xs font-extrabold tracking-wider transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`relative flex items-center gap-2 overflow-hidden rounded-xl px-4.5 text-xs font-extrabold tracking-wider transition-[padding,color] duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
+                    scrolled ? 'py-1.5' : 'py-2'
+                  } ${
                     isSelected
                       ? 'text-white'
                       : isTransparentHeroHeader
@@ -312,7 +348,11 @@ export function Header({
                 : 'border-white/55 dark:border-sky-300/15 bg-white/45 dark:bg-[#0E233A]/55 backdrop-blur-xl'
             }`}
           >
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-center">
+            <div
+              className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-center ${
+                prefersReduced ? '' : 'transition-[height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
+              } ${scrolled ? 'h-9.5' : 'h-11'}`}
+            >
               <nav
                 aria-label={
                   menuDivision === 'ev' ? 'EV Solutions Navigation' : 'Solar Solutions Navigation'
