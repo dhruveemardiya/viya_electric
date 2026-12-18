@@ -1,7 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  animate,
   motion,
+  useInView,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
@@ -9,7 +11,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ArrowRight, Award, Eye, Plug, ShieldCheck, Target, Zap } from 'lucide-react';
+import { ArrowRight, Award, Eye, Plug, Target, Zap } from 'lucide-react';
 import { SafeImage } from '../../components/SafeImage';
 import {
   ClipReveal,
@@ -20,6 +22,40 @@ import {
   VIYA_EASE,
 } from '../../components/MotionPrimitives';
 import { EV_ABOUT_DATA } from '../../data/evData';
+import pillarInnovationImg from '../../assets/images/ev_hero_smart_garage_charger_1797244504920.webp';
+import pillarInnovationSmImg from '../../assets/images/ev_hero_smart_garage_charger_1797244504920-sm.webp';
+import pillarPartnershipImg from '../../assets/images/ev_ecosystem_distributor_1797419499881.webp';
+import pillarPartnershipSmImg from '../../assets/images/ev_ecosystem_distributor_1797419499881-sm.webp';
+import pillarInsightsImg from '../../assets/images/ev_highlight_hardware_1797419502264.webp';
+import pillarGlobalImg from '../../assets/images/ev_ecosystem_stations_1797419500942.webp';
+import pillarGlobalSmImg from '../../assets/images/ev_ecosystem_stations_1797419500942-sm.webp';
+import pillarImprovementImg from '../../assets/images/ev_highlight_certified_1797419502005.webp';
+
+const PILLAR_MEDIA = [
+  {
+    src: pillarInnovationImg,
+    srcSet: `${pillarInnovationSmImg} 768w, ${pillarInnovationImg} 1376w`,
+    alt: 'Electric vehicle connected to smart EV charging hardware for technological innovation',
+  },
+  {
+    src: pillarPartnershipImg,
+    srcSet: `${pillarPartnershipSmImg} 560w, ${pillarPartnershipImg} 960w`,
+    alt: 'Modern EV charging partner dealership and stakeholder infrastructure hub',
+  },
+  {
+    src: pillarInsightsImg,
+    alt: 'Smart EV power control module, charging connector, and thermal hardware for data-driven performance',
+  },
+  {
+    src: pillarGlobalImg,
+    srcSet: `${pillarGlobalSmImg} 560w, ${pillarGlobalImg} 960w`,
+    alt: 'Multi-bay highway EV charging network supporting global infrastructure expansion',
+  },
+  {
+    src: pillarImprovementImg,
+    alt: 'Certified Viya EV charger lineup showcasing continuous engineering quality improvement',
+  },
+];
 
 function CapabilityServiceIcon({ index }: { index: number }) {
   return (
@@ -43,73 +79,6 @@ function CapabilityServiceIcon({ index }: { index: number }) {
   );
 }
 
-function PillarOrbitIcon({ index, reducedMotion }: { index: number; reducedMotion: boolean }) {
-  return (
-    <div className="relative flex h-[84px] w-[84px] items-center justify-center">
-      <motion.svg
-        aria-hidden="true"
-        viewBox="0 0 92 92"
-        animate={reducedMotion ? undefined : { rotate: index % 2 === 0 ? 360 : -360 }}
-        transition={{ duration: 22 + index * 2, repeat: Infinity, ease: 'linear' }}
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      >
-        <circle
-          cx="46"
-          cy="46"
-          r="43"
-          fill="none"
-          stroke={`url(#pillarOrbitGrad-${index})`}
-          strokeWidth="1.5"
-          strokeDasharray="6 7"
-          className="opacity-70 transition-opacity duration-300 group-hover:opacity-100"
-        />
-        <defs>
-          <linearGradient id={`pillarOrbitGrad-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#00B557" />
-            <stop offset="100%" stopColor="#3199D5" />
-          </linearGradient>
-        </defs>
-      </motion.svg>
-      <div className="relative z-10 flex h-[70px] w-[70px] items-center justify-center rounded-full border-[1.75px] border-[#00B557] bg-white shadow-[0_10px_24px_-8px_rgba(0,181,87,0.42)] transition-transform duration-300 ease-out group-hover:scale-108 group-hover:-translate-y-1">
-        {index === 0 && (
-          <svg viewBox="0 0 24 24" className="h-9 w-9 text-[#00B557] transition-transform duration-300 group-hover:scale-105" fill="currentColor" aria-hidden="true">
-            <path d="M12.67 3.28a1 1 0 0 0-1.34 0L2.5 11.2a.75.75 0 0 0 .5 1.3h1.75v7.25A1.25 1.25 0 0 0 6 21h4v-5.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75V21h4a1.25 1.25 0 0 0 1.25-1.25V12.5H21a.75.75 0 0 0 .5-1.3l-3.25-2.92V4.5a.75.75 0 0 0-.75-.75h-1.75a.75.75 0 0 0-.75.75v1.34l-2.33-2.56Z" />
-          </svg>
-        )}
-        {index === 1 && (
-          <svg viewBox="0 0 24 24" className="h-9 w-9 text-[#00B557] transition-transform duration-300 group-hover:scale-105" fill="currentColor" aria-hidden="true">
-            <circle cx="12" cy="7.5" r="4.25" />
-            <path d="M4.5 19.75c0-3.73 3.36-6.25 7.5-6.25s7.5 2.52 7.5 6.25a1.25 1.25 0 0 1-1.25 1.25H5.75A1.25 1.25 0 0 1 4.5 19.75Z" />
-          </svg>
-        )}
-        {index === 2 && <ShieldCheck className="h-9 w-9 text-[#00B557] transition-transform duration-300 group-hover:scale-105" />}
-        {index === 3 && (
-          <svg viewBox="0 0 1024 1024" className="h-9 w-9 text-[#00B557] transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105" fill="currentColor" aria-hidden="true">
-            <g transform="translate(-32, 928) scale(1, -1)">
-              <path d="M544 896c-265.088 0-480-214.912-480-480s214.912-480 480-480 480 214.912 480 480-214.912 480-480 480zM894.016 640h-95.36c-18.56 58.368-44.032 109.504-74.752 150.528 69.632-33.6 128.576-85.888 170.112-150.528zM576 640v186.752c60.48-17.856 119.424-84.928 155.712-186.752h-155.712zM750.336 576c9.024-39.168 14.848-82.048 16.704-128h-191.040v128h174.336zM512 826.752v-186.752h-155.712c36.288 101.824 95.232 168.896 155.712 186.752zM512 576v-128h-191.040c1.856 45.952 7.68 88.832 16.704 128h174.336zM256.96 448h-127.36c3.456 44.992 13.76 88.128 30.464 128h112.64c-8.576-40.512-13.952-83.328-15.744-128zM256.96 384c1.792-44.672 7.168-87.488 15.744-128h-112.64c-16.704 39.872-27.008 83.008-30.464 128h127.36zM320.96 384h191.040v-128h-174.336c-9.024 39.168-14.848 82.048-16.704 128zM512 192v-186.752c-60.48 17.856-119.424 84.928-155.712 186.752h155.712zM576 5.248v186.752h155.712c-36.288-101.824-95.232-168.896-155.712-186.752zM576 256v128h191.040c-1.856-45.952-7.68-88.832-16.704-128h-174.336zM831.040 384h127.36c-3.456-44.992-13.76-88.128-30.464-128h-112.64c8.576 40.512 13.952 83.328 15.744 128zM831.040 448c-1.792 44.672-7.168 87.488-15.744 128h112.64c16.704-39.872 27.008-83.008 30.464-128h-127.36z" />
-            </g>
-          </svg>
-        )}
-        {index === 4 && (
-          <svg viewBox="0 0 1024 1024" className="h-9 w-9 text-[#00B557] transition-transform duration-300 group-hover:scale-105" fill="currentColor" aria-hidden="true">
-            <g transform="translate(-32, 960) scale(1, -1)">
-              <path d="M960 960h-832c-35.328 0-64-28.672-64-64s28.672-64 64-64v-512c0-35.328 28.672-64 64-64h320v-99.904l-181.504-164.416c-13.056-11.84-14.080-32.064-2.176-45.184 11.968-13.056 32.192-14.080 45.184-2.176l138.496 125.44v-101.76c0-17.664 14.336-32 32-32s32 14.336 32 32v101.76l138.496-125.44c6.144-5.568 13.824-8.32 21.504-8.32 8.704 0 17.344 3.584 23.68 10.496 11.904 13.12 10.88 33.344-2.176 45.184l-181.504 164.416v99.904h320c35.328 0 64 28.672 64 64v512c35.328 0 64 28.672 64 64s-28.672 64-64 64z" />
-            </g>
-          </svg>
-        )}
-      </div>
-    </div>
-  );
-}
-
-const PILLAR_OFFSETS = [
-  { x: -26, y: 28, rotateX: 4, rotateY: -9, scale: 0.94 },
-  { x: 0, y: 34, rotateX: 9, rotateY: 0, scale: 0.93 },
-  { x: 26, y: 28, rotateX: 4, rotateY: 9, scale: 0.94 },
-  { x: -22, y: 32, rotateX: 6, rotateY: -7, scale: 0.94 },
-  { x: 22, y: 32, rotateX: 6, rotateY: 7, scale: 0.94 },
-];
-
 function StrategicPillarCard({
   index,
   title,
@@ -121,67 +90,103 @@ function StrategicPillarCard({
   title: string;
   description: string;
   reducedMotion: boolean;
-  canHoverTilt?: boolean;
   className?: string;
 }) {
+  const imageFrameRef = useRef<HTMLDivElement>(null);
+  const isImageInView = useInView(imageFrameRef, { once: true, amount: 0.12 });
+  const media = PILLAR_MEDIA[index] ?? PILLAR_MEDIA[0];
+
   return (
     <motion.article
-      initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.65, delay: index * 0.08, ease: VIYA_EASE }}
-      className={`group relative flex h-full flex-col justify-between pt-6 pb-8 border-t border-[#CBE0F3] dark:border-[#34567A] ${className}`}
+      transition={{ duration: 0.55, delay: index * 0.08, ease: VIYA_EASE }}
+      className={`group relative flex flex-col items-center text-center rounded-2xl border border-[#CBE0F3]/85 dark:border-[#34567A] bg-[var(--viya-card)]/90 p-5 sm:p-6 shadow-[0_12px_30px_-14px_rgba(15,87,147,0.16)] transition-colors duration-300 hover:border-[#176EAD]/55 dark:hover:border-[#55B5F2]/60 ${className}`}
     >
-      <div>
-        <div className="flex items-center justify-between gap-4">
-          <PillarOrbitIcon index={index} reducedMotion={reducedMotion} />
-          <span className="font-mono-tech text-xs font-bold tracking-wider text-[#176EAD] dark:text-[#55B5F2] transition-colors duration-300 group-hover:text-[#00B557] dark:group-hover:text-[#4ADE80]">
-            {String(index + 1).padStart(2, '0')} / 05
-          </span>
-        </div>
-        <h3 className="mt-6 text-xl sm:text-[1.35rem] font-extrabold text-[#153A59] dark:text-[#F2F7FC] tracking-tight transition-colors duration-300 group-hover:text-[#176EAD] dark:group-hover:text-[#7AC7F8]">
-          {title}
-        </h3>
-        <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
-          {description}
-        </p>
+      <div
+        ref={imageFrameRef}
+        className="relative mx-auto w-[124px] h-[80px] sm:w-[132px] sm:h-[84px] shrink-0 overflow-hidden rounded-lg border border-[#CBE0F3]/85 dark:border-[#34567A] bg-[#10263D] shadow-sm"
+      >
+        {reducedMotion ? (
+          <div className="h-full w-full">
+            <SafeImage
+              src={media.src}
+              srcSet={media.srcSet}
+              sizes="132px"
+              alt={media.alt}
+              fallbackLabel={title}
+              loading="eager"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={isImageInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.52, delay: index * 0.08 + 0.04, ease: VIYA_EASE }}
+            className="h-full w-full will-change-[transform,opacity]"
+          >
+            <SafeImage
+              src={media.src}
+              srcSet={media.srcSet}
+              sizes="132px"
+              alt={media.alt}
+              fallbackLabel={title}
+              loading="eager"
+              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </motion.div>
+        )}
       </div>
 
-      <div
-        aria-hidden="true"
-        className="mt-6 h-[2px] w-16 overflow-hidden rounded-full bg-gradient-to-r from-[#00B557] via-[#3199D5] to-[#7DD3FC] transition-all duration-500 ease-out group-hover:w-full"
-      />
+      <div className="mt-5 flex flex-1 flex-col items-center">
+        <h3 className="text-xl sm:text-[1.35rem] font-extrabold text-[#153A59] dark:text-[#F2F7FC] tracking-tight transition-colors duration-300 group-hover:text-[#176EAD] dark:group-hover:text-[#7AC7F8]">
+          {title}
+        </h3>
+
+        <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#405B73] dark:text-[#D6E4F2]">
+          {description}
+        </p>
+
+        <div
+          aria-hidden="true"
+          className="mt-auto pt-5 w-full flex justify-center"
+        >
+          <div className="h-[2px] w-16 overflow-hidden rounded-full bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859] transition-all duration-500 ease-out group-hover:w-full" />
+        </div>
+      </div>
     </motion.article>
   );
 }
 
 export function EvAbout() {
   const capRef = useRef<HTMLElement>(null);
-  const visionRef = useRef<HTMLElement>(null);
+  const visionMediaRef = useRef<HTMLDivElement>(null);
+  const visionZoomCleanupRef = useRef<ReturnType<typeof animate> | null>(null);
   const reducedMotion = !!useReducedMotion();
-  const [canHoverTilt, setCanHoverTilt] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const update = () => setCanHoverTilt(mq.matches);
-    update();
-    mq.addEventListener?.('change', update);
-    return () => mq.removeEventListener?.('change', update);
+    return () => {
+      visionZoomCleanupRef.current?.stop();
+    };
   }, []);
+
+  const handleVisionImageClick = () => {
+    if (reducedMotion || !visionMediaRef.current) return;
+    visionZoomCleanupRef.current?.stop();
+    visionZoomCleanupRef.current = animate(
+      visionMediaRef.current,
+      { scale: [1.08, 1] },
+      { duration: 0.72, ease: VIYA_EASE }
+    );
+  };
 
   const { scrollYProgress: capProgress } = useScroll({
     target: capRef,
     offset: ['start end', 'end start'],
   });
   const capBgY = useTransform(capProgress, [0, 1], ['-6%', '6%']);
-
-  const { scrollYProgress: visionProgress } = useScroll({
-    target: visionRef,
-    offset: ['start end', 'end start'],
-  });
-  const visionImgY = useTransform(visionProgress, [0, 1], ['-6%', '6%']);
-  const visionIllusY = useTransform(visionProgress, [0, 1], [18, -18]);
 
   return (
     <div className="viya-surface pt-[76px] sm:pt-[84px]">
@@ -194,8 +199,9 @@ export function EvAbout() {
           className="pointer-events-none absolute inset-0 will-change-transform"
         >
           <SafeImage
-            src="/assets/viya/viya-office-ahmedabad.jpg"
+            src="/assets/viya/viya-office-ahmedabad.webp"
             alt="Viya Electric Corporate Office Ahmedabad"
+            priority
             className="h-full w-full object-cover"
           />
         </motion.div>
@@ -293,7 +299,7 @@ export function EvAbout() {
                 >
                   <ParallaxFrame offset={14} className="h-full w-full">
                     <SafeImage
-                      src="/assets/viya/viya-office-ahmedabad.jpg"
+                      src="/assets/viya/viya-office-ahmedabad.webp"
                       alt="Viya Electric Office Ahmedabad"
                       className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                     />
@@ -311,7 +317,9 @@ export function EvAbout() {
                 >
                   <ParallaxFrame offset={14} className="h-full w-full">
                     <SafeImage
-                      src="/assets/ev/ev-hero-banner.jpg"
+                      src="/assets/ev/ev-hero-banner.webp"
+                      srcSet="/assets/ev/ev-hero-banner-sm.webp 720w, /assets/ev/ev-hero-banner.webp 1440w"
+                      sizes="(max-width: 639px) 95vw, 25vw"
                       alt="Electric Vehicle Fast Charging Infrastructure"
                       className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                     />
@@ -338,7 +346,9 @@ export function EvAbout() {
             className="h-[114%] w-full -mt-[7%] will-change-transform"
           >
             <SafeImage
-              src="/assets/ev/ev-about-manufacturing-bg.jpg"
+              src="/assets/ev/ev-about-manufacturing-bg.webp"
+              srcSet="/assets/ev/ev-about-manufacturing-bg-sm.webp 720w, /assets/ev/ev-about-manufacturing-bg.webp 1280w"
+              sizes="100vw"
               alt="Viya Electric EV Facility and Corporate Lounge"
               className="h-full w-full object-cover object-center"
             />
@@ -408,40 +418,40 @@ export function EvAbout() {
       </section>
 
       <section
-        ref={visionRef}
         aria-labelledby="ev-vision-heading"
         className="relative overflow-hidden py-20 lg:py-28 border-b border-[#CDE0F2] dark:border-[#2F5275] bg-gradient-to-b from-[#EDF6FD] via-[#F4F9FE] to-[#E5F0FA] dark:from-[#162E47] dark:via-[#1B3552] dark:to-[#152B43]"
       >
         <div className="relative z-10 viya-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <motion.div
-              initial={reducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, x: -24, scale: 0.96 }}
-              whileInView={{ opacity: 1, x: 0, scale: 1 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.78, delay: 0.1, ease: VIYA_EASE }}
-              className="lg:col-span-5 relative"
-            >
-              <div className="group relative min-h-[320px] sm:min-h-[380px] lg:min-h-[480px] w-full overflow-hidden rounded-t-[130px] sm:rounded-t-[190px] rounded-b-[24px] bg-[#DCEBF8] dark:bg-[#162E47] shadow-xl">
+            <div className="lg:col-span-5 relative">
+              <button
+                type="button"
+                onClick={handleVisionImageClick}
+                aria-label="Zoom out Vision image to reveal full rectangular view"
+                className="group relative block w-full aspect-[5/4] sm:aspect-[4/3] overflow-hidden rounded-2xl border border-[#CDE0F2] dark:border-[#2F5275] bg-[#DCEBF8] dark:bg-[#162E47] shadow-xl text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#176EAD] focus-visible:outline-offset-4"
+              >
                 <motion.div
-                  style={reducedMotion ? undefined : { y: visionImgY }}
-                  className="h-[114%] w-full -mt-[7%] will-change-transform"
+                  ref={visionMediaRef}
+                  initial={reducedMotion ? { scale: 1 } : { scale: 1.08 }}
+                  className="h-full w-full origin-center will-change-transform"
                 >
                   <SafeImage
-                    src="/assets/ev/ev-renewable-energy.jpg"
+                    src="/assets/ev/ev-renewable-energy.webp"
                     alt="Renewable Energy Powering India's Electric Mobility Future"
-                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="eager"
+                    className="h-full w-full object-cover object-center"
                   />
                 </motion.div>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D2137]/92 via-[#0D2137]/50 to-transparent p-7">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D2137]/92 via-[#0D2137]/50 to-transparent p-6 sm:p-7">
                   <p className="text-xs font-semibold tracking-wider text-sky-300">
                     New Era of Sustainability
                   </p>
-                  <p className="mt-1.5 text-xl font-extrabold text-white leading-snug">
+                  <p className="mt-1.5 text-lg sm:text-xl font-extrabold text-white leading-snug">
                     Clean Energy &amp; Nationwide EV Mobility
                   </p>
                 </div>
-              </div>
-            </motion.div>
+              </button>
+            </div>
 
             <div className="lg:col-span-7 flex flex-col justify-between gap-10">
               <motion.article
@@ -565,7 +575,7 @@ export function EvAbout() {
             />
           </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-7">
+          <div className="mt-12 flex flex-wrap justify-center gap-7 items-stretch">
             {EV_ABOUT_DATA.strategicPillars.map((pillar, idx) => (
               <StrategicPillarCard
                 key={pillar.title}
@@ -573,14 +583,7 @@ export function EvAbout() {
                 title={pillar.title}
                 description={pillar.description}
                 reducedMotion={reducedMotion}
-                canHoverTilt={canHoverTilt}
-                className={
-                  idx < 3
-                    ? 'lg:col-span-2'
-                    : idx === 4
-                      ? 'md:col-span-2 lg:col-span-3'
-                      : 'lg:col-span-3'
-                }
+                className="w-full md:w-[calc((100%-1.8rem)/2)] lg:w-[calc((100%-3.6rem)/3)]"
               />
             ))}
           </div>

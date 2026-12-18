@@ -1,3 +1,10 @@
+import heroCleanMobilityImg from '../assets/images/viya_hero_clean_mobility_1797235954899.webp';
+import heroCleanMobilitySmImg from '../assets/images/viya_hero_clean_mobility_1797235954899-sm.webp';
+import heroEvChargingImg from '../assets/images/viya_hero_ev_charging_1797235955986.webp';
+import heroEvChargingSmImg from '../assets/images/viya_hero_ev_charging_1797235955986-sm.webp';
+import heroSolarFarmImg from '../assets/images/viya_hero_solar_farm_1797235957634.webp';
+import heroSolarFarmSmImg from '../assets/images/viya_hero_solar_farm_1797235957634-sm.webp';
+
 export type DivisionType = 'portal' | 'ev' | 'solar';
 
 export interface NavItem {
@@ -57,6 +64,7 @@ export interface HeroSlide {
   primaryCta: { label: string; to: string };
   secondaryCta: { label: string; to: string };
   imageSrc: string;
+  imageSrcSet?: string;
   imageAlt: string;
 }
 
@@ -74,7 +82,8 @@ export const PORTAL_HERO_SLIDES: HeroSlide[] = [
       'A proud member of the Viya Group, devoted to renewable solar energy and sustainable EV mobility across India.',
     primaryCta: { label: 'Explore Divisions', to: '#divisions' },
     secondaryCta: { label: 'Make an Enquiry', to: '#enquiry' },
-    imageSrc: '/src/assets/images/viya_hero_clean_mobility_1797235954899.jpg',
+    imageSrc: heroCleanMobilityImg,
+    imageSrcSet: `${heroCleanMobilitySmImg} 768w, ${heroCleanMobilityImg} 1376w`,
     imageAlt:
       'Integrated renewable energy hub with solar panel canopies over modern electric vehicle fast-charging bays',
   },
@@ -91,7 +100,8 @@ export const PORTAL_HERO_SLIDES: HeroSlide[] = [
       'Smart AC, DC, and fast-charging EV solutions engineered for Indian roads.',
     primaryCta: { label: 'Explore EV Solutions', to: '/ev/' },
     secondaryCta: { label: 'View EV Products', to: '/ev/products/' },
-    imageSrc: '/src/assets/images/viya_hero_ev_charging_1797235955986.jpg',
+    imageSrc: heroEvChargingImg,
+    imageSrcSet: `${heroEvChargingSmImg} 768w, ${heroEvChargingImg} 1376w`,
     imageAlt:
       'Modern electric SUV fast charging at an architectural electric blue DC charging plaza at dusk',
   },
@@ -108,7 +118,8 @@ export const PORTAL_HERO_SLIDES: HeroSlide[] = [
       'Reliable ground-mount and rooftop solar power plants engineered at scale.',
     primaryCta: { label: 'Explore Solar Solutions', to: '/solar/' },
     secondaryCta: { label: 'View Solar Projects', to: '/solar/projects/' },
-    imageSrc: '/src/assets/images/viya_hero_solar_farm_1797235957634.jpg',
+    imageSrc: heroSolarFarmImg,
+    imageSrcSet: `${heroSolarFarmSmImg} 768w, ${heroSolarFarmImg} 1376w`,
     imageAlt:
       'Aerial view of utility-scale ground-mount photovoltaic solar power plant at golden hour',
   },
@@ -130,8 +141,8 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     id: 'hitesh-nathalal-raviya',
     name: 'Mr. Hitesh Nathalal Raviya',
     role: 'Managing Director',
-    evPhoto: '/assets/ev/leadership/hitesh-nathalal-raviya.png',
-    solarPhoto: '/assets/solar/leadership/hitesh-nathalal-raviya.png',
+    evPhoto: '/assets/leadership/hitesh-nathalal-raviya.webp',
+    solarPhoto: '/assets/leadership/hitesh-nathalal-raviya.webp',
     aboutParagraphs: [
       'At the aged 52 years, is Commerce Graduate. He is an enthusiastic and energetic person, having experience of more than 20 years in field of Construction. He is also Director of Viya Infratech Private Limited.',
       'He is looking after the day-to-day affairs of the group and is the key person responsible for chartering the growth strategy for the group. Under him the group is set to achieve new heights with a plethora of clients mushrooming across the India. He has a deep knowledge of constructions and possesses the ability to forecast. A Perfectionist, he demands the same discipline from the staff. Engaged in all the matter related to Finance, Marketing Construction etc.',
@@ -150,8 +161,8 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     id: 'h-n-shah',
     name: 'Mr. H N Shah',
     role: 'Executive Director',
-    evPhoto: '/assets/ev/leadership/h-n-shah.png',
-    solarPhoto: '/assets/solar/leadership/h-n-shah.png',
+    evPhoto: '/assets/leadership/h-n-shah.webp',
+    solarPhoto: '/assets/leadership/h-n-shah.webp',
     aboutParagraphs: [
       'Qualified professional with nearly 50 years of experience in Project Management, Construction, compiling MIS/Costing data, tender costing, annual operation plans including net contributions etc. and management of transmission and distribution sector projects anywhere in India & Overseas.',
       'Comprehensive experience in construction activities from ‘concept to execution and operation’. Expertise in planning, executing construction of projects involving Contract Administration, Resource Planning in compliance to Quality and Environmental standards.',

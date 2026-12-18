@@ -171,13 +171,3 @@ export function NumbersSection({
     </section>
   );
 }
-
-export function DivisionMetricsGrid({
-  variant = 'ev',
-}: {
-  idPrefix?: string;
-  className?: string;
-  variant?: 'portal' | 'ev' | 'solar';
-}) {
-  return <NumbersSection variant={variant} />;
-}

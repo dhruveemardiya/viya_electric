@@ -15,13 +15,39 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="/assets/viya/viya-favicon.png" />
+    <link
+      id="viya-dynamic-favicon"
+      rel="icon"
+      type="image/png"
+      href="/assets/viya/viya-logo-white-bg.png"
+    />
+    <script>
+      (function () {
+        try {
+          var p = window.location.pathname || '/';
+          var el = document.getElementById('viya-dynamic-favicon');
+          if (!el) return;
+          if (/^\/ev(\/|$)/.test(p) || /^\/solar(\/|$)/.test(p)) {
+            el.setAttribute('type', 'image/png');
+            el.setAttribute('href', '/assets/viya/viya-favicon.png');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script>
       (function () {
         try {

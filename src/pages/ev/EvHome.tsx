@@ -5,6 +5,7 @@ import {
   animate,
   motion,
   useAnimationFrame,
+  useInView,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
@@ -39,15 +40,21 @@ import {
   EvProduct,
 } from '../../data/evData';
 
-import heroHighwayImg from '../../assets/images/ev_hero_fast_charge_highway_1797244505307.jpg';
-import heroGarageImg from '../../assets/images/ev_hero_smart_garage_charger_1797244504920.jpg';
-import ecoProductsImg from '../../assets/images/ev_ecosystem_products_1797419501256.jpg';
-import ecoSolutionsImg from '../../assets/images/ev_ecosystem_solutions_1797419501670.jpg';
-import ecoDistributorImg from '../../assets/images/ev_ecosystem_distributor_1797419499881.jpg';
-import ecoStationsImg from '../../assets/images/ev_ecosystem_stations_1797419500942.jpg';
-import highlightHardwareImg from '../../assets/images/ev_highlight_hardware_1797419502264.jpg';
-import highlightShowcaseImg from '../../assets/images/division_ev_showcase_1797416547985.jpg';
-import highlightCertifiedImg from '../../assets/images/ev_highlight_certified_1797419502005.jpg';
+import heroHighwayImg from '../../assets/images/ev_hero_fast_charge_highway_1797244505307.webp';
+import heroHighwaySmImg from '../../assets/images/ev_hero_fast_charge_highway_1797244505307-sm.webp';
+import heroGarageImg from '../../assets/images/ev_hero_smart_garage_charger_1797244504920.webp';
+import heroGarageSmImg from '../../assets/images/ev_hero_smart_garage_charger_1797244504920-sm.webp';
+import ecoProductsImg from '../../assets/images/ev_ecosystem_products_1797419501256.webp';
+import ecoProductsSmImg from '../../assets/images/ev_ecosystem_products_1797419501256-sm.webp';
+import ecoSolutionsImg from '../../assets/images/ev_ecosystem_solutions_1797419501670.webp';
+import ecoSolutionsSmImg from '../../assets/images/ev_ecosystem_solutions_1797419501670-sm.webp';
+import ecoDistributorImg from '../../assets/images/ev_ecosystem_distributor_1797419499881.webp';
+import ecoDistributorSmImg from '../../assets/images/ev_ecosystem_distributor_1797419499881-sm.webp';
+import ecoStationsImg from '../../assets/images/ev_ecosystem_stations_1797419500942.webp';
+import ecoStationsSmImg from '../../assets/images/ev_ecosystem_stations_1797419500942-sm.webp';
+import highlightHardwareImg from '../../assets/images/ev_highlight_hardware_1797419502264.webp';
+import highlightShowcaseImg from '../../assets/images/division_ev_showcase_1797416547985.webp';
+import highlightCertifiedImg from '../../assets/images/ev_highlight_certified_1797419502005.webp';
 
 const EV_SAFETY_DESC =
   "Our business's guiding principle is safety. Independent, third-party safety certification organisations assessed and validated our entire EV charging portfolio to the highest safety requirements.";
@@ -56,6 +63,7 @@ const EV_HERO_SLIDES = [
   {
     id: 'highway-plaza',
     src: heroHighwayImg,
+    srcSet: `${heroHighwaySmImg} 768w, ${heroHighwayImg} 1376w`,
     alt: 'Electric SUV fast charging under glowing cyan-blue highway EV canopy at dusk',
     eyebrow: 'Viya Electric Private Limited · EV Solutions',
     heading: 'Revolutionising EV Charging Experience',
@@ -68,6 +76,7 @@ const EV_HERO_SLIDES = [
   {
     id: 'smart-wallbox',
     src: heroGarageImg,
+    srcSet: `${heroGarageSmImg} 768w, ${heroGarageImg} 1376w`,
     alt: 'Modern electric vehicle connected to glowing blue smart wallbox charger in architectural bay',
     eyebrow: 'Viya EV Hardware · AC Type-2 & Hybrid',
     heading: 'Smart AC & Hybrid Charging Built For Reliability',
@@ -93,6 +102,7 @@ const ECOSYSTEM_META = [
     indexLabel: '01',
     pillarLabel: 'Products · AC & DC',
     showcaseImage: ecoProductsImg,
+    showcaseSrcSet: `${ecoProductsSmImg} 560w, ${ecoProductsImg} 960w`,
     imageAlt: 'Viya EV commercial AC wallbox and floor-standing DC fast chargers in studio display',
     secondaryHref: '/ev/products/',
     secondaryLabel: 'Explore Products',
@@ -101,6 +111,7 @@ const ECOSYSTEM_META = [
     indexLabel: '02',
     pillarLabel: 'Solutions · Infrastructure',
     showcaseImage: ecoSolutionsImg,
+    showcaseSrcSet: `${ecoSolutionsSmImg} 560w, ${ecoSolutionsImg} 960w`,
     imageAlt: 'Electric vehicle connected to smart architectural wallbox charging station',
     secondaryHref: '/ev/products/',
     secondaryLabel: 'View Solutions',
@@ -109,6 +120,7 @@ const ECOSYSTEM_META = [
     indexLabel: '03',
     pillarLabel: 'Network · Distribution',
     showcaseImage: ecoDistributorImg,
+    showcaseSrcSet: `${ecoDistributorSmImg} 560w, ${ecoDistributorImg} 960w`,
     imageAlt: 'Modern electric vehicle dealership and EV charging distribution hub',
     secondaryHref: '/ev/contact-us/',
     secondaryLabel: 'Partner Details',
@@ -117,6 +129,7 @@ const ECOSYSTEM_META = [
     indexLabel: '04',
     pillarLabel: 'Network · Charging Stations',
     showcaseImage: ecoStationsImg,
+    showcaseSrcSet: `${ecoStationsSmImg} 560w, ${ecoStationsImg} 960w`,
     imageAlt: 'Public multi-bay highway DC fast EV charging station canopy at dusk',
     secondaryHref: '/ev/contact-us/',
     secondaryLabel: 'Station Enquiry',
@@ -390,6 +403,7 @@ function MarqueeProductCard({
                 <SafeImage
                   src={product.detailImage}
                   alt={product.fullTitle}
+                  loading="eager"
                   className={`h-full w-full object-contain drop-shadow-[0_18px_26px_rgba(15,55,92,0.22)] dark:drop-shadow-[0_20px_30px_rgba(4,12,24,0.68)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     isActive ? '-translate-y-1.5 scale-[1.09]' : 'scale-[1.01]'
                   }`}
@@ -832,6 +846,41 @@ function PopularEvProductsSection() {
   );
 }
 
+function RectangularImageReveal({
+  children,
+  delay = 0,
+  className = '',
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = !!useReducedMotion();
+  const isInView = useInView(containerRef, { once: true, amount: 0.12 });
+
+  return (
+    <div ref={containerRef} className={className}>
+      {reducedMotion ? (
+        <div className="h-full w-full">{children}</div>
+      ) : (
+        <motion.div
+          initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0, y: 14 }}
+          animate={
+            isInView
+              ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, y: 0 }
+              : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0, y: 14 }
+          }
+          transition={{ duration: 0.72, delay, ease: VIYA_EASE }}
+          className="h-full w-full will-change-[clip-path,transform,opacity]"
+        >
+          {children}
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
 function EcosystemCard({
   title,
   description,
@@ -857,22 +906,22 @@ function EcosystemCard({
       className="group flex h-full flex-col justify-between pb-5 border-b border-[#CBE0F3]/80 dark:border-[#34567A]/80"
     >
       <div>
-        <div className="relative mx-auto w-full max-w-[250px] lg:max-w-[270px] xl:max-w-[300px] h-64 sm:h-72 xl:h-80">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 translate-x-2 translate-y-2 rounded-t-[140px] sm:rounded-t-[180px] rounded-b-[24px] border border-[#00A859]/35 dark:border-[#1FD17A]/35 bg-gradient-to-br from-[#176EAD]/15 to-[#00A859]/20 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2.5 group-hover:translate-y-2.5"
+        <RectangularImageReveal
+          delay={index * 0.08}
+          className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#CBE0F3] dark:border-[#34567A] bg-[#10263D] transition-colors duration-300 group-hover:border-[#00A859]/60 dark:group-hover:border-[#1FD17A]/60"
+        >
+          <SafeImage
+            src={meta.showcaseImage}
+            srcSet={meta.showcaseSrcSet}
+            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 45vw, 24vw"
+            alt={meta.imageAlt}
+            fallbackLabel={title}
+            loading="eager"
+            className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
-          <div className="relative z-10 h-full w-full overflow-hidden rounded-t-[140px] sm:rounded-t-[180px] rounded-b-[24px] border border-[#176EAD]/35 dark:border-[#55B5F2]/40 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.3)] transition-all duration-300 group-hover:border-[#00A859] dark:group-hover:border-[#1FD17A]">
-            <SafeImage
-              src={meta.showcaseImage}
-              alt={meta.imageAlt}
-              fallbackLabel={title}
-              className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-            />
-          </div>
-        </div>
+        </RectangularImageReveal>
 
-        <p className="mt-5 font-mono-tech text-[11px] font-semibold tracking-wider text-[#176EAD] dark:text-[#55B5F2]">
+        <p className="mt-4 font-mono-tech text-[11px] font-semibold tracking-wider text-[#176EAD] dark:text-[#55B5F2]">
           {meta.indexLabel} · {meta.pillarLabel}
         </p>
 
@@ -920,13 +969,6 @@ function EvEcosystemSection() {
     mq.addEventListener?.('change', update);
     return () => mq.removeEventListener?.('change', update);
   }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const orbTopY = useTransform(scrollYProgress, [0, 1], [-24, 30]);
-  const orbBottomY = useTransform(scrollYProgress, [0, 1], [28, -28]);
 
   return (
     <section
@@ -1076,8 +1118,10 @@ export function EvHome() {
                 >
                   <SafeImage
                     src={slide.src}
+                    srcSet={slide.srcSet}
+                    sizes="100vw"
                     alt={slide.alt}
-                    loading="eager"
+                    priority={idx === 0}
                     className="h-full w-full object-cover object-center"
                   />
                 </motion.div>
@@ -1276,7 +1320,9 @@ export function EvHome() {
               >
                 <ParallaxFrame offset={14} className="pointer-events-none absolute inset-0">
                   <SafeImage
-                    src="/assets/ev/ev-hero-banner.jpg"
+                    src="/assets/ev/ev-hero-banner.webp"
+                    srcSet="/assets/ev/ev-hero-banner-sm.webp 720w, /assets/ev/ev-hero-banner.webp 1440w"
+                    sizes="(max-width: 1023px) 95vw, 48vw"
                     alt=""
                     className="h-full w-full object-cover opacity-25 transition-transform duration-700 group-hover:scale-105"
                   />
@@ -1293,7 +1339,7 @@ export function EvHome() {
 
                 <div className="relative z-10 my-2 flex flex-1 min-h-0 items-center justify-center">
                   <SafeImage
-                    src="/assets/ev/products/dc-ccs2-charger-detail.png"
+                    src="/assets/ev/products/dc-ccs2-charger-detail.webp"
                     alt="Viya EV DC CCS2 Fast Charger"
                     className="max-h-full w-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:scale-105"
                   />
@@ -1307,155 +1353,113 @@ export function EvHome() {
             </DirectionalReveal>
           </div>
 
-          <div className="mt-14 pt-10 border-t viya-border space-y-12">
-            {/* 2. EV Products – Open Asymmetrical Hardware Showcase */}
-            {EV_HIGHLIGHTS[0] && (
-              <DirectionalReveal direction="up">
-                <article className="group grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center pb-10 border-b border-[#DFECF7] dark:border-[#34567A]">
-                  <div className="md:col-span-4 lg:col-span-4 flex justify-center">
-                    <div className="relative w-40 min-[375px]:w-44 sm:w-48 lg:w-52 xl:w-56 aspect-square overflow-hidden rounded-full border-2 border-[#00A859]/40 dark:border-[#1FD17A]/40 ring-4 ring-[#176EAD]/15 dark:ring-[#55B5F2]/20 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.26)]">
-                      <SafeImage
-                        src={HIGHLIGHT_CARDS_META[0].image}
-                        alt={HIGHLIGHT_CARDS_META[0].imageAlt}
-                        fallbackLabel={EV_HIGHLIGHTS[0].title}
-                        className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                      />
-                    </div>
-                  </div>
-                  <div className="md:col-span-8 lg:col-span-8">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#176EAD] dark:text-[#7AC7F8]">
-                      {HIGHLIGHT_CARDS_META[0].category}
-                    </p>
-                    <h3 className="mt-1.5 font-display text-2xl sm:text-[1.65rem] font-extrabold tracking-tight viya-heading">
-                      {EV_HIGHLIGHTS[0].title}
-                    </h3>
-                    <p className="mt-2 text-sm sm:text-base leading-relaxed viya-body max-w-2xl xl:max-w-3xl">
-                      {EV_HIGHLIGHTS[0].description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs viya-muted">
-                      {HIGHLIGHT_CARDS_META[0].highlights.map((hl) => (
-                        <span key={hl} className="inline-flex items-center gap-1.5">
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#00A859] dark:text-[#1FD17A]" />
-                          <span>{hl}</span>
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-5">
-                      <Link
-                        to={HIGHLIGHT_CARDS_META[0].to}
-                        className="group/cta inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0F5793] to-[#176EAD] px-5 py-2 text-xs sm:text-sm font-bold text-white transition-all hover:brightness-110 whitespace-nowrap"
-                      >
-                        <span>{HIGHLIGHT_CARDS_META[0].ctaLabel}</span>
-                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              </DirectionalReveal>
-            )}
+          <div className="mt-14 pt-12 border-t viya-border">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 xl:gap-8 items-stretch md:[&>*:last-child]:col-span-2 md:[&>*:last-child]:mx-auto md:[&>*:last-child]:w-full md:[&>*:last-child]:max-w-[calc(50%-0.875rem)] lg:[&>*:last-child]:col-span-1 lg:[&>*:last-child]:max-w-none">
+              {[
+                { key: 'top-rated', idx: 1, orderDelay: 0 },
+                { key: 'ev-products', idx: 0, orderDelay: 0.1 },
+                { key: 'legit-products', idx: 2, orderDelay: 0.2 },
+              ].map(({ key, idx, orderDelay }) => {
+                const highlight = EV_HIGHLIGHTS[idx];
+                const meta = HIGHLIGHT_CARDS_META[idx];
+                if (!highlight || !meta) return null;
 
-            {/* 3. Top Rated Products – Reversed Composition with Rating Indicator */}
-            {EV_HIGHLIGHTS[1] && (
-              <DirectionalReveal direction="up" delay={0.05}>
-                <article className="group grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center pb-10 border-b border-[#DFECF7] dark:border-[#34567A]">
-                  <div className="md:col-span-8 lg:col-span-8 order-2 md:order-1">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#008A48] dark:text-[#1FD17A]">
-                        {HIGHLIGHT_CARDS_META[1].category}
+                return (
+                  <motion.article
+                    key={key}
+                    initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 'some' }}
+                    transition={{ duration: 0.55, delay: orderDelay, ease: VIYA_EASE }}
+                    className="group flex h-full flex-col rounded-2xl border border-[#CBE0F3]/85 dark:border-[#34567A] bg-[var(--viya-card)]/90 p-5 sm:p-6 transition-colors duration-300 hover:border-[#176EAD]/55 dark:hover:border-[#55B5F2]/60"
+                  >
+                    <RectangularImageReveal
+                      delay={orderDelay + 0.06}
+                      className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#CBE0F3]/75 dark:border-[#34567A]/80 bg-[#10263D]"
+                    >
+                      <SafeImage
+                        src={meta.image}
+                        alt={meta.imageAlt}
+                        fallbackLabel={highlight.title}
+                        loading="eager"
+                        sizes="(max-width: 767px) 92vw, (max-width: 1023px) 45vw, 30vw"
+                        className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                      />
+                    </RectangularImageReveal>
+
+                    <div className="mt-5 flex flex-1 flex-col">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        {key === 'legit-products' ? (
+                          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#176EAD] dark:text-[#7AC7F8]">
+                            <BadgeCheck className="h-4 w-4 text-[#00A859] dark:text-[#1FD17A] shrink-0" />
+                            <span>{meta.category}</span>
+                          </div>
+                        ) : (
+                          <p
+                            className={`text-xs font-semibold uppercase tracking-wider ${
+                              key === 'top-rated'
+                                ? 'text-[#008A48] dark:text-[#1FD17A]'
+                                : 'text-[#176EAD] dark:text-[#7AC7F8]'
+                            }`}
+                          >
+                            {meta.category}
+                          </p>
+                        )}
+                        {key === 'top-rated' && (
+                          <span
+                            aria-label="Top rated EV charging solutions"
+                            className="inline-flex items-center gap-0.5 text-amber-500 dark:text-amber-400"
+                          >
+                            {[0, 1, 2, 3, 4].map((starIdx) => (
+                              <Star key={starIdx} className="h-3.5 w-3.5 fill-current" />
+                            ))}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="mt-2 font-display text-xl sm:text-2xl font-extrabold tracking-tight viya-heading">
+                        {highlight.title}
+                      </h3>
+
+                      <p className="mt-2 text-sm sm:text-[15px] leading-relaxed viya-body">
+                        {highlight.description}
                       </p>
-                      <span
-                        aria-label="Top rated EV charging solutions"
-                        className="inline-flex items-center gap-0.5 text-amber-500 dark:text-amber-400"
-                      >
-                        {[0, 1, 2, 3, 4].map((starIdx) => (
-                          <Star key={starIdx} className="h-3.5 w-3.5 fill-current" />
-                        ))}
-                      </span>
-                    </div>
-                    <h3 className="mt-1.5 font-display text-2xl sm:text-[1.65rem] font-extrabold tracking-tight viya-heading">
-                      {EV_HIGHLIGHTS[1].title}
-                    </h3>
-                    <p className="mt-2 text-sm sm:text-base leading-relaxed viya-body max-w-2xl xl:max-w-3xl">
-                      {EV_HIGHLIGHTS[1].description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs viya-muted">
-                      {HIGHLIGHT_CARDS_META[1].highlights.map((hl) => (
-                        <span key={hl} className="inline-flex items-center gap-1.5">
-                          <Star className="h-3.5 w-3.5 shrink-0 text-[#176EAD] dark:text-[#55B5F2]" />
-                          <span>{hl}</span>
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-5">
-                      <Link
-                        to={HIGHLIGHT_CARDS_META[1].to}
-                        className="group/cta inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#176EAD] to-[#00A859] px-5 py-2 text-xs sm:text-sm font-bold text-white transition-all hover:brightness-110 whitespace-nowrap"
-                      >
-                        <span>{HIGHLIGHT_CARDS_META[1].ctaLabel}</span>
-                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
-                      </Link>
-                    </div>
-                  </div>
-                  <div className="md:col-span-4 lg:col-span-4 order-1 md:order-2 flex justify-center">
-                    <div className="relative w-40 min-[375px]:w-44 sm:w-48 lg:w-52 xl:w-56 aspect-square overflow-hidden rounded-full border-2 border-[#00A859]/40 dark:border-[#1FD17A]/40 ring-4 ring-[#176EAD]/15 dark:ring-[#55B5F2]/20 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.26)]">
-                      <SafeImage
-                        src={HIGHLIGHT_CARDS_META[1].image}
-                        alt={HIGHLIGHT_CARDS_META[1].imageAlt}
-                        fallbackLabel={EV_HIGHLIGHTS[1].title}
-                        className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                      />
-                    </div>
-                  </div>
-                </article>
-              </DirectionalReveal>
-            )}
 
-            {/* 4. Legit Products – Authenticity & Certification Trust Section */}
-            {EV_HIGHLIGHTS[2] && (
-              <DirectionalReveal direction="up" delay={0.1}>
-                <article className="group grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center">
-                  <div className="md:col-span-4 lg:col-span-4 flex justify-center">
-                    <div className="relative w-40 min-[375px]:w-44 sm:w-48 lg:w-52 xl:w-56 aspect-square overflow-hidden rounded-full border-2 border-[#00A859]/40 dark:border-[#1FD17A]/40 ring-4 ring-[#176EAD]/15 dark:ring-[#55B5F2]/20 bg-[#10263D] shadow-[0_14px_30px_-10px_rgba(15,87,147,0.26)]">
-                      <SafeImage
-                        src={HIGHLIGHT_CARDS_META[2].image}
-                        alt={HIGHLIGHT_CARDS_META[2].imageAlt}
-                        fallbackLabel={EV_HIGHLIGHTS[2].title}
-                        className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                      />
+                      <div className="mt-4 flex flex-col gap-2 text-xs viya-muted">
+                        {meta.highlights.map((hl) => (
+                          <span key={hl} className="inline-flex items-center gap-2">
+                            {key === 'top-rated' ? (
+                              <Star className="h-3.5 w-3.5 shrink-0 text-[#176EAD] dark:text-[#55B5F2]" />
+                            ) : key === 'legit-products' ? (
+                              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#00A859] dark:text-[#1FD17A]" />
+                            ) : (
+                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#00A859] dark:text-[#1FD17A]" />
+                            )}
+                            <span>{hl}</span>
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-auto pt-6">
+                        <Link
+                          to={meta.to}
+                          className={`group/cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
+                            key === 'legit-products'
+                              ? 'border border-[#176EAD] dark:border-[#55B5F2] text-[#176EAD] dark:text-[#7AC7F8] hover:bg-[#176EAD] hover:text-white dark:hover:bg-[#55B5F2] dark:hover:text-[#0B1B2B]'
+                              : key === 'top-rated'
+                                ? 'bg-gradient-to-r from-[#176EAD] to-[#00A859] text-white hover:brightness-110'
+                                : 'bg-gradient-to-r from-[#0F5793] to-[#176EAD] text-white hover:brightness-110'
+                          }`}
+                        >
+                          <span>{meta.ctaLabel}</span>
+                          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                  <div className="md:col-span-8 lg:col-span-8">
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#176EAD] dark:text-[#7AC7F8]">
-                      <BadgeCheck className="h-4 w-4 text-[#00A859] dark:text-[#1FD17A]" />
-                      <span>{HIGHLIGHT_CARDS_META[2].category}</span>
-                    </div>
-                    <h3 className="mt-1.5 font-display text-2xl sm:text-[1.65rem] font-extrabold tracking-tight viya-heading">
-                      {EV_HIGHLIGHTS[2].title}
-                    </h3>
-                    <p className="mt-2 text-sm sm:text-base leading-relaxed viya-body max-w-2xl xl:max-w-3xl">
-                      {EV_HIGHLIGHTS[2].description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs viya-muted">
-                      {HIGHLIGHT_CARDS_META[2].highlights.map((hl) => (
-                        <span key={hl} className="inline-flex items-center gap-1.5">
-                          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#00A859] dark:text-[#1FD17A]" />
-                          <span>{hl}</span>
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-5">
-                      <Link
-                        to={HIGHLIGHT_CARDS_META[2].to}
-                        className="group/cta inline-flex items-center gap-2 rounded-full border border-[#176EAD] dark:border-[#55B5F2] px-5 py-2 text-xs sm:text-sm font-bold text-[#176EAD] dark:text-[#7AC7F8] transition-all hover:bg-[#176EAD] hover:text-white dark:hover:bg-[#55B5F2] dark:hover:text-[#0B1B2B] whitespace-nowrap"
-                      >
-                        <span>{HIGHLIGHT_CARDS_META[2].ctaLabel}</span>
-                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              </DirectionalReveal>
-            )}
+                  </motion.article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -30,8 +30,16 @@ import {
   TiltSurface,
   VIYA_EASE,
 } from '../components/MotionPrimitives';
-import evDivisionImg from '../assets/images/division_ev_showcase_1797416547985.jpg';
-import solarDivisionImg from '../assets/images/division_solar_showcase_1797416550266.jpg';
+import evDivisionImg from '../assets/images/division_ev_showcase_1797416547985.webp';
+import evDivisionSmImg from '../assets/images/division_ev_showcase_1797416547985-sm.webp';
+import solarDivisionImg from '../assets/images/division_solar_showcase_1797416550266.webp';
+import solarDivisionSmImg from '../assets/images/division_solar_showcase_1797416550266-sm.webp';
+import pillarMissionImg from '../assets/images/viya_hero_solar_farm_1797235957634.webp';
+import pillarMissionSmImg from '../assets/images/viya_hero_solar_farm_1797235957634-sm.webp';
+import pillarChargingImg from '../assets/images/viya_hero_ev_charging_1797235955986.webp';
+import pillarChargingSmImg from '../assets/images/viya_hero_ev_charging_1797235955986-sm.webp';
+import pillarAimImg from '../assets/images/viya_hero_clean_mobility_1797235954899.webp';
+import pillarAimSmImg from '../assets/images/viya_hero_clean_mobility_1797235954899-sm.webp';
 
 const SLIDE_DURATION_MS = 4800;
 
@@ -247,7 +255,10 @@ function PortalHeroCarousel({
             >
               <SafeImage
                 src={s.imageSrc}
+                srcSet={s.imageSrcSet}
+                sizes="100vw"
                 alt={s.imageAlt}
+                priority={idx === 0}
                 className="h-full w-full object-cover object-center"
               />
             </motion.div>
@@ -408,156 +419,13 @@ function PortalHeroCarousel({
   );
 }
 
-function PortalSplitOpening({ triggerKey = 0 }: { triggerKey?: number }) {
-  const prefersReduced = !!useReducedMotion();
-  const [phase, setPhase] = useState<'closed' | 'opening' | 'done'>(
-    prefersReduced ? 'done' : 'closed'
-  );
-
-  useEffect(() => {
-    if (prefersReduced) {
-      setPhase('done');
-      return;
-    }
-    setPhase('closed');
-    const t1 = window.setTimeout(() => setPhase('opening'), 340);
-    const t2 = window.setTimeout(() => setPhase('done'), 1180);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
-  }, [triggerKey, prefersReduced]);
-
-  if (phase === 'done') return null;
-  const opening = phase === 'opening';
-
-  return (
-    <AnimatePresence>
-      <motion.div
-        key={`portal-split-opening-${triggerKey}`}
-        aria-hidden="true"
-        onClick={() => setPhase('done')}
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        style={{ perspective: '1400px' }}
-        className="fixed inset-0 z-[95] flex overflow-hidden select-none cursor-pointer"
-      >
-        <motion.div
-          initial={{ x: '0%', rotateY: 0 }}
-          animate={opening ? { x: '-104%', rotateY: 10 } : { x: '0%', rotateY: 0 }}
-          transition={{ duration: 0.78, ease: [0.77, 0, 0.175, 1] }}
-          style={{ transformOrigin: 'left center' }}
-          className="relative w-1/2 h-full overflow-hidden bg-[#0A1E34] border-r border-sky-300/35 shadow-[16px_0_48px_rgba(6,18,32,0.55)]"
-        >
-          <SafeImage
-            src="/assets/ev/ev-hero-banner.jpg"
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-55 scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#081728]/90 via-[#102E4F]/82 to-[#176EAD]/70" />
-          <div className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 h-[340px] w-[340px] sm:h-[460px] sm:w-[460px] rounded-full border border-dashed border-sky-300/25 opacity-70" />
-          <motion.div
-            initial={{ x: '-40%', opacity: 0 }}
-            animate={{ x: '120%', opacity: [0, 0.55, 0] }}
-            transition={{ duration: 0.85, ease: 'easeOut' }}
-            className="pointer-events-none absolute inset-y-0 w-1/3 skew-x-[-18deg] bg-gradient-to-r from-transparent via-sky-300/25 to-transparent"
-          />
-          <div className="relative z-10 flex h-full flex-col items-center justify-end pb-14 px-3 text-center sm:pb-0 sm:items-end sm:justify-center sm:pr-24 lg:pr-28 sm:text-right">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-sky-300/30 px-3 py-1 text-[10px] sm:text-xs font-semibold tracking-[0.18em] text-sky-200 uppercase mb-3">
-              <Zap className="h-3.5 w-3.5 text-[#55B5F2]" />
-              <span>Electric Mobility</span>
-            </div>
-            <div className="rounded-xl bg-white/95 px-3.5 py-2 sm:px-5 sm:py-3 shadow-xl">
-              <img
-                src="/assets/ev/viya-ev-logo.png"
-                alt="Viya EV Solutions"
-                className="h-4 sm:h-6 w-auto object-contain"
-              />
-            </div>
-            <p className="mt-2.5 hidden sm:block text-xs sm:text-sm font-medium text-sky-100/85 max-w-[220px]">
-              Smart AC, DC CCS2 &amp; Public EV Charging
-            </p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ x: '0%', rotateY: 0 }}
-          animate={opening ? { x: '104%', rotateY: -10 } : { x: '0%', rotateY: 0 }}
-          transition={{ duration: 0.78, ease: [0.77, 0, 0.175, 1] }}
-          style={{ transformOrigin: 'right center' }}
-          className="relative w-1/2 h-full overflow-hidden bg-[#0D233B] border-l border-amber-300/35 shadow-[-16px_0_48px_rgba(6,18,32,0.55)]"
-        >
-          <SafeImage
-            src="/assets/solar/solar-hero-ground-mount.webp"
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-55 scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-bl from-[#081728]/90 via-[#123254]/82 to-[#176EAD]/68" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(125,211,252,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(125,211,252,0.4) 1px, transparent 1px)',
-              backgroundSize: '48px 48px',
-            }}
-          />
-          <motion.div
-            initial={{ x: '120%', opacity: 0 }}
-            animate={{ x: '-40%', opacity: [0, 0.5, 0] }}
-            transition={{ duration: 0.85, ease: 'easeOut' }}
-            className="pointer-events-none absolute inset-y-0 w-1/3 skew-x-[-18deg] bg-gradient-to-r from-transparent via-amber-200/25 to-transparent"
-          />
-          <div className="relative z-10 flex h-full flex-col items-center justify-end pb-14 px-3 text-center sm:pb-0 sm:items-start sm:justify-center sm:pl-24 lg:pl-28 sm:text-left">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-300/35 px-3 py-1 text-[10px] sm:text-xs font-semibold tracking-[0.18em] text-amber-100 uppercase mb-3">
-              <Sun className="h-3.5 w-3.5 text-amber-300" />
-              <span>Renewable Energy</span>
-            </div>
-            <div className="rounded-xl bg-white/95 px-3.5 py-2 sm:px-5 sm:py-3 shadow-xl">
-              <img
-                src="/assets/solar/viya-solar-logo.png"
-                alt="Viya Solar Solutions"
-                className="h-5 sm:h-7 w-auto object-contain"
-              />
-            </div>
-            <p className="mt-2.5 hidden sm:block text-xs sm:text-sm font-medium text-sky-100/85 max-w-[220px]">
-              Rooftop, Commercial &amp; Ground-Mount Solar
-            </p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 1, scale: 1 }}
-          animate={opening ? { opacity: 0, scale: 1.18 } : { opacity: 1, scale: 1 }}
-          transition={{ duration: 0.34, ease: VIYA_EASE }}
-          className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center"
-        >
-          <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-transparent via-[#55B5F2] to-transparent shadow-[0_0_24px_rgba(85,181,242,0.85)]" />
-          <div className="relative flex flex-col items-center">
-            <div className="rounded-2xl bg-white/95 px-4 py-3 sm:px-5 sm:py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] ring-4 ring-[#55B5F2]/35">
-              <img
-                src="/assets/viya/viya-logo-white-bg.png"
-                alt="Viya Electric Private Limited"
-                className="h-10 sm:h-12 w-auto object-contain"
-              />
-            </div>
-            <span className="mt-2.5 rounded-full bg-[#0A1D33]/90 border border-[#55B5F2]/40 px-3 py-0.5 text-[10px] font-semibold tracking-[0.2em] text-sky-200 uppercase backdrop-blur-md">
-              One Clean Energy Group
-            </span>
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
-  );
-}
-
 const PORTAL_PILLAR_ITEMS = [
   {
     id: 'mission',
     heading: COMPANY_OVERVIEW.missionHeading,
     text: COMPANY_OVERVIEW.missionText,
-    imageSrc: '/src/assets/images/viya_hero_solar_farm_1797235957634.jpg',
+    imageSrc: pillarMissionImg,
+    imageSrcSet: `${pillarMissionSmImg} 768w, ${pillarMissionImg} 1376w`,
     imageAlt: 'Viya Electric solar energy landscape supporting our mission',
     accentBar: 'from-[#D9A441] via-[#3199D5] to-[#7DD3FC]',
     ringBorder: 'border-[#E8C77A]/60 dark:border-[#E8C77A]/35',
@@ -566,7 +434,8 @@ const PORTAL_PILLAR_ITEMS = [
     id: 'charging',
     heading: COMPANY_OVERVIEW.chargingHeading,
     text: COMPANY_OVERVIEW.chargingText,
-    imageSrc: '/src/assets/images/viya_hero_ev_charging_1797235955986.jpg',
+    imageSrc: pillarChargingImg,
+    imageSrcSet: `${pillarChargingSmImg} 768w, ${pillarChargingImg} 1376w`,
     imageAlt: 'Viya EV fast charging station powering sustainable mobility',
     accentBar: 'from-[#00A859] via-[#176EAD] to-[#55B5F2]',
     ringBorder: 'border-[#00A859]/45 dark:border-[#1FD17A]/35',
@@ -575,7 +444,8 @@ const PORTAL_PILLAR_ITEMS = [
     id: 'aim',
     heading: COMPANY_OVERVIEW.aimHeading,
     text: COMPANY_OVERVIEW.aimText,
-    imageSrc: '/src/assets/images/viya_hero_clean_mobility_1797235954899.jpg',
+    imageSrc: pillarAimImg,
+    imageSrcSet: `${pillarAimSmImg} 768w, ${pillarAimImg} 1376w`,
     imageAlt: 'Integrated solar canopy and EV fast-charging hub representing Viya Electric AIM',
     accentBar: 'from-[#D9A441] via-[#176EAD] to-[#00A859]',
     ringBorder: 'border-[#3199D5]/45 dark:border-[#55B5F2]/35',
@@ -604,6 +474,8 @@ function OverviewPillarsShowcase({ prefersReduced }: { prefersReduced: boolean }
             >
               <SafeImage
                 src={item.imageSrc}
+                srcSet={item.imageSrcSet}
+                sizes="(max-width: 767px) 192px, 224px"
                 alt={item.imageAlt}
                 className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
               />
@@ -706,7 +578,7 @@ function CompanyOverviewSection() {
               <ImageMaskReveal className="group relative aspect-square w-full overflow-hidden rounded-3xl border border-[#CFE2F4] dark:border-[#36597B] bg-[#12263C] shadow-[0_22px_50px_-18px_rgba(21,58,89,0.24)] dark:shadow-[0_24px_54px_-18px_rgba(5,14,26,0.72)] transition-[border-color,box-shadow] duration-500 hover:border-[#3199D5]/75 dark:hover:border-[#55B5F2]/75">
                 <ParallaxFrame offset={16} className="h-full w-full">
                   <SafeImage
-                    src="/assets/viya/viya-office-ahmedabad.jpg"
+                    src="/assets/viya/viya-office-ahmedabad.webp"
                     alt="Viya Electric Private Limited Corporate Office Ahmedabad"
                     className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                   />
@@ -756,6 +628,7 @@ interface DivisionCardSpec {
   capabilities: string;
   ctaLabel: string;
   imageSrc: string;
+  imageSrcSet?: string;
   imageAlt: string;
   logoSrc: string;
   logoAlt: string;
@@ -775,8 +648,9 @@ const DIVISION_CARDS: DivisionCardSpec[] = [
     capabilities: 'AC · Hybrid · Type-2 · DC · CCS2 · Combo',
     ctaLabel: 'Explore EV',
     imageSrc: evDivisionImg,
+    imageSrcSet: `${evDivisionSmImg} 720w, ${evDivisionImg} 1376w`,
     imageAlt: 'Electric SUV charging at a sunlit modern Viya EV fast-charging hub',
-    logoSrc: '/assets/ev/viya-ev-logo.png',
+    logoSrc: '/assets/ev/viya-ev-logo.webp',
     logoAlt: 'Viya EV Solutions Logo',
     logoHeightClass: 'h-4 sm:h-5',
     mediaBadgeText: '6 Certified EV Chargers',
@@ -792,8 +666,9 @@ const DIVISION_CARDS: DivisionCardSpec[] = [
     capabilities: 'PM Surya Ghar · NACOF OORJA · EPC',
     ctaLabel: 'Explore Solar',
     imageSrc: solarDivisionImg,
+    imageSrcSet: `${solarDivisionSmImg} 720w, ${solarDivisionImg} 1376w`,
     imageAlt: 'Commercial rooftop and ground-mount solar panel installation under warm golden sunlight',
-    logoSrc: '/assets/solar/viya-solar-logo.png',
+    logoSrc: '/assets/solar/viya-solar-logo.webp',
     logoAlt: 'Viya Solar Solution Logo',
     logoHeightClass: 'h-5 sm:h-6',
     mediaBadgeText: 'Ground Mount & Rooftop',
@@ -901,6 +776,8 @@ function DivisionShowcaseCard({
             >
               <SafeImage
                 src={card.imageSrc}
+                srcSet={card.imageSrcSet}
+                sizes="(max-width: 1023px) 95vw, 46vw"
                 alt={card.imageAlt}
                 decoding="async"
                 draggable={false}

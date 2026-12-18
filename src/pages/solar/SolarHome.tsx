@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   AnimatePresence,
   motion,
+  useInView,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
@@ -42,7 +43,7 @@ import {
 const SOLAR_HERO_SLIDES = [
   {
     id: 'solar-panels-array',
-    src: '/assets/solar/solar-panels-banner.jpg',
+    src: '/assets/solar/solar-panels-banner.webp',
     alt: 'The Golden Solar Horizon — Expansive solar installation at sunrise over green hills',
     eyebrow: 'Viya Electric Private Limited · Solar Division',
     heading: SOLAR_HOME_DATA.heroTitle,
@@ -59,6 +60,7 @@ const SOLAR_HERO_SLIDES = [
   {
     id: 'solar-ground-mount',
     src: '/assets/solar/solar-hero-ground-mount.webp',
+    srcSet: '/assets/solar/solar-hero-ground-mount-sm.webp 760w, /assets/solar/solar-hero-ground-mount.webp 1440w',
     alt: 'The Solar Innovation Network — Aerial view of geometric solar arrays, green corridors, and inverter facility',
     eyebrow: 'Viya Electric Private Limited · Solar Division',
     heading: SOLAR_HOME_DATA.heroTitle,
@@ -247,7 +249,7 @@ const VALUE_CARDS = [
     borderTone: 'border-[#D5DEC8]/85 dark:border-[#576D7E]/80',
     backdropLayer:
       'rounded-[16px_32px_16px_32px] sm:rounded-[18px_48px_18px_48px] -translate-x-1.5 sm:-translate-x-2 translate-y-2 bg-gradient-to-tr from-[#87976A]/18 to-[#E8C77A]/14 dark:from-[#87976A]/12 dark:to-transparent',
-    staggerOffset: 'lg:-translate-y-2.5',
+    staggerOffset: '',
   },
   {
     icon: Award,
@@ -265,7 +267,7 @@ const VALUE_CARDS = [
     borderTone: 'border-[#E6D3AA]/85 dark:border-[#5B6F82]/80',
     backdropLayer:
       'rounded-[30px_16px_32px_14px] sm:rounded-[44px_20px_48px_16px] translate-x-1.5 sm:translate-x-2 translate-y-2 bg-gradient-to-bl from-[#D9A441]/20 to-[#87976A]/14 dark:from-[#E8C77A]/12 dark:to-[#87976A]/10',
-    staggerOffset: 'lg:translate-y-1',
+    staggerOffset: '',
   },
 ];
 
@@ -282,7 +284,6 @@ function SolarValueCard({
 }) {
   const meta = VALUE_CARDS[idx] ?? VALUE_CARDS[0];
   const IconComp = meta.icon;
-  const isFeatured = idx === 0;
 
   return (
     <motion.div
@@ -312,14 +313,6 @@ function SolarValueCard({
           className={`pointer-events-none absolute inset-0 ${meta.glowBg} opacity-65 transition-opacity duration-500 group-hover:opacity-100`}
         />
 
-        {/* Delicate subtle watermark number */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-3 right-5 select-none font-display text-7xl sm:text-8xl font-extrabold leading-none tracking-tighter text-[#D9A441]/[0.08] dark:text-[#F3D18B]/[0.07] transition-transform duration-500 group-hover:scale-105"
-        >
-          0{idx + 1}
-        </span>
-
         <div className="relative z-10">
           <div className="flex items-center justify-between gap-3">
             <div
@@ -328,26 +321,18 @@ function SolarValueCard({
               <IconComp className="h-5 w-5" aria-hidden="true" />
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9A441]/30 dark:border-[#E8C77A]/25 bg-[#FFFDF8]/75 dark:bg-[#1F3345]/55 px-3 py-1 font-mono-tech text-[11px] font-bold tracking-widest uppercase text-[#9A6E21] dark:text-[#F3D18B]">
+            <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-widest uppercase text-[#9A6E21] dark:text-[#F3D18B]">
               <span>0{idx + 1}</span>
               <span className="opacity-50">·</span>
               <span>{meta.tag}</span>
             </span>
           </div>
 
-          <h3
-            className={`mt-6 font-display font-extrabold tracking-tight viya-heading transition-colors duration-300 group-hover:text-[var(--viya-primary)] ${
-              isFeatured ? 'text-2xl sm:text-[1.65rem]' : 'text-xl sm:text-[1.32rem]'
-            }`}
-          >
+          <h3 className="mt-6 font-display text-xl sm:text-[1.4rem] font-extrabold tracking-tight viya-heading transition-colors duration-300 group-hover:text-[var(--viya-primary)]">
             {title}
           </h3>
 
-          <p
-            className={`mt-3 leading-[1.75] viya-body ${
-              isFeatured ? 'text-[15px] sm:text-base max-w-2xl' : 'text-sm sm:text-[15px]'
-            }`}
-          >
+          <p className="mt-3 text-sm sm:text-[15px] leading-[1.75] viya-body">
             {description}
           </p>
         </div>
@@ -364,6 +349,60 @@ function SolarValueCard({
         </div>
       </article>
     </motion.div>
+  );
+}
+
+function SolarProjectImageReveal({
+  to,
+  src,
+  alt,
+  delay = 0,
+  prefersReduced,
+}: {
+  to: string;
+  src: string;
+  alt: string;
+  delay?: number;
+  prefersReduced: boolean;
+}) {
+  const frameRef = useRef<HTMLAnchorElement>(null);
+  const isInView = useInView(frameRef, { once: true, amount: 0.12 });
+
+  return (
+    <Link
+      ref={frameRef}
+      to={to}
+      className="relative aspect-[16/10] w-full overflow-hidden block rounded-xl bg-[var(--viya-bg-section)] border border-[#E9DFC9] dark:border-[#637487] shadow-lg"
+    >
+      {prefersReduced ? (
+        <div className="h-full w-full">
+          <SafeImage
+            src={src}
+            alt={alt}
+            loading="eager"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+      ) : (
+        <motion.div
+          initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0, y: 14 }}
+          animate={
+            isInView
+              ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, y: 0 }
+              : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0, y: 14 }
+          }
+          transition={{ duration: 0.72, delay, ease: VIYA_EASE }}
+          className="h-full w-full will-change-[clip-path,transform,opacity]"
+        >
+          <SafeImage
+            src={src}
+            alt={alt}
+            loading="eager"
+            className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          />
+        </motion.div>
+      )}
+    </Link>
   );
 }
 
@@ -439,8 +478,10 @@ export function SolarHome() {
                 >
                   <SafeImage
                     src={slide.src}
+                    srcSet={slide.srcSet}
+                    sizes="100vw"
                     alt={slide.alt}
-                    loading="eager"
+                    priority={idx === 0}
                     className="h-full w-full object-cover object-center brightness-[1.06] dark:brightness-[0.92]"
                   />
                   {/* Golden Sunrise Illumination & Panel Reflection Sweep (Zero Blur) */}
@@ -612,20 +653,19 @@ export function SolarHome() {
             </DirectionalReveal>
 
             <DirectionalReveal direction="right" className="lg:col-span-6">
-              <div className="relative mx-auto max-w-lg lg:max-w-none">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 translate-x-2 sm:translate-x-3 translate-y-2 sm:translate-y-3 rounded-t-[110px] sm:rounded-t-[170px] rounded-b-[24px] sm:rounded-b-[28px] border border-[#D9A441]/35 bg-gradient-to-br from-[#F3D18B]/20 to-[#87976A]/18"
-                />
+              <div className="relative mx-auto max-w-xl lg:max-w-none">
                 <motion.div
                   whileHover={prefersReduced ? undefined : { y: -4 }}
                   transition={{ duration: 0.35, ease: VIYA_EASE }}
-                  className="group relative h-full min-h-[260px] sm:min-h-[380px] lg:min-h-[420px] rounded-t-[110px] sm:rounded-t-[170px] rounded-b-[24px] sm:rounded-b-[28px] overflow-hidden border border-[#E9DFC9] dark:border-[#637487] shadow-xl"
+                  className="group relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#E9DFC9] dark:border-[#637487] shadow-xl"
                 >
                   <SafeImage
-                    src="/assets/solar/solar-about-panels.jpg"
+                    src="/assets/solar/solar-about-panels.webp"
+                    srcSet="/assets/solar/solar-about-panels-sm.webp 680w, /assets/solar/solar-about-panels.webp 1280w"
+                    sizes="(max-width: 1023px) 95vw, 48vw"
                     alt="Viya Solar Photovoltaic Panels"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="eager"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#263B50]/82 via-[#263B50]/15 to-transparent" />
                   <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-[#FFF3D9]/25 bg-[#263B50]/78 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
@@ -800,50 +840,40 @@ export function SolarHome() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
             {SOLAR_PROJECTS.map((project, idx) => (
-              <DirectionalReveal
+              <article
                 key={project.id}
-                direction={idx % 2 === 0 ? 'left' : 'right'}
-                className="h-full"
+                className="flex flex-col justify-between h-full group pb-6 border-b border-[#E9DFC9] dark:border-[#637487]"
               >
-                <article className="flex flex-col justify-between h-full group pb-6 border-b border-[#E9DFC9] dark:border-[#637487]">
-                  <div>
+                <div>
+                  <SolarProjectImageReveal
+                    to={`/solar/projects/${project.slug}`}
+                    src={project.cardImage}
+                    alt={project.title}
+                    delay={idx * 0.12}
+                    prefersReduced={prefersReduced}
+                  />
+                  <h3 className="mt-6 text-2xl font-bold viya-heading">
                     <Link
                       to={`/solar/projects/${project.slug}`}
-                      className={`h-56 sm:h-72 lg:h-80 xl:h-[340px] w-full overflow-hidden block bg-[var(--viya-bg-section)] ${
-                        idx % 2 === 0
-                          ? 'rounded-tl-[56px] sm:rounded-tl-[96px] rounded-br-[56px] sm:rounded-br-[96px] rounded-tr-[14px] sm:rounded-tr-[18px] rounded-bl-[14px] sm:rounded-bl-[18px]'
-                          : 'rounded-tr-[56px] sm:rounded-tr-[96px] rounded-bl-[56px] sm:rounded-bl-[96px] rounded-tl-[14px] sm:rounded-tl-[18px] rounded-br-[14px] sm:rounded-br-[18px]'
-                      } border border-[#E9DFC9] dark:border-[#637487] shadow-lg`}
+                      className="hover:text-[var(--viya-primary)] transition-colors"
                     >
-                      <SafeImage
-                        src={project.cardImage}
-                        alt={project.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
+                      {project.title}
                     </Link>
-                    <h3 className="mt-6 text-2xl font-bold viya-heading">
-                      <Link
-                        to={`/solar/projects/${project.slug}`}
-                        className="hover:text-[var(--viya-primary)] transition-colors"
-                      >
-                        {project.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-3 text-sm sm:text-base leading-relaxed viya-body">
-                      {project.cardExcerpt}
-                    </p>
-                  </div>
-                  <div className="mt-6">
-                    <Link
-                      to={`/solar/projects/${project.slug}`}
-                      className="group/cta viya-solar-link gap-2 text-sm font-bold text-[#8F641D] hover:text-[#B8862D] dark:text-[#E8C77A] dark:hover:text-[#F3D18B] whitespace-nowrap"
-                    >
-                      <span>Read Full Project Details</span>
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1.5" />
-                    </Link>
-                  </div>
-                </article>
-              </DirectionalReveal>
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed viya-body">
+                    {project.cardExcerpt}
+                  </p>
+                </div>
+                <div className="mt-6">
+                  <Link
+                    to={`/solar/projects/${project.slug}`}
+                    className="group/cta viya-solar-link gap-2 text-sm font-bold text-[#8F641D] hover:text-[#B8862D] dark:text-[#E8C77A] dark:hover:text-[#F3D18B] whitespace-nowrap"
+                  >
+                    <span>Read Full Project Details</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1.5" />
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
         </div>

@@ -34,8 +34,11 @@ export function EvCareer() {
     <div className="viya-surface pt-[76px] sm:pt-[84px]">
       <section className="relative overflow-hidden bg-[#F4FAFF] dark:bg-[#1B344D] py-16 lg:py-24 border-b viya-border">
         <SafeImage
-          src="/assets/ev/ev-hero-banner.jpg"
+          src="/assets/ev/ev-hero-banner.webp"
+          srcSet="/assets/ev/ev-hero-banner-sm.webp 720w, /assets/ev/ev-hero-banner.webp 1440w"
+          sizes="100vw"
           alt="Career at Viya EV Solutions"
+          priority
           className="absolute inset-0 h-full w-full object-cover opacity-28 dark:opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#F4FAFF]/95 via-[#ECF8F3]/85 to-[#E6F4FE]/50 dark:from-[#1B344D]/92 dark:via-[#22415E]/82 dark:to-[#1B344D]/58" />

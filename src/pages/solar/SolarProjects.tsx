@@ -50,6 +50,7 @@ function SolarProjectDetail({ project }: { project: SolarProject }) {
         <SafeImage
           src={project.detailImage}
           alt={project.title}
+          priority
           className="absolute inset-0 h-full w-full object-cover opacity-30 dark:opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/95 via-[#FFFAF0]/86 to-[#FFF3D9]/50 dark:from-[#263B50]/92 dark:via-[#304B62]/82 dark:to-[#263B50]/55" />
@@ -202,8 +203,9 @@ export function SolarProjects() {
     <div className="viya-surface pt-[76px] sm:pt-[84px]">
       <section className="relative overflow-hidden bg-[#FFF9EE] dark:bg-[#263B50] py-16 lg:py-24 border-b viya-border">
         <SafeImage
-          src="/assets/solar/solar-panels-banner.jpg"
+          src="/assets/solar/solar-panels-banner.webp"
           alt="Viya Solar Projects"
+          priority
           className="absolute inset-0 h-full w-full object-cover opacity-28 dark:opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/95 via-[#FFFAF0]/86 to-[#FFF3D9]/50 dark:from-[#263B50]/92 dark:via-[#304B62]/82 dark:to-[#263B50]/55" />

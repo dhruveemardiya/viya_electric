@@ -25,8 +25,10 @@ export function Header({
   const activeDivision: 'ev' | 'solar' | null =
     section === 'ev' ? 'ev' : section === 'solar' ? 'solar' : null;
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const scrolledRef = useRef(false);
+  const [scrolled, setScrolled] = useState(() =>
+    typeof window !== 'undefined' ? window.scrollY > 28 : false
+  );
+  const scrolledRef = useRef(scrolled);
   const [hoveredTarget, setHoveredTarget] = useState<'portal' | 'ev' | 'solar' | null>(null);
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export function Header({
       rafId = 0;
       const y = window.scrollY;
       // Hysteresis prevents rapid toggling/flicker near the top threshold
-      const next = scrolledRef.current ? y > 12 : y > 28;
+      const next = scrolledRef.current ? y > 10 : y > 28;
       if (next !== scrolledRef.current) {
         scrolledRef.current = next;
         setScrolled(next);
@@ -57,7 +59,7 @@ export function Header({
       window.removeEventListener('scroll', onScroll);
       if (rafId !== 0) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [location.pathname]);
 
   const isTransparentHeroHeader = isNight && section === 'portal' && !scrolled && !mobileOpen;
 
@@ -85,34 +87,63 @@ export function Header({
 
   return (
     <motion.header
-      initial={prefersReduced || hideLogoDuringIntro ? false : { opacity: 0, y: -18 }}
+      initial={prefersReduced || hideLogoDuringIntro ? false : { opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: prefersReduced ? 0 : 0.55, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: prefersReduced ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
       onMouseLeave={() => setHoveredTarget(null)}
-      className={`viya-glass-header fixed top-0 left-0 right-0 z-50 ${
-        prefersReduced ? '' : 'transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
+      className={`pointer-events-none fixed top-0 left-0 right-0 z-50 ${
+        prefersReduced ? '' : 'transition-[padding] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]'
       } ${
-        isTransparentHeroHeader
-          ? 'bg-[#091828]/42 border-b border-white/18 shadow-[0_14px_40px_-14px_rgba(3,12,24,0.72),inset_0_1px_0_rgba(255,255,255,0.16)]'
-          : scrolled
-            ? 'backdrop-blur-xl border-b border-[#CFE0F0]/80 dark:border-sky-300/25 shadow-[0_14px_38px_-12px_rgba(16,45,74,0.24),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_16px_44px_-12px_rgba(4,12,24,0.82),inset_0_1px_0_rgba(147,197,253,0.2)]'
-            : 'border-b border-white/60 dark:border-sky-300/20 shadow-[0_12px_36px_-14px_rgba(21,58,89,0.22),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_14px_40px_-12px_rgba(4,12,24,0.72),inset_0_1px_0_rgba(147,197,253,0.18)]'
+        scrolled ? 'pt-2 sm:pt-3 px-2.5 sm:px-5 lg:px-8' : 'pt-0 px-0'
       }`}
-      style={isTransparentHeroHeader ? undefined : { backgroundColor: 'var(--viya-header-bg)' }}
     >
       <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 ${
+        className={`${isTransparentHeroHeader ? '' : 'viya-glass-header'} pointer-events-auto relative mx-auto overflow-hidden ${
+          prefersReduced
+            ? ''
+            : 'transition-[max-width,border-radius,background-color,box-shadow,border-color,backdrop-filter] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]'
+        } ${
+          scrolled
+            ? 'max-w-[1440px] rounded-2xl border'
+            : 'max-w-[2560px] rounded-none border-0'
+        } ${
           isTransparentHeroHeader
-            ? 'bg-gradient-to-b from-white/[0.08] via-transparent to-transparent'
-            : 'bg-gradient-to-b from-white/45 via-white/10 to-transparent dark:from-sky-200/[0.08] dark:via-transparent dark:to-transparent'
+            ? 'bg-gradient-to-b from-[#091828]/48 via-[#091828]/20 to-transparent shadow-none'
+            : scrolled
+              ? 'backdrop-blur-xl border-[#CFE0F0]/85 dark:border-sky-300/25 shadow-[0_18px_44px_-14px_rgba(14,40,68,0.26),inset_0_1px_0_rgba(255,255,255,0.88)] dark:shadow-[0_20px_50px_-14px_rgba(2,10,20,0.85),inset_0_1px_0_rgba(147,197,253,0.22)]'
+              : 'shadow-none'
         }`}
-      />
-      <div
-        className={`relative z-10 viya-container flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 min-[375px]:gap-3 sm:gap-4 ${
-          prefersReduced ? '' : 'transition-[height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
-        } ${scrolled ? 'h-[60px] sm:h-[64px]' : 'h-[76px] sm:h-[84px]'}`}
+        style={isTransparentHeroHeader ? undefined : { backgroundColor: 'var(--viya-header-bg)' }}
       >
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 ${
+            isTransparentHeroHeader
+              ? 'bg-gradient-to-b from-white/[0.08] via-transparent to-transparent'
+              : 'bg-gradient-to-b from-white/45 via-white/10 to-transparent dark:from-sky-200/[0.08] dark:via-transparent dark:to-transparent'
+          }`}
+        />
+        {scrolled && (
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-85 ${
+              section === 'solar'
+                ? 'bg-gradient-to-r from-transparent via-[#D9A441] to-transparent'
+                : section === 'ev'
+                  ? 'bg-gradient-to-r from-[#176EAD]/50 via-[#00A859] to-[#176EAD]/50'
+                  : 'bg-gradient-to-r from-[#176EAD]/60 via-[#3199D5] to-[#789941]/60'
+            }`}
+          />
+        )}
+        <div
+          className={`relative z-10 flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 min-[375px]:gap-3 sm:gap-4 ${
+            prefersReduced ? '' : 'transition-[height,padding] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]'
+          } ${
+            scrolled
+              ? 'mx-auto w-full px-3.5 sm:px-6 lg:px-7 h-[56px] sm:h-[60px]'
+              : 'viya-container h-[76px] sm:h-[84px]'
+          }`}
+        >
         <motion.div
           initial={prefersReduced || hideLogoDuringIntro ? false : { opacity: 0, x: -14 }}
           animate={{ opacity: 1, x: 0 }}
@@ -134,16 +165,17 @@ export function Header({
             <div
               id="viya-header-logo-target"
               className={`relative w-auto flex items-center justify-start shrink-0 ${
-                prefersReduced ? '' : 'transition-[height,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
+                prefersReduced ? '' : 'transition-[height,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]'
               } ${
                 scrolled
-                  ? 'h-[42px] sm:h-[48px] md:h-[52px]'
+                  ? 'h-[38px] min-[375px]:h-[42px] sm:h-[46px] md:h-[48px]'
                   : 'h-[50px] min-[375px]:h-[58px] sm:h-[68px] md:h-[74px]'
               } ${hideLogoDuringIntro ? 'opacity-0' : 'opacity-100'}`}
             >
               <SafeImage
                 src={transparentLogoSrc}
                 alt="Viya Electric Private Limited"
+                priority
                 className="relative z-10 h-full w-auto object-contain select-none"
               />
               {!prefersReduced && (section === 'portal' || hoveredTarget === 'portal') && (
@@ -172,12 +204,12 @@ export function Header({
           <div
             role="tablist"
             aria-label="Select Viya Electric Division"
-            className={`hidden md:inline-flex justify-self-center items-center gap-1 rounded-2xl border backdrop-blur-xl ${
-              prefersReduced ? '' : 'transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
+            className={`hidden md:inline-flex justify-self-center items-center gap-1 rounded-full border backdrop-blur-xl ${
+              prefersReduced ? '' : 'transition-[padding,border-color,background-color,box-shadow] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]'
             } ${scrolled ? 'p-1' : 'p-1.5'} ${
               isTransparentHeroHeader
                 ? 'border-white/25 bg-white/10 shadow-[0_8px_28px_-6px_rgba(4,16,32,0.65),inset_0_1px_0_rgba(255,255,255,0.2)]'
-                : 'border-white/75 dark:border-sky-300/25 bg-white/50 dark:bg-[#0E243C]/50 shadow-[0_10px_28px_-12px_rgba(23,110,173,0.25),inset_0_1px_1px_rgba(255,255,255,0.85)] dark:shadow-[0_10px_28px_-12px_rgba(4,12,24,0.65),inset_0_1px_0_rgba(147,197,253,0.18)]'
+                : 'border-white/75 dark:border-sky-300/25 bg-white/55 dark:bg-[#0E243C]/55 shadow-[0_10px_28px_-12px_rgba(23,110,173,0.25),inset_0_1px_1px_rgba(255,255,255,0.85)] dark:shadow-[0_10px_28px_-12px_rgba(4,12,24,0.65),inset_0_1px_0_rgba(147,197,253,0.18)]'
             }`}
           >
             {[
@@ -200,8 +232,8 @@ export function Header({
                   whileHover={prefersReduced ? undefined : { scale: 1.02 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                   transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className={`relative flex items-center gap-2 overflow-hidden rounded-xl px-4.5 text-xs font-extrabold tracking-wider transition-[padding,color] duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
-                    scrolled ? 'py-1.5' : 'py-2'
+                  className={`relative flex items-center gap-2 overflow-hidden rounded-full text-xs font-extrabold tracking-wider transition-[padding,color] duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
+                    scrolled ? 'px-4 py-1.5' : 'px-4.5 py-2'
                   } ${
                     isSelected
                       ? 'text-white'
@@ -218,7 +250,7 @@ export function Header({
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 360, damping: 32, mass: 0.9 }
                       }
-                      className={`absolute inset-0 rounded-xl overflow-hidden ${
+                      className={`absolute inset-0 rounded-full overflow-hidden ${
                         isEv
                           ? 'viya-active-gradient-ev shadow-[0_6px_22px_-4px_rgba(23,110,173,0.75)]'
                           : 'viya-active-gradient-solar shadow-[0_6px_22px_-4px_rgba(245,158,11,0.58)]'
@@ -251,7 +283,7 @@ export function Header({
                       initial={false}
                       animate={{ opacity: isHovered ? 1 : 0 }}
                       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                      className={`pointer-events-none absolute inset-0 rounded-xl ${
+                      className={`pointer-events-none absolute inset-0 rounded-full ${
                         isEv
                           ? isTransparentHeroHeader
                             ? 'bg-gradient-to-r from-[#176EAD]/35 to-[#00B557]/25 shadow-[inset_0_0_16px_rgba(56,189,248,0.22)]'
@@ -298,20 +330,12 @@ export function Header({
           {activeDivision && (
             <Link
               to={activeDivision === 'ev' ? '/ev/contact-us/' : '/solar/contact-us/'}
-              className={
-                activeDivision === 'solar'
-                  ? 'group/enq hidden lg:inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold viya-btn-primary whitespace-nowrap shrink-0'
-                  : 'hidden lg:inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold viya-btn-primary whitespace-nowrap shrink-0'
-              }
+              className={`group/enq hidden lg:inline-flex items-center gap-1.5 rounded-full viya-btn-primary text-xs whitespace-nowrap shrink-0 transition-[padding] duration-300 ${
+                scrolled ? 'min-h-[34px] px-3.5 py-1.5' : 'min-h-[40px] px-4.5 py-2'
+              } ${activeDivision === 'solar' ? 'font-bold' : 'font-semibold'}`}
             >
               <span>Make an Enquiry</span>
-              <ArrowRight
-                className={`h-3.5 w-3.5 ${
-                  activeDivision === 'solar'
-                    ? 'transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/enq:translate-x-1'
-                    : ''
-                }`}
-              />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/enq:translate-x-1" />
             </Link>
           )}
           <ThemeToggle inverted={isTransparentHeroHeader} compact solar={section === 'solar'} />
@@ -349,9 +373,9 @@ export function Header({
             }`}
           >
             <div
-              className={`viya-container flex items-center justify-center ${
-                prefersReduced ? '' : 'transition-[height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
-              } ${scrolled ? 'h-9.5' : 'h-11'}`}
+              className={`flex items-center justify-center ${
+                prefersReduced ? '' : 'transition-[height,padding] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]'
+              } ${scrolled ? 'mx-auto w-full px-4 sm:px-6 h-9.5' : 'viya-container h-11'}`}
             >
               <nav
                 aria-label={
@@ -366,7 +390,7 @@ export function Header({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex items-center gap-5 lg:gap-8"
+                    className={`flex items-center ${scrolled ? 'gap-1 sm:gap-2 lg:gap-4 xl:gap-5' : 'gap-2 sm:gap-3 lg:gap-6'}`}
                   >
                     {subnavItems.map((item, idx) => {
                       const active = isNavActive(item);
@@ -387,14 +411,18 @@ export function Header({
                             to={item.to}
                             aria-current={active ? 'page' : undefined}
                             onClick={() => setHoveredTarget(null)}
-                            className={`group relative inline-flex items-center py-2.5 text-[13px] font-semibold tracking-wide transition-colors whitespace-nowrap ${
+                            className={`group relative inline-flex items-center rounded-full px-2.5 lg:px-3.5 text-[12.5px] lg:text-[13px] font-semibold tracking-wide transition-[padding,color,background-color] duration-250 whitespace-nowrap ${
+                              scrolled ? 'py-1' : 'py-1.5'
+                            } ${
                               active
                                 ? isTransparentHeroHeader
-                                  ? 'text-sky-300 font-bold'
-                                  : 'text-[var(--viya-primary)] font-bold'
+                                  ? 'bg-white/14 text-sky-200 font-bold'
+                                  : menuDivision === 'solar'
+                                    ? 'bg-[#D9A441]/14 text-[var(--viya-primary)] font-bold dark:bg-[#E8C77A]/15'
+                                    : 'bg-[#176EAD]/12 text-[var(--viya-primary)] font-bold dark:bg-[#3B9BE0]/18'
                                 : isTransparentHeroHeader
-                                  ? 'text-sky-100/90 hover:text-white'
-                                  : 'text-[var(--viya-body)] hover:text-[var(--viya-heading)]'
+                                  ? 'text-sky-100/90 hover:bg-white/10 hover:text-white'
+                                  : 'text-[var(--viya-body)] hover:bg-[var(--viya-primary)]/[0.08] hover:text-[var(--viya-heading)]'
                             }`}
                           >
                             <span>{item.label}</span>
@@ -402,15 +430,15 @@ export function Header({
                               <motion.span
                                 layoutId={`viya-subnav-active-underline-${menuDivision}`}
                                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                className={`absolute left-0 right-0 bottom-0 h-[2.5px] rounded-full ${
+                                className={`absolute left-3 right-3 bottom-0 h-[2px] rounded-full ${
                                   menuDivision === 'solar'
-                                    ? 'bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A] shadow-[0_0_12px_rgba(232,199,122,0.75)]'
-                                    : 'bg-gradient-to-r from-[#176EAD] to-[#3199D5] shadow-[0_0_10px_rgba(49,153,213,0.7)]'
+                                    ? 'bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A] shadow-[0_0_10px_rgba(232,199,122,0.7)]'
+                                    : 'bg-gradient-to-r from-[#176EAD] to-[#3199D5] shadow-[0_0_10px_rgba(49,153,213,0.65)]'
                                 }`}
                               />
                             ) : (
                               <span
-                                className={`absolute left-0 right-0 bottom-0 h-[2px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200 rounded-full ${
+                                className={`absolute left-3 right-3 bottom-0 h-[2px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200 rounded-full ${
                                   menuDivision === 'solar'
                                     ? 'bg-gradient-to-r from-[#D9A441]/85 to-[#E8C77A]/85'
                                     : 'bg-[#3199D5]/70'
@@ -437,7 +465,7 @@ export function Header({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-            className="viya-glass-header relative z-10 md:hidden overflow-hidden border-t border-white/55 dark:border-sky-300/20 bg-[#F3F8FD]/82 dark:bg-[#11263E]/82 shadow-2xl"
+            className="viya-glass-header relative z-10 md:hidden max-h-[calc(100dvh-5.5rem)] overflow-y-auto overflow-x-hidden border-t border-white/55 dark:border-sky-300/20 bg-[#F3F8FD]/90 dark:bg-[#11263E]/90 shadow-2xl"
           >
             <div className="viya-container py-4 space-y-4">
               <LayoutGroup id="viya-mobile-divisions">
@@ -567,6 +595,7 @@ export function Header({
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </motion.header>
   );
 }

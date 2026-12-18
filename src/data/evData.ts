@@ -45,7 +45,6 @@ export interface EvProduct {
   highlights: string[];
   detailImage: string;
   catalogImage: string;
-  iconGraphic: string;
   specColumns: string[];
   specs: EvProductSpecRow[];
 }
@@ -71,9 +70,8 @@ export const EV_PRODUCTS: EvProduct[] = [
       '1/3 Phase',
       'Available Ratings: 3.3KW - 10KW',
     ],
-    detailImage: '/assets/ev/products/ac-charger-detail.png',
-    catalogImage: '/assets/ev/products/ac-charger-catalog.png',
-    iconGraphic: '/assets/ev/products/ac-charger.png',
+    detailImage: '/assets/ev/products/ac-charger-detail.webp',
+    catalogImage: '/assets/ev/products/ac-charger-catalog.webp',
     specColumns: ['AC Charger – Single Socket', 'AC Charger – Triple Sockets'],
     specs: [
       { category: 'Input Power', parameter: 'Rated Power', values: ['3.3 kW', '10 kW'] },
@@ -162,9 +160,8 @@ export const EV_PRODUCTS: EvProduct[] = [
       'Charge all types of EVs (2Ws, 3Ws and 4Ws)',
       '3 outputs for charging',
     ],
-    detailImage: '/assets/ev/products/ac-hybrid-charger-detail.png',
-    catalogImage: '/assets/ev/products/ac-hybrid-charger-catalog.png',
-    iconGraphic: '/assets/ev/products/ac-hybrid-charger.png',
+    detailImage: '/assets/ev/products/ac-hybrid-charger-detail.webp',
+    catalogImage: '/assets/ev/products/ac-hybrid-charger-catalog.webp',
     specColumns: ['AC Charger – 14kW Hybrid'],
     specs: [
       { category: 'Input Power', parameter: 'Rated Power', values: ['14 kW'] },
@@ -221,9 +218,8 @@ export const EV_PRODUCTS: EvProduct[] = [
       '1/2 outputs for charging',
       '1/3 Phase',
     ],
-    detailImage: '/assets/ev/products/ac-type2-charger-detail.png',
-    catalogImage: '/assets/ev/products/ac-type2-charger-catalog.png',
-    iconGraphic: '/assets/ev/products/ac-type2-charger.png',
+    detailImage: '/assets/ev/products/ac-type2-charger-detail.webp',
+    catalogImage: '/assets/ev/products/ac-type2-charger-catalog.webp',
     specColumns: ['3.3 kW', '7.4 kW (1-Ph)', '7.4 kW (3-Ph)', '11 kW', '22 kW'],
     specs: [
       { category: 'Input Power', parameter: 'Rated Power', values: ['3.3 kW', '7.4 kW', '7.4 kW', '11 kW', '22 kW'] },
@@ -343,9 +339,8 @@ export const EV_PRODUCTS: EvProduct[] = [
       '1-2 outputs for charging',
       '3 Phase',
     ],
-    detailImage: '/assets/ev/products/dc-charger-detail.png',
-    catalogImage: '/assets/ev/products/dc-charger-catalog.jpg',
-    iconGraphic: '/assets/ev/products/dc-charger.png',
+    detailImage: '/assets/ev/products/dc-charger-detail.webp',
+    catalogImage: '/assets/ev/products/dc-charger-catalog.webp',
     specColumns: ['DC001 – 15 kW (GB/T)', 'DC001 – 30 kW (GB/T)'],
     specs: [
       { category: 'Power', parameter: 'Rated Power', values: ['15 kW', '30 kW'] },
@@ -412,9 +407,8 @@ export const EV_PRODUCTS: EvProduct[] = [
       '1-2 outputs for charging',
       '3 Phase',
     ],
-    detailImage: '/assets/ev/products/dc-ccs2-charger-detail.png',
-    catalogImage: '/assets/ev/products/dc-ccs2-charger-catalog.jpg',
-    iconGraphic: '/assets/ev/products/dc-ccs2-charger.png',
+    detailImage: '/assets/ev/products/dc-ccs2-charger-detail.webp',
+    catalogImage: '/assets/ev/products/dc-ccs2-charger-catalog.webp',
     specColumns: ['15 kW', '30 kW', '60 kW', '120 kW', '240 kW'],
     specs: [
       { category: 'Power', parameter: 'Rated Power', values: ['15 kW', '30 kW', '60 kW', '120 kW', '240 kW'] },
@@ -535,9 +529,8 @@ export const EV_PRODUCTS: EvProduct[] = [
       '3 outputs for charging',
       'Smart Charging Solution – Takes Care of Grid Load & varying charging demand',
     ],
-    detailImage: '/assets/ev/products/combo-charger-detail.png',
-    catalogImage: '/assets/ev/products/combo-charger-catalog.jpg',
-    iconGraphic: '/assets/ev/products/combo-charger.png',
+    detailImage: '/assets/ev/products/combo-charger-detail.webp',
+    catalogImage: '/assets/ev/products/combo-charger-catalog.webp',
     specColumns: ['Combo Charger – 142 kW'],
     specs: [
       { category: 'Power', parameter: 'Rated Power', values: ['142 kW'] },
@@ -586,28 +579,24 @@ export const EV_HOME_SOLUTIONS_CARDS = [
   {
     title: 'Our Products',
     description: 'EV products are produced locally by VIYA EV, which also supplies and maintains them all over India.',
-    image: '/assets/ev/ev-our-products.png',
     cta: 'Inquiry',
   },
   {
     title: 'EV Solutions',
     description:
       'Our product line includes charging heads, power modules, smart, and AC and DC equipment. EV Charging Facilities.',
-    image: '/assets/ev/ev-solutions-card.png',
     cta: 'Inquiry',
   },
   {
     title: 'Our Distributor',
     description:
       'Wanted distributors & top dealers of Electric Vehicle, E Vehicles (EV), Hybrid Electric Vehicle (HEV), Electric SUV, Hybrid Cars.',
-    image: '/assets/ev/ev-our-distributor.png',
     cta: 'Inquiry',
   },
   {
     title: 'Our EV Stations',
     description:
       'Discover nearby locations to charge your electric vehicle. Address, contact details of an EV charging station.',
-    image: '/assets/ev/ev-our-stations.png',
     cta: 'Inquiry',
   },
 ];

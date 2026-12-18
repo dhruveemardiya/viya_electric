@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 
 interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
   alt: string;
   fallbackLabel?: string;
+  priority?: boolean;
 }
 
 export function SafeImage({
@@ -12,9 +13,17 @@ export function SafeImage({
   alt,
   className = '',
   fallbackLabel,
+  priority = false,
+  loading,
+  decoding,
+  fetchPriority,
   ...rest
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (failed) {
     return (
@@ -33,6 +42,9 @@ export function SafeImage({
     <img
       src={src}
       alt={alt}
+      loading={priority ? 'eager' : (loading ?? 'lazy')}
+      decoding={decoding ?? 'async'}
+      fetchPriority={priority ? 'high' : fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

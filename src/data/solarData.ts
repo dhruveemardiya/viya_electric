@@ -90,8 +90,8 @@ export const SOLAR_PROJECTS: SolarProject[] = [
     title: 'The Indian Residential Solar Rooftop',
     cardExcerpt:
       'The Indian Residential Solar Rooftop Market Is Projected to Reach a Remarkable Market Cap of USD 3.5 Billion By 2025, Growing at A CAGR Of 24% From 2016 To 2023. This Impressive Growth Highlights the Immense Potential and Sustainability of This Industry.',
-    cardImage: '/assets/solar/projects/indian-residential-rooftop.jpg',
-    detailImage: '/assets/solar/projects/indian-residential-rooftop-detail.jpg',
+    cardImage: '/assets/solar/projects/indian-residential-rooftop.webp',
+    detailImage: '/assets/solar/projects/indian-residential-rooftop-detail.webp',
     introParagraph:
       'The Indian Residential Solar Rooftop Market Is Projected to Reach a Remarkable Market Cap of USD 3.5 Billion By 2025, Growing at A CAGR Of 24% From 2016 To 2023. This Impressive Growth Highlights the Immense Potential and Sustainability of This Industry. However, The Market Faces Challenges Such as High Initial Costs, Regulatory Hurdles, And Limited Consumer Awareness. To Address These, Our Company Plans to Leverage Government Subsidies, Streamline Regulatory Processes, And Implement Targeted Marketing Campaigns. By Building a Strong Technical Support Team, We Will Provide Reliable Solutions and Superior Customer Service to Overcome These Obstacles.',
     sections: [
@@ -118,7 +118,7 @@ export const SOLAR_PROJECTS: SolarProject[] = [
     cardExcerpt:
       'Our company associate partners with NACOF INDIA LTD to execute projects and we have successfully secured solar ground mount and rooftop projects worth up to 1750 crores from them in three major states of India.',
     cardImage: '/assets/solar/projects/nacof-oorja-module.webp',
-    detailImage: '/assets/solar/projects/nacof-oorja-detail.jpg',
+    detailImage: '/assets/solar/projects/nacof-oorja-detail.webp',
     introParagraph:
       'Our company associate partners with NACOF INDIA LTD to execute projects and we have successfully secured solar ground mount and rooftop projects worth up to 1750 crores from them in three major states of India.',
     sections: [
@@ -279,9 +279,9 @@ export const SOLAR_ABOUT_DATA = {
   heading: 'Viya Solar Solution',
   intro:
     'Viya Electric Private Limited is leading the transformation to a clean energy economy. Through Viya Solar Solutions, we harness solar power to deliver accessible, scalable, and affordable clean energy solutions for a greener, more sustainable tomorrow.',
-  heroImage: '/assets/hero_viya_solar_1797317907720-BLjCwzUC.jpg',
-  visionImage: '/assets/vision_clean_horizon_1797317909278-XxCW3K39.jpg',
-  missionImage: '/assets/mission_solar_precision_1797317907707-BYRjBrCI.jpg',
+  heroImage: '/assets/hero_viya_solar.webp',
+  visionImage: '/assets/vision_clean_horizon.webp',
+  missionImage: '/assets/mission_solar_precision.webp',
   coreValuesHeading: 'Our Core Values',
   coreValuesTitle: 'Eight Values That Unite Our Team',
   coreValuesIntro:
@@ -310,7 +310,7 @@ export const SOLAR_ABOUT_DATA = {
       title: 'Project Management',
       description:
         'Proficient in developing and implementing project plans, schedules, and budgets to meet client requirements and organizational goals.',
-      image: '/assets/cap_project_management_1797319384835-B8gCTeOu.jpg',
+      image: '/assets/cap_project_management.webp',
       imageAlt: 'Solar EPC project blueprints, schedules, and safety helmet overlooking commercial solar arrays',
     },
     {
@@ -318,7 +318,7 @@ export const SOLAR_ABOUT_DATA = {
       title: 'Communication',
       description:
         'Effective communicator with stakeholders at all levels, adept at conveying complex technical information in a clear and concise manner.',
-      image: '/assets/cap_communication_1797319381425-orFNleWL.jpg',
+      image: '/assets/cap_communication.webp',
       imageAlt: 'Solar engineer reviewing technical plans and installation drawings with a commercial facility stakeholder',
     },
     {
@@ -326,7 +326,7 @@ export const SOLAR_ABOUT_DATA = {
       title: 'Problem Solving',
       description:
         'Strong analytical skills and a proactive approach to identifying and resolving challenges throughout the construction process.',
-      image: '/assets/cap_problem_solving_1797319389785-DUoAlsVC.jpg',
+      image: '/assets/cap_problem_solving.webp',
       imageAlt: 'Solar electrical engineer performing precision diagnostics on a DC string combiner cabinet',
     },
     {
@@ -334,7 +334,7 @@ export const SOLAR_ABOUT_DATA = {
       title: 'Construction Knowledge',
       description:
         'In-depth understanding of construction techniques, materials, and regulations, ensuring compliance with industry standards and safety protocols.',
-      image: '/assets/cap_construction_knowledge_1797319382273-DEBjyO78.jpg',
+      image: '/assets/cap_construction_knowledge.webp',
       imageAlt: 'Galvanized steel solar mounting rails, structural clamps, and monocrystalline PV module framing',
     },
     {
@@ -342,7 +342,7 @@ export const SOLAR_ABOUT_DATA = {
       title: 'Team Leadership',
       description:
         'Skilled in leading multidisciplinary teams, fostering collaboration, and empowering staff to achieve project objectives efficiently.',
-      image: '/assets/cap_team_leadership_1797319382348-BdKoxxU6.jpg',
+      image: '/assets/cap_team_leadership.webp',
       imageAlt: 'Multidisciplinary solar engineering team collaborating beside commercial rooftop photovoltaic panels',
     },
     {
@@ -350,7 +350,7 @@ export const SOLAR_ABOUT_DATA = {
       title: 'Client Relations',
       description:
         'Dedicated to building and maintaining positive relationships with clients, addressing concerns, and delivering results that exceed expectations.',
-      image: '/assets/cap_client_relations_1797319383807-DHcQvBqs.jpg',
+      image: '/assets/cap_client_relations.webp',
       imageAlt: 'Solar advisor and client shaking hands beside a newly commissioned rooftop solar installation',
     },
   ],

@@ -26,7 +26,7 @@ function EvLeaderEditorialProfile({
       ? 'h-full w-full object-cover object-[50%_12%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]'
       : 'h-full w-full pt-2 object-cover object-[56%_0%] scale-[1.42] origin-[56%_0%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.48]';
 
-  const frameShapeClass = 'rounded-[28px]';
+  const frameShapeClass = 'rounded-xl';
 
   return (
     <motion.article
@@ -43,21 +43,8 @@ function EvLeaderEditorialProfile({
         }`}
       >
         <div className="relative w-[236px] min-[375px]:w-64 sm:w-72 lg:w-[310px] xl:w-[340px] h-[290px] min-[375px]:h-[310px] sm:h-[340px] lg:h-[370px] xl:h-[400px]">
-          {/* Offset Organic Gradient Silhouette */}
           <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 translate-x-3 translate-y-3 ${frameShapeClass} border border-[#00A859]/35 dark:border-[#1FD17A]/35 bg-gradient-to-br from-[#176EAD]/16 via-[#3199D5]/12 to-[#00A859]/22 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-hover:translate-y-2`}
-          />
-
-          {/* Subtle Flowing Rim Arc */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-2 rounded-[32px] border border-[#3199D5]/22 dark:border-[#55B5F2]/25"
-          />
-
-          {/* Main Portrait Frame */}
-          <div
-            className={`relative z-10 h-full w-full overflow-hidden ${frameShapeClass} border-2 border-white dark:border-[#2B4E6E] bg-gradient-to-b from-[#EAF4FD] via-[#ECF8F3] to-[#C7E3DE] dark:from-[#335A7C] dark:via-[#274A69] dark:to-[#1B344D] shadow-[0_22px_50px_-14px_rgba(15,87,147,0.32)] dark:shadow-[0_24px_54px_-14px_rgba(8,20,34,0.72)]`}
+            className={`h-full w-full overflow-hidden ${frameShapeClass} border border-[#CBE0F3]/80 dark:border-[#34567A] bg-gradient-to-b from-[#EAF4FD] via-[#ECF8F3] to-[#C7E3DE] dark:from-[#335A7C] dark:via-[#274A69] dark:to-[#1B344D] shadow-md`}
           >
             <SafeImage
               src={leader.evPhoto}

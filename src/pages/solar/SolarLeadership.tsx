@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  animate,
   AnimatePresence,
   motion,
   useReducedMotion,
@@ -30,8 +31,8 @@ const SOLAR_LEADER_PROFILES: SolarLeaderProfile[] = LEADERSHIP_TEAM.map((leader,
   photo: leader.solarPhoto,
   photoClassName:
     idx === 0
-      ? 'h-full w-full object-cover object-[50%_12%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]'
-      : 'h-full w-full pt-2 object-cover object-[56%_0%] scale-[1.42] origin-[56%_0%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.48]',
+      ? 'h-full w-full object-cover object-[50%_12%]'
+      : 'h-full w-full pt-2 object-cover object-[56%_0%] scale-[1.42] origin-[56%_0%]',
   moreAboutParagraphs: leader.aboutParagraphs,
   careerParagraph: leader.careerParagraph,
   careerMilestones: leader.careerItems,
@@ -48,16 +49,27 @@ function SolarLeaderEditorialProfile({
 }) {
   const [activeTab, setActiveTab] = useState<'about' | 'career'>('about');
   const isReversed = index % 2 === 1;
-  const frameShapeClass = 'rounded-[28px]';
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const zoomCleanupRef = useRef<ReturnType<typeof animate> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      zoomCleanupRef.current?.stop();
+    };
+  }, []);
+
+  const handleImageTrigger = () => {
+    if (reducedMotion || !mediaRef.current) return;
+    zoomCleanupRef.current?.stop();
+    zoomCleanupRef.current = animate(
+      mediaRef.current,
+      { scale: [1.08, 1] },
+      { duration: 0.72, ease: VIYA_EASE }
+    );
+  };
 
   return (
-    <motion.article
-      initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.65, delay: 0.06, ease: VIYA_EASE }}
-      className="group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
-    >
+    <article className="group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
       {/* Portrait Column */}
       <div
         className={`lg:col-span-5 flex justify-center ${
@@ -65,33 +77,34 @@ function SolarLeaderEditorialProfile({
         }`}
       >
         <div className="relative w-[236px] min-[375px]:w-64 sm:w-72 lg:w-[310px] xl:w-[340px] h-[290px] min-[375px]:h-[310px] sm:h-[340px] lg:h-[370px] xl:h-[400px]">
-          {/* Offset Solar Gold-to-Green Gradient Silhouette */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 translate-x-3 translate-y-3 ${frameShapeClass} border border-[#D9A441]/40 dark:border-[#E8C77A]/35 bg-gradient-to-br from-[#F3D18B]/24 via-[#E8C77A]/16 to-[#87976A]/22 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-hover:translate-y-2`}
-          />
-
-          {/* Subtle Flowing Rim Arc */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-2 rounded-[32px] border border-[#D9A441]/25 dark:border-[#E8C77A]/25"
-          />
-
-          {/* Main Portrait Frame */}
-          <div
-            className={`relative z-10 h-full w-full overflow-hidden ${frameShapeClass} border-2 border-white dark:border-[#435D70] bg-gradient-to-b from-[#FFF9EE] via-[#FFF3D9] to-[#E9DFC9] dark:from-[#435D70] dark:via-[#3B5569] dark:to-[#263B50] shadow-[0_22px_50px_-14px_rgba(180,140,68,0.28)] dark:shadow-[0_24px_54px_-14px_rgba(16,28,42,0.68)]`}
+          <button
+            type="button"
+            onClick={handleImageTrigger}
+            aria-label={`Zoom out portrait of ${leader.name}`}
+            className="block h-full w-full overflow-hidden rounded-xl border border-[#E9DFC9] dark:border-[#637487] bg-gradient-to-b from-[#FFF9EE] via-[#FFF3D9] to-[#E9DFC9] dark:from-[#435D70] dark:via-[#3B5569] dark:to-[#263B50] shadow-md cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-[#D9A441] focus-visible:outline-offset-4"
           >
-            <SafeImage
-              src={leader.photo}
-              alt={`${leader.name} — ${leader.role}`}
-              className={leader.photoClassName}
-            />
-          </div>
+            <motion.div
+              ref={mediaRef}
+              initial={reducedMotion ? { scale: 1 } : { scale: 1.08 }}
+              className="h-full w-full origin-center will-change-transform"
+            >
+              <SafeImage
+                src={leader.photo}
+                alt={`${leader.name} — ${leader.role}`}
+                loading="eager"
+                className={leader.photoClassName}
+              />
+            </motion.div>
+          </button>
         </div>
       </div>
 
       {/* Editorial Biography Column */}
-      <div
+      <motion.div
+        initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.6, delay: 0.06, ease: VIYA_EASE }}
         className={`lg:col-span-7 flex flex-col ${
           isReversed ? 'lg:order-1' : 'lg:order-2'
         }`}
@@ -205,8 +218,8 @@ function SolarLeaderEditorialProfile({
             )}
           </AnimatePresence>
         </div>
-      </div>
-    </motion.article>
+      </motion.div>
+    </article>
   );
 }
 
@@ -232,7 +245,10 @@ export function SolarLeadership() {
         >
           <SafeImage
             src="/assets/solar/solar-hero-ground-mount.webp"
+            srcSet="/assets/solar/solar-hero-ground-mount-sm.webp 760w, /assets/solar/solar-hero-ground-mount.webp 1440w"
+            sizes="100vw"
             alt="Viya Solar Solutions Leadership"
+            priority
             className="h-full w-full object-cover object-center opacity-28 dark:opacity-35"
           />
         </motion.div>

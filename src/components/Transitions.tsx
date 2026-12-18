@@ -1,8 +1,9 @@
-import React, { Component, useCallback } from 'react';
+import React, { Component, Suspense, lazy, useCallback } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { DivisionType } from '../data/siteData';
-import EvCinematicEntrance from './transitions/EvCinematicEntrance';
-import SolarCinematicEntrance from './transitions/SolarCinematicEntrance';
+
+const EvCinematicEntrance = lazy(() => import('./transitions/EvCinematicEntrance'));
+const SolarCinematicEntrance = lazy(() => import('./transitions/SolarCinematicEntrance'));
 
 interface TransitionErrorBoundaryProps {
   onFallback: () => void;
@@ -47,20 +48,24 @@ export function DivisionTransitionOverlay({
     <AnimatePresence>
       {targetSection === 'ev' && (
         <TransitionErrorBoundary key="ev-boundary" onFallback={handleErrorFallback}>
-          <EvCinematicEntrance
-            key="ev"
-            onNavigateReady={onNavigateReady}
-            onComplete={onComplete}
-          />
+          <Suspense fallback={null}>
+            <EvCinematicEntrance
+              key="ev"
+              onNavigateReady={onNavigateReady}
+              onComplete={onComplete}
+            />
+          </Suspense>
         </TransitionErrorBoundary>
       )}
       {targetSection === 'solar' && (
         <TransitionErrorBoundary key="solar-boundary" onFallback={handleErrorFallback}>
-          <SolarCinematicEntrance
-            key="solar"
-            onNavigateReady={onNavigateReady}
-            onComplete={onComplete}
-          />
+          <Suspense fallback={null}>
+            <SolarCinematicEntrance
+              key="solar"
+              onNavigateReady={onNavigateReady}
+              onComplete={onComplete}
+            />
+          </Suspense>
         </TransitionErrorBoundary>
       )}
     </AnimatePresence>

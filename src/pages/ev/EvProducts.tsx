@@ -143,6 +143,7 @@ function EvProductDetailView({ product }: { product: EvProduct }) {
                       <SafeImage
                         src={imageTab === 'detail' ? product.detailImage : product.catalogImage}
                         alt={product.fullTitle}
+                        priority
                         className="max-h-full max-w-full object-contain drop-shadow-lg"
                       />
                     </motion.div>
@@ -413,8 +414,11 @@ export function EvProducts() {
     <div className="viya-surface pt-[76px] sm:pt-[84px]">
       <section className="relative overflow-hidden bg-[#12263C] py-16 lg:py-24">
         <SafeImage
-          src="/assets/ev/ev-hero-banner.jpg"
+          src="/assets/ev/ev-hero-banner.webp"
+          srcSet="/assets/ev/ev-hero-banner-sm.webp 720w, /assets/ev/ev-hero-banner.webp 1440w"
+          sizes="100vw"
           alt="Viya EV Charging Products Banner"
+          priority
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0D1E31]/92 via-[#122942]/80 to-[#0D1E31]/60" />

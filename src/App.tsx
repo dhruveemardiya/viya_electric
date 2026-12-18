@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -16,19 +16,26 @@ import { Footer } from './components/Footer';
 import { BackToTopButton } from './components/BackToTopButton';
 import { RouteView, VIYA_EASE } from './components/MotionPrimitives';
 import { DivisionTransitionOverlay } from './components/Transitions';
-import { PortalHome } from './pages/PortalHome';
-import { EvHome } from './pages/ev/EvHome';
-import { EvAbout } from './pages/ev/EvAbout';
-import { EvLeadership } from './pages/ev/EvLeadership';
-import { EvProducts } from './pages/ev/EvProducts';
-import { EvCareer } from './pages/ev/EvCareer';
-import { EvContact } from './pages/ev/EvContact';
-import { SolarHome } from './pages/solar/SolarHome';
-import { SolarAbout } from './pages/solar/SolarAbout';
-import { SolarLeadership } from './pages/solar/SolarLeadership';
-import { SolarProjects } from './pages/solar/SolarProjects';
-import { SolarCareer } from './pages/solar/SolarCareer';
-import { SolarContact } from './pages/solar/SolarContact';
+
+const PortalHome = lazy(() => import('./pages/PortalHome').then((m) => ({ default: m.PortalHome })));
+const EvHome = lazy(() => import('./pages/ev/EvHome').then((m) => ({ default: m.EvHome })));
+const EvAbout = lazy(() => import('./pages/ev/EvAbout').then((m) => ({ default: m.EvAbout })));
+const EvLeadership = lazy(() => import('./pages/ev/EvLeadership').then((m) => ({ default: m.EvLeadership })));
+const EvProducts = lazy(() => import('./pages/ev/EvProducts').then((m) => ({ default: m.EvProducts })));
+const EvCareer = lazy(() => import('./pages/ev/EvCareer').then((m) => ({ default: m.EvCareer })));
+const EvContact = lazy(() => import('./pages/ev/EvContact').then((m) => ({ default: m.EvContact })));
+const SolarHome = lazy(() => import('./pages/solar/SolarHome').then((m) => ({ default: m.SolarHome })));
+const SolarAbout = lazy(() => import('./pages/solar/SolarAbout').then((m) => ({ default: m.SolarAbout })));
+const SolarLeadership = lazy(() => import('./pages/solar/SolarLeadership').then((m) => ({ default: m.SolarLeadership })));
+const SolarProjects = lazy(() => import('./pages/solar/SolarProjects').then((m) => ({ default: m.SolarProjects })));
+const SolarCareer = lazy(() => import('./pages/solar/SolarCareer').then((m) => ({ default: m.SolarCareer })));
+const SolarContact = lazy(() => import('./pages/solar/SolarContact').then((m) => ({ default: m.SolarContact })));
+
+const DIVISION_FAVICONS: Record<DivisionType, { href: string; type: string }> = {
+  portal: { href: '/assets/viya/viya-logo-white-bg.png', type: 'image/png' },
+  ev: { href: '/assets/viya/viya-favicon.png', type: 'image/png' },
+  solar: { href: '/assets/viya/viya-favicon.png', type: 'image/png' },
+};
 
 function ScrollToTop() {
   const { pathname, state } = useLocation();
@@ -63,11 +70,36 @@ function AppShell() {
     return () => clearTimers();
   }, [clearTimers]);
 
-  const activeDivision: DivisionType = pathname.startsWith('/ev')
+  const activeDivision: DivisionType = /^\/ev(\/|$)/.test(pathname)
     ? 'ev'
-    : pathname.startsWith('/solar')
+    : /^\/solar(\/|$)/.test(pathname)
       ? 'solar'
       : 'portal';
+
+  useEffect(() => {
+    const target = DIVISION_FAVICONS[activeDivision];
+    const existingIcons = Array.from(
+      document.querySelectorAll<HTMLLinkElement>('link[rel*="icon"]')
+    );
+    const primary =
+      existingIcons.find((node) => node.id === 'viya-dynamic-favicon') ??
+      existingIcons[0] ??
+      document.createElement('link');
+
+    existingIcons.forEach((node) => {
+      if (node !== primary) node.remove();
+    });
+
+    primary.id = 'viya-dynamic-favicon';
+    primary.rel = 'icon';
+    primary.type = target.type;
+    if (primary.getAttribute('href') !== target.href) {
+      primary.setAttribute('href', target.href);
+    }
+    if (!primary.parentNode) {
+      document.head.appendChild(primary);
+    }
+  }, [activeDivision]);
 
   const handleSwitchDivision = useCallback(
     (target: DivisionType) => {
@@ -148,47 +180,49 @@ function AppShell() {
         className={`flex-1 will-change-transform ${activeDivision === 'portal' ? '' : 'md:pt-[44px]'}`}
       >
         <RouteView routeKey={`${pathname}-${resetToken}`}>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <PortalHome
-                  key={`portal-home-${resetToken}`}
-                  resetToken={resetToken}
-                  onSwitchDivision={handleSwitchDivision}
-                />
-              }
-            />
-            <Route path="/ev" element={<EvHome />} />
-            <Route path="/ev/" element={<EvHome />} />
-            <Route path="/ev/about-us" element={<EvAbout />} />
-            <Route path="/ev/about-us/" element={<EvAbout />} />
-            <Route path="/ev/leadership" element={<EvLeadership />} />
-            <Route path="/ev/leadership/" element={<EvLeadership />} />
-            <Route path="/ev/products" element={<EvProducts />} />
-            <Route path="/ev/products/" element={<EvProducts />} />
-            <Route path="/ev/products/:slug" element={<EvProducts />} />
-            <Route path="/ev/career" element={<EvCareer />} />
-            <Route path="/ev/career/" element={<EvCareer />} />
-            <Route path="/ev/contact-us" element={<EvContact />} />
-            <Route path="/ev/contact-us/" element={<EvContact />} />
+          <Suspense fallback={<div aria-hidden="true" className="min-h-[75svh] w-full viya-surface" />}>
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <PortalHome
+                    key={`portal-home-${resetToken}`}
+                    resetToken={resetToken}
+                    onSwitchDivision={handleSwitchDivision}
+                  />
+                }
+              />
+              <Route path="/ev" element={<EvHome />} />
+              <Route path="/ev/" element={<EvHome />} />
+              <Route path="/ev/about-us" element={<EvAbout />} />
+              <Route path="/ev/about-us/" element={<EvAbout />} />
+              <Route path="/ev/leadership" element={<EvLeadership />} />
+              <Route path="/ev/leadership/" element={<EvLeadership />} />
+              <Route path="/ev/products" element={<EvProducts />} />
+              <Route path="/ev/products/" element={<EvProducts />} />
+              <Route path="/ev/products/:slug" element={<EvProducts />} />
+              <Route path="/ev/career" element={<EvCareer />} />
+              <Route path="/ev/career/" element={<EvCareer />} />
+              <Route path="/ev/contact-us" element={<EvContact />} />
+              <Route path="/ev/contact-us/" element={<EvContact />} />
 
-            <Route path="/solar" element={<SolarHome />} />
-            <Route path="/solar/" element={<SolarHome />} />
-            <Route path="/solar/about-us" element={<SolarAbout />} />
-            <Route path="/solar/about-us/" element={<SolarAbout />} />
-            <Route path="/solar/leadership" element={<SolarLeadership />} />
-            <Route path="/solar/leadership/" element={<SolarLeadership />} />
-            <Route path="/solar/projects" element={<SolarProjects />} />
-            <Route path="/solar/projects/" element={<SolarProjects />} />
-            <Route path="/solar/projects/:slug" element={<SolarProjects />} />
-            <Route path="/solar/career" element={<SolarCareer />} />
-            <Route path="/solar/career/" element={<SolarCareer />} />
-            <Route path="/solar/contact-us" element={<SolarContact />} />
-            <Route path="/solar/contact-us/" element={<SolarContact />} />
+              <Route path="/solar" element={<SolarHome />} />
+              <Route path="/solar/" element={<SolarHome />} />
+              <Route path="/solar/about-us" element={<SolarAbout />} />
+              <Route path="/solar/about-us/" element={<SolarAbout />} />
+              <Route path="/solar/leadership" element={<SolarLeadership />} />
+              <Route path="/solar/leadership/" element={<SolarLeadership />} />
+              <Route path="/solar/projects" element={<SolarProjects />} />
+              <Route path="/solar/projects/" element={<SolarProjects />} />
+              <Route path="/solar/projects/:slug" element={<SolarProjects />} />
+              <Route path="/solar/career" element={<SolarCareer />} />
+              <Route path="/solar/career/" element={<SolarCareer />} />
+              <Route path="/solar/contact-us" element={<SolarContact />} />
+              <Route path="/solar/contact-us/" element={<SolarContact />} />
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </RouteView>
       </motion.main>
 

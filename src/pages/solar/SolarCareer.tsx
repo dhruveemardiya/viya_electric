@@ -45,7 +45,10 @@ export function SolarCareer() {
       <section className="relative overflow-hidden bg-[#FFF9EE] dark:bg-[#263B50] py-16 lg:py-24 border-b viya-border">
         <SafeImage
           src="/assets/solar/solar-hero-ground-mount.webp"
+          srcSet="/assets/solar/solar-hero-ground-mount-sm.webp 760w, /assets/solar/solar-hero-ground-mount.webp 1440w"
+          sizes="100vw"
           alt="Career at Viya Solar Solutions"
+          priority
           className="absolute inset-0 h-full w-full object-cover opacity-28 dark:opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/95 via-[#FFFAF0]/86 to-[#FFF3D9]/50 dark:from-[#263B50]/92 dark:via-[#304B62]/82 dark:to-[#263B50]/55" />
