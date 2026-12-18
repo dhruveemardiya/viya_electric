@@ -165,37 +165,51 @@ export function Header({
             <div
               id="viya-header-logo-target"
               className={`relative w-auto flex items-center justify-start shrink-0 ${
-                prefersReduced ? '' : 'transition-[height,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                prefersReduced ? '' : 'transition-[height,opacity,background-color,border-color,padding] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]'
+              } ${
+                isNight
+                  ? `rounded-xl px-2 sm:px-2.5 py-1 border shadow-[0_8px_22px_-8px_rgba(3,12,24,0.65)] ${
+                      section === 'solar'
+                        ? 'bg-[#FFFDF7]/96 border-[#F3D18B]/50'
+                        : 'bg-[#F8FBFF]/96 border-sky-200/40'
+                    }`
+                  : ''
               } ${
                 scrolled
-                  ? 'h-[38px] min-[375px]:h-[42px] sm:h-[46px] md:h-[48px]'
-                  : 'h-[50px] min-[375px]:h-[58px] sm:h-[68px] md:h-[74px]'
+                  ? isNight
+                    ? 'h-[40px] min-[375px]:h-[44px] sm:h-[46px] md:h-[48px]'
+                    : 'h-[38px] min-[375px]:h-[42px] sm:h-[46px] md:h-[48px]'
+                  : isNight
+                    ? 'h-[50px] min-[375px]:h-[56px] sm:h-[62px] md:h-[68px]'
+                    : 'h-[50px] min-[375px]:h-[58px] sm:h-[68px] md:h-[74px]'
               } ${hideLogoDuringIntro ? 'opacity-0' : 'opacity-100'}`}
             >
-              <SafeImage
-                src={transparentLogoSrc}
-                alt="Viya Electric Private Limited"
-                priority
-                className="relative z-10 h-full w-auto object-contain select-none"
-              />
-              {!prefersReduced && (section === 'portal' || hoveredTarget === 'portal') && (
-                <span
-                  aria-hidden="true"
-                  style={{
-                    WebkitMaskImage: `url('${transparentLogoSrc}')`,
-                    maskImage: `url('${transparentLogoSrc}')`,
-                    WebkitMaskSize: 'contain',
-                    maskSize: 'contain',
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskRepeat: 'no-repeat',
-                    WebkitMaskPosition: 'center',
-                    maskPosition: 'center',
-                  }}
-                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-                >
-                  <span className="viya-header-shimmer block h-full w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
-                </span>
-              )}
+              <span className="relative flex h-full w-auto items-center">
+                <SafeImage
+                  src={transparentLogoSrc}
+                  alt="Viya Electric Private Limited"
+                  priority
+                  className="relative z-10 h-full w-auto object-contain select-none"
+                />
+                {!prefersReduced && (section === 'portal' || hoveredTarget === 'portal') && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      WebkitMaskImage: `url('${transparentLogoSrc}')`,
+                      maskImage: `url('${transparentLogoSrc}')`,
+                      WebkitMaskSize: 'contain',
+                      maskSize: 'contain',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskPosition: 'center',
+                      maskPosition: 'center',
+                    }}
+                    className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+                  >
+                    <span className="viya-header-shimmer block h-full w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
+                  </span>
+                )}
+              </span>
             </div>
           </motion.a>
         </motion.div>
@@ -357,106 +371,6 @@ export function Header({
         </div>
       </div>
 
-      {/* Existing EV & Solar Menu Animation – Preserved */}
-      <AnimatePresence initial={false}>
-        {menuDivision && (
-          <motion.div
-            key="division-subnav-bar"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative z-10 hidden md:block overflow-hidden border-t transition-colors ${
-              isTransparentHeroHeader
-                ? 'border-white/18 bg-[#091828]/78 backdrop-blur-xl'
-                : 'border-white/55 dark:border-sky-300/15 bg-white/45 dark:bg-[#0E233A]/55 backdrop-blur-xl'
-            }`}
-          >
-            <div
-              className={`flex items-center justify-center ${
-                prefersReduced ? '' : 'transition-[height,padding] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]'
-              } ${scrolled ? 'mx-auto w-full px-4 sm:px-6 h-9.5' : 'viya-container h-11'}`}
-            >
-              <nav
-                aria-label={
-                  menuDivision === 'ev' ? 'EV Solutions Navigation' : 'Solar Solutions Navigation'
-                }
-                className="flex items-center justify-center max-w-full overflow-hidden"
-              >
-                <AnimatePresence mode="wait">
-                  <motion.ul
-                    key={menuDivision}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className={`flex items-center ${scrolled ? 'gap-1 sm:gap-2 lg:gap-4 xl:gap-5' : 'gap-2 sm:gap-3 lg:gap-6'}`}
-                  >
-                    {subnavItems.map((item, idx) => {
-                      const active = isNavActive(item);
-                      return (
-                        <motion.li
-                          key={item.to}
-                          initial={prefersReduced ? false : { opacity: 0, y: 5 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{
-                            duration: 0.2,
-                            delay: prefersReduced ? 0 : idx * 0.03,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
-                          whileTap={prefersReduced ? undefined : { scale: 0.95 }}
-                          className="shrink-0"
-                        >
-                          <Link
-                            to={item.to}
-                            aria-current={active ? 'page' : undefined}
-                            onClick={() => setHoveredTarget(null)}
-                            className={`group relative inline-flex items-center rounded-full px-2.5 lg:px-3.5 text-[12.5px] lg:text-[13px] font-semibold tracking-wide transition-[padding,color,background-color] duration-250 whitespace-nowrap ${
-                              scrolled ? 'py-1' : 'py-1.5'
-                            } ${
-                              active
-                                ? isTransparentHeroHeader
-                                  ? 'bg-white/14 text-sky-200 font-bold'
-                                  : menuDivision === 'solar'
-                                    ? 'bg-[#D9A441]/14 text-[var(--viya-primary)] font-bold dark:bg-[#E8C77A]/15'
-                                    : 'bg-[#176EAD]/12 text-[var(--viya-primary)] font-bold dark:bg-[#3B9BE0]/18'
-                                : isTransparentHeroHeader
-                                  ? 'text-sky-100/90 hover:bg-white/10 hover:text-white'
-                                  : 'text-[var(--viya-body)] hover:bg-[var(--viya-primary)]/[0.08] hover:text-[var(--viya-heading)]'
-                            }`}
-                          >
-                            <span>{item.label}</span>
-                            {active ? (
-                              <motion.span
-                                layoutId={`viya-subnav-active-underline-${menuDivision}`}
-                                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                className={`absolute left-3 right-3 bottom-0 h-[2px] rounded-full ${
-                                  menuDivision === 'solar'
-                                    ? 'bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A] shadow-[0_0_10px_rgba(232,199,122,0.7)]'
-                                    : 'bg-gradient-to-r from-[#176EAD] to-[#3199D5] shadow-[0_0_10px_rgba(49,153,213,0.65)]'
-                                }`}
-                              />
-                            ) : (
-                              <span
-                                className={`absolute left-3 right-3 bottom-0 h-[2px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200 rounded-full ${
-                                  menuDivision === 'solar'
-                                    ? 'bg-gradient-to-r from-[#D9A441]/85 to-[#E8C77A]/85'
-                                    : 'bg-[#3199D5]/70'
-                                }`}
-                              />
-                            )}
-                          </Link>
-                        </motion.li>
-                      );
-                    })}
-                  </motion.ul>
-                </AnimatePresence>
-              </nav>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Existing Mobile Menu Animation – Preserved */}
       <AnimatePresence>
         {mobileOpen && (
@@ -596,6 +510,102 @@ export function Header({
         )}
       </AnimatePresence>
       </div>
+
+      {/* Centered Content-Sized Sub-Navigation Tab Strip – Transparent Outer Area */}
+      <AnimatePresence initial={false}>
+        {menuDivision && (
+          <motion.div
+            key="division-subnav-bar"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-none relative z-10 hidden md:flex w-full justify-center overflow-hidden bg-transparent pb-3 -mb-3"
+          >
+            <nav
+              aria-label={
+                menuDivision === 'ev' ? 'EV Solutions Navigation' : 'Solar Solutions Navigation'
+              }
+              className={`pointer-events-auto -mt-px mx-auto w-fit max-w-full rounded-b-[16px] border border-t-0 px-4 lg:px-6 py-2 backdrop-blur-[10px] transition-[background-color,border-color,padding] duration-300 ${
+                isNight || isTransparentHeroHeader
+                  ? 'bg-[rgba(15,35,60,0.85)] border-[rgba(255,255,255,0.1)] shadow-[0_12px_28px_-10px_rgba(2,10,20,0.68)]'
+                  : menuDivision === 'solar'
+                    ? 'bg-[#FFF6E3]/90 border-[#E9DFC9]/90 shadow-[0_10px_24px_-10px_rgba(180,140,68,0.2)]'
+                    : 'bg-[#EAF4FD]/90 border-[#BAD6EE]/85 shadow-[0_10px_24px_-10px_rgba(21,58,89,0.18)]'
+              }`}
+            >
+              <AnimatePresence mode="wait">
+                <motion.ul
+                  key={menuDivision}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex items-center gap-2 md:gap-4 lg:gap-8"
+                >
+                  {subnavItems.map((item, idx) => {
+                    const active = isNavActive(item);
+                    return (
+                      <motion.li
+                        key={item.to}
+                        initial={prefersReduced ? false : { opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.2,
+                          delay: prefersReduced ? 0 : idx * 0.03,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        whileTap={prefersReduced ? undefined : { scale: 0.95 }}
+                        className="shrink-0"
+                      >
+                        <Link
+                          to={item.to}
+                          aria-current={active ? 'page' : undefined}
+                          onClick={() => setHoveredTarget(null)}
+                          className={`group relative inline-flex items-center rounded-full px-2.5 lg:px-3.5 text-[12.5px] lg:text-[13px] font-semibold tracking-wide transition-[padding,color,background-color] duration-250 whitespace-nowrap ${
+                            scrolled ? 'py-1' : 'py-1.5'
+                          } ${
+                            active
+                              ? isTransparentHeroHeader
+                                ? 'bg-white/14 text-sky-200 font-bold'
+                                : menuDivision === 'solar'
+                                  ? 'bg-[#D9A441]/14 text-[var(--viya-primary)] font-bold dark:bg-[#E8C77A]/15'
+                                  : 'bg-[#176EAD]/12 text-[var(--viya-primary)] font-bold dark:bg-[#3B9BE0]/18'
+                              : isTransparentHeroHeader
+                                ? 'text-sky-100/90 hover:bg-white/10 hover:text-white'
+                                : 'text-[var(--viya-body)] hover:bg-[var(--viya-primary)]/[0.08] hover:text-[var(--viya-heading)]'
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          {active ? (
+                            <motion.span
+                              layoutId={`viya-subnav-active-underline-${menuDivision}`}
+                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                              className={`absolute left-3 right-3 bottom-0 h-[2px] rounded-full ${
+                                menuDivision === 'solar'
+                                  ? 'bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A] shadow-[0_0_10px_rgba(232,199,122,0.7)]'
+                                  : 'bg-gradient-to-r from-[#176EAD] to-[#3199D5] shadow-[0_0_10px_rgba(49,153,213,0.65)]'
+                              }`}
+                            />
+                          ) : (
+                            <span
+                              className={`absolute left-3 right-3 bottom-0 h-[2px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200 rounded-full ${
+                                menuDivision === 'solar'
+                                  ? 'bg-gradient-to-r from-[#D9A441]/85 to-[#E8C77A]/85'
+                                  : 'bg-[#3199D5]/70'
+                              }`}
+                            />
+                          )}
+                        </Link>
+                      </motion.li>
+                    );
+                  })}
+                </motion.ul>
+              </AnimatePresence>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

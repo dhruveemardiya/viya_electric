@@ -412,19 +412,25 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
           </div>
         </div>
 
-        {/* Bottom Copyright & Tagline Bar */}
-        <div className="mt-11 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#D9ECF9]/85">
+        {/* Bottom Copyright & Credit Bar */}
+        <div className="mt-11 pt-6 pb-12 sm:pb-0 sm:pr-16 2xl:pr-0 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#D9ECF9]/85">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All Rights Reserved.
           </p>
-          <p className="flex flex-wrap items-center justify-center gap-2 text-center sm:text-right">
-            <span className="font-semibold tracking-[0.08em] text-[#FDE68A]">
-              {COMPANY_INFO.tagline}
-            </span>
-            <span aria-hidden="true" className="text-white/45">
-              ·
-            </span>
-            <span>Ahmedabad, Gujarat, India</span>
+          <p className="flex flex-wrap items-center justify-center gap-1.5 text-center sm:text-right">
+            <span>Developed &amp; Maintained by</span>
+            <a
+              href="https://technoadviser.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center pb-0.5 font-semibold tracking-[0.04em] text-[#FDE68A] transition-colors duration-300 hover:text-[#FFF7E0] focus-visible:outline-2 focus-visible:outline-[#FDE68A] rounded-sm"
+            >
+              <span>TechnoAdviser</span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#34D399] to-[#F3D18B] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+              />
+            </a>
           </p>
         </div>
       </motion.div>

@@ -27,22 +27,17 @@ function CoreValueVector({ id, className = '' }: { id: string; className?: strin
       return (
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="val-safety-bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFF9EC" />
-              <stop offset="100%" stopColor="#F3E2BC" />
-            </linearGradient>
-            <radialGradient id="val-safety-glow" cx="50%" cy="42%" r="48%">
-              <stop offset="0%" stopColor="#E8C77A" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#FFF9EC" stopOpacity="0" />
+            <radialGradient id="val-safety-glow" cx="50%" cy="46%" r="48%">
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#0B1F36" stopOpacity="0" />
             </radialGradient>
             <linearGradient id="val-safety-shield" x1="200" y1="54" x2="200" y2="236" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#F3D18B" stopOpacity="0.62" />
-              <stop offset="100%" stopColor="#87976A" stopOpacity="0.22" />
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#22C55E" stopOpacity="0.16" />
             </linearGradient>
           </defs>
-          <rect width="400" height="300" fill="url(#val-safety-bg)" />
           <rect width="400" height="300" fill="url(#val-safety-glow)" />
-          <g stroke="#B8862D" strokeOpacity="0.14" strokeWidth="1">
+          <g stroke="#4DB8FF" strokeOpacity="0.1" strokeWidth="1">
             <line x1="0" y1="75" x2="400" y2="75" />
             <line x1="0" y1="150" x2="400" y2="150" />
             <line x1="0" y1="225" x2="400" y2="225" />
@@ -50,39 +45,34 @@ function CoreValueVector({ id, className = '' }: { id: string; className?: strin
             <line x1="200" y1="0" x2="200" y2="300" />
             <line x1="300" y1="0" x2="300" y2="300" />
           </g>
-          <circle cx="200" cy="148" r="106" stroke="#87976A" strokeOpacity="0.34" strokeDasharray="4 6" className="viya-value-orbit" />
-          <circle cx="200" cy="148" r="88" stroke="#D9A441" strokeOpacity="0.38" strokeWidth="1.2" className="viya-value-pulse" />
-          <path d="M200 56L274 86V146C274 196 242 228 200 246C158 228 126 196 126 146V86L200 56Z" fill="url(#val-safety-shield)" stroke="#9A6E21" strokeWidth="2" />
-          <path d="M200 72L258 96V145C258 185 233 211 200 226C167 211 142 185 142 145V96L200 72Z" stroke="#6F8254" strokeOpacity="0.65" strokeWidth="1.25" />
-          <path d="M174 148L192 166L228 126" stroke="#9A6E21" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] origin-center group-hover:scale-110" />
-          <line x1="200" y1="246" x2="200" y2="264" stroke="#9A6E21" strokeWidth="1.75" />
-          <line x1="176" y1="264" x2="224" y2="264" stroke="#9A6E21" strokeWidth="1.75" />
-          <line x1="186" y1="272" x2="214" y2="272" stroke="#6F8254" strokeOpacity="0.75" strokeWidth="1.5" />
-          <line x1="194" y1="280" x2="206" y2="280" stroke="#B8862D" strokeOpacity="0.65" strokeWidth="1.5" />
+          <circle cx="200" cy="148" r="106" stroke="#22C55E" strokeOpacity="0.4" strokeDasharray="4 6" className="viya-value-orbit" />
+          <circle cx="200" cy="148" r="88" stroke="#38BDF8" strokeOpacity="0.38" strokeWidth="1.3" className="viya-value-pulse" />
+          <path d="M200 56L274 86V146C274 196 242 228 200 246C158 228 126 196 126 146V86L200 56Z" fill="url(#val-safety-shield)" stroke="#7DD3FC" strokeWidth="2.4" />
+          <path d="M200 72L258 96V145C258 185 233 211 200 226C167 211 142 185 142 145V96L200 72Z" stroke="#38BDF8" strokeOpacity="0.65" strokeWidth="1.4" />
+          <path d="M174 148L192 166L228 126" stroke="#22C55E" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] origin-center group-hover:scale-110" />
+          <line x1="200" y1="246" x2="200" y2="264" stroke="#7DD3FC" strokeWidth="1.8" />
+          <line x1="176" y1="264" x2="224" y2="264" stroke="#38BDF8" strokeWidth="1.8" />
+          <line x1="186" y1="272" x2="214" y2="272" stroke="#22C55E" strokeOpacity="0.85" strokeWidth="1.6" />
+          <line x1="194" y1="280" x2="206" y2="280" stroke="#7DD3FC" strokeOpacity="0.65" strokeWidth="1.5" />
         </svg>
       );
     case 'quality':
       return (
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="val-qual-bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFF9EC" />
-              <stop offset="100%" stopColor="#EFE5CC" />
-            </linearGradient>
             <linearGradient id="val-qual-cell" x1="80" y1="60" x2="320" y2="240" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#D9A441" stopOpacity="0.48" />
-              <stop offset="50%" stopColor="#87976A" stopOpacity="0.42" />
-              <stop offset="100%" stopColor="#E8C77A" stopOpacity="0.55" />
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.28" />
+              <stop offset="55%" stopColor="#12304F" stopOpacity="0.68" />
+              <stop offset="100%" stopColor="#22C55E" stopOpacity="0.26" />
             </linearGradient>
           </defs>
-          <rect width="400" height="300" fill="url(#val-qual-bg)" />
           <g transform="translate(200 150) rotate(-14) translate(-200 -150)">
-            <rect x="76" y="64" width="248" height="172" rx="8" fill="url(#val-qual-cell)" stroke="#9A6E21" strokeWidth="2" />
-            <line x1="76" y1="121" x2="324" y2="121" stroke="#6F8254" strokeOpacity="0.55" strokeWidth="1.3" />
-            <line x1="76" y1="178" x2="324" y2="178" stroke="#6F8254" strokeOpacity="0.55" strokeWidth="1.3" />
-            <line x1="138" y1="64" x2="138" y2="236" stroke="#6F8254" strokeOpacity="0.55" strokeWidth="1.3" />
-            <line x1="200" y1="64" x2="200" y2="236" stroke="#6F8254" strokeOpacity="0.55" strokeWidth="1.3" />
-            <line x1="262" y1="64" x2="262" y2="236" stroke="#6F8254" strokeOpacity="0.55" strokeWidth="1.3" />
+            <rect x="76" y="64" width="248" height="172" rx="8" fill="url(#val-qual-cell)" stroke="#7DD3FC" strokeWidth="2.4" />
+            <line x1="76" y1="121" x2="324" y2="121" stroke="#38BDF8" strokeOpacity="0.62" strokeWidth="1.5" />
+            <line x1="76" y1="178" x2="324" y2="178" stroke="#38BDF8" strokeOpacity="0.62" strokeWidth="1.5" />
+            <line x1="138" y1="64" x2="138" y2="236" stroke="#38BDF8" strokeOpacity="0.62" strokeWidth="1.5" />
+            <line x1="200" y1="64" x2="200" y2="236" stroke="#38BDF8" strokeOpacity="0.62" strokeWidth="1.5" />
+            <line x1="262" y1="64" x2="262" y2="236" stroke="#38BDF8" strokeOpacity="0.62" strokeWidth="1.5" />
             {[138, 200, 262].map((cx) =>
               [121, 178].map((cy) => (
                 <rect
@@ -92,76 +82,66 @@ function CoreValueVector({ id, className = '' }: { id: string; className?: strin
                   width="10"
                   height="10"
                   transform={`rotate(45 ${cx} ${cy})`}
-                  fill="#B8862D"
-                  fillOpacity="0.92"
+                  fill="#22C55E"
+                  fillOpacity="0.95"
                 />
               ))
             )}
           </g>
           <g className="origin-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-95">
-            <path d="M52 54V36H78" stroke="#B8862D" strokeWidth="2.2" />
-            <path d="M348 54V36H322" stroke="#B8862D" strokeWidth="2.2" />
-            <path d="M52 246V264H78" stroke="#B8862D" strokeWidth="2.2" />
-            <path d="M348 246V264H322" stroke="#B8862D" strokeWidth="2.2" />
+            <path d="M52 54V36H78" stroke="#7DD3FC" strokeWidth="2.4" />
+            <path d="M348 54V36H322" stroke="#7DD3FC" strokeWidth="2.4" />
+            <path d="M52 246V264H78" stroke="#7DD3FC" strokeWidth="2.4" />
+            <path d="M348 246V264H322" stroke="#7DD3FC" strokeWidth="2.4" />
           </g>
-          <path d="M120 0L215 0L135 300L50 300L120 0Z" fill="#FFFFFF" fillOpacity="0.28" className="viya-value-sheen" />
+          <path d="M120 0L215 0L135 300L50 300L120 0Z" fill="#7DD3FC" fillOpacity="0.1" className="viya-value-sheen" />
         </svg>
       );
     case 'respect':
       return (
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="val-resp-bg" x1="0" y1="0" x2="0" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFF9EC" />
-              <stop offset="100%" stopColor="#EDE6D1" />
-            </linearGradient>
             <radialGradient id="val-resp-sun" cx="50%" cy="38%" r="44%">
-              <stop offset="0%" stopColor="#E8C77A" stopOpacity="0.52" />
-              <stop offset="100%" stopColor="#FFF9EC" stopOpacity="0" />
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#0B1F36" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <rect width="400" height="300" fill="url(#val-resp-bg)" />
           <rect width="400" height="300" fill="url(#val-resp-sun)" />
-          <circle cx="200" cy="112" r="42" fill="#F3D18B" fillOpacity="0.45" stroke="#B8862D" strokeWidth="1.75" className="viya-value-pulse" />
-          <circle cx="200" cy="112" r="66" stroke="#87976A" strokeOpacity="0.4" strokeDasharray="3 5" className="viya-value-orbit" />
-          <g stroke="#6F8254" strokeWidth="1.75">
-            <path d="M58 232V178L102 152L146 178V232H58Z" fill="#E8EFE0" />
-            <path d="M62 174L102 150L142 174" stroke="#B8862D" strokeWidth="2.8" />
-            <path d="M156 232V156L200 132L244 156V232H156Z" fill="#F7E8C6" />
-            <path d="M160 153L200 130L240 153" stroke="#9A6E21" strokeWidth="2.8" />
-            <path d="M254 232V174L298 150L342 174V232H254Z" fill="#E8EFE0" />
-            <path d="M258 171L298 148L338 171" stroke="#B8862D" strokeWidth="2.8" />
+          <circle cx="200" cy="112" r="42" fill="#38BDF8" fillOpacity="0.2" stroke="#7DD3FC" strokeWidth="2" className="viya-value-pulse" />
+          <circle cx="200" cy="112" r="66" stroke="#22C55E" strokeOpacity="0.45" strokeDasharray="3 5" className="viya-value-orbit" />
+          <g stroke="#38BDF8" strokeWidth="2">
+            <path d="M58 232V178L102 152L146 178V232H58Z" fill="#133457" fillOpacity="0.88" />
+            <path d="M62 174L102 150L142 174" stroke="#7DD3FC" strokeWidth="3" />
+            <path d="M156 232V156L200 132L244 156V232H156Z" fill="#18426D" fillOpacity="0.92" />
+            <path d="M160 153L200 130L240 153" stroke="#22C55E" strokeWidth="3" />
+            <path d="M254 232V174L298 150L342 174V232H254Z" fill="#133457" fillOpacity="0.88" />
+            <path d="M258 171L298 148L338 171" stroke="#7DD3FC" strokeWidth="3" />
           </g>
-          <line x1="36" y1="232" x2="364" y2="232" stroke="#6F8254" strokeWidth="2" />
-          <path d="M102 232C132 256 168 256 200 232C232 256 268 256 298 232" stroke="#87976A" strokeOpacity="0.7" strokeWidth="1.75" />
+          <line x1="36" y1="232" x2="364" y2="232" stroke="#38BDF8" strokeWidth="2.2" />
+          <path d="M102 232C132 256 168 256 200 232C232 256 268 256 298 232" stroke="#22C55E" strokeOpacity="0.8" strokeWidth="2" />
         </svg>
       );
     case 'entrepreneurship':
       return (
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="val-ent-bg" x1="0" y1="300" x2="400" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#F5EAD0" />
-              <stop offset="100%" stopColor="#FFF9EC" />
-            </linearGradient>
             <linearGradient id="val-ent-beam" x1="70" y1="240" x2="330" y2="60" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#87976A" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#B8862D" stopOpacity="0.95" />
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#22C55E" stopOpacity="1" />
             </linearGradient>
           </defs>
-          <rect width="400" height="300" fill="url(#val-ent-bg)" />
-          <rect x="54" y="198" width="56" height="62" rx="4" fill="#E8EFE0" stroke="#6F8254" strokeWidth="1.5" />
-          <rect x="128" y="162" width="56" height="98" rx="4" fill="#F1EBD6" stroke="#87976A" strokeWidth="1.5" />
-          <rect x="202" y="122" width="56" height="138" rx="4" fill="#F7E8C6" stroke="#B8862D" strokeWidth="1.5" />
-          <rect x="276" y="78" width="64" height="182" rx="4" fill="#F3D18B" stroke="#9A6E21" strokeWidth="1.75" />
-          <line x1="62" y1="214" x2="102" y2="214" stroke="#6F8254" strokeOpacity="0.65" strokeWidth="1.5" />
-          <line x1="136" y1="180" x2="176" y2="180" stroke="#87976A" strokeOpacity="0.7" strokeWidth="1.5" />
-          <line x1="210" y1="142" x2="250" y2="142" stroke="#B8862D" strokeOpacity="0.7" strokeWidth="1.5" />
-          <line x1="286" y1="100" x2="330" y2="100" stroke="#9A6E21" strokeOpacity="0.75" strokeWidth="1.5" />
+          <rect x="54" y="198" width="56" height="62" rx="4" fill="#12304F" fillOpacity="0.85" stroke="#38BDF8" strokeWidth="1.8" />
+          <rect x="128" y="162" width="56" height="98" rx="4" fill="#163B60" fillOpacity="0.88" stroke="#38BDF8" strokeWidth="1.8" />
+          <rect x="202" y="122" width="56" height="138" rx="4" fill="#1A4773" fillOpacity="0.9" stroke="#7DD3FC" strokeWidth="1.8" />
+          <rect x="276" y="78" width="64" height="182" rx="4" fill="#22C55E" fillOpacity="0.22" stroke="#7DD3FC" strokeWidth="2" />
+          <line x1="62" y1="214" x2="102" y2="214" stroke="#38BDF8" strokeOpacity="0.7" strokeWidth="1.6" />
+          <line x1="136" y1="180" x2="176" y2="180" stroke="#7DD3FC" strokeOpacity="0.75" strokeWidth="1.6" />
+          <line x1="210" y1="142" x2="250" y2="142" stroke="#7DD3FC" strokeOpacity="0.8" strokeWidth="1.6" />
+          <line x1="286" y1="100" x2="330" y2="100" stroke="#22C55E" strokeOpacity="0.9" strokeWidth="1.8" />
           <g className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1">
-            <path d="M58 180L152 134L228 96L318 46" stroke="url(#val-ent-beam)" strokeWidth="3.2" strokeLinecap="round" />
-            <path d="M300 44L320 45L314 64" stroke="#9A6E21" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="318" cy="46" r="5" fill="#D9A441" stroke="#9A6E21" strokeWidth="1.2" className="viya-value-pulse" />
+            <path d="M58 180L152 134L228 96L318 46" stroke="url(#val-ent-beam)" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M300 44L320 45L314 64" stroke="#22C55E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="318" cy="46" r="5.5" fill="#22C55E" stroke="#7DD3FC" strokeWidth="1.4" className="viya-value-pulse" />
           </g>
         </svg>
       );
@@ -169,84 +149,67 @@ function CoreValueVector({ id, className = '' }: { id: string; className?: strin
       return (
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="val-inn-bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFF9EC" />
-              <stop offset="100%" stopColor="#F0E4C4" />
-            </linearGradient>
             <radialGradient id="val-inn-core" cx="50%" cy="50%" r="45%">
-              <stop offset="0%" stopColor="#E8C77A" stopOpacity="0.48" />
-              <stop offset="100%" stopColor="#FFF9EC" stopOpacity="0" />
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#0B1F36" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <rect width="400" height="300" fill="url(#val-inn-bg)" />
           <rect width="400" height="300" fill="url(#val-inn-core)" />
           <g className="viya-value-orbit">
-            <ellipse cx="200" cy="150" rx="132" ry="52" stroke="#6F8254" strokeOpacity="0.38" strokeWidth="1.5" transform="rotate(-18 200 150)" />
+            <ellipse cx="200" cy="150" rx="132" ry="52" stroke="#22C55E" strokeOpacity="0.45" strokeWidth="1.6" transform="rotate(-18 200 150)" />
           </g>
           <g className="viya-value-orbit-reverse">
-            <ellipse cx="200" cy="150" rx="132" ry="52" stroke="#B8862D" strokeOpacity="0.42" strokeWidth="1.5" transform="rotate(18 200 150)" />
+            <ellipse cx="200" cy="150" rx="132" ry="52" stroke="#38BDF8" strokeOpacity="0.5" strokeWidth="1.6" transform="rotate(18 200 150)" />
           </g>
-          <polygon points="200,66 266,104 266,196 200,234 134,196 134,104" fill="#F8EBD0" fillOpacity="0.92" stroke="#9A6E21" strokeWidth="2" />
-          <polygon points="200,92 244,118 244,182 200,208 156,182 156,118" fill="#FFFDF7" stroke="#6F8254" strokeWidth="1.6" />
-          <path d="M164 150H180L190 124L204 176L216 140L224 150H236" stroke="#B8862D" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" className="viya-value-pulse" />
-          <circle cx="200" cy="66" r="4.5" fill="#6F8254" />
-          <circle cx="266" cy="104" r="4.5" fill="#6F8254" />
-          <circle cx="266" cy="196" r="4.5" fill="#D9A441" />
-          <circle cx="200" cy="234" r="4.5" fill="#6F8254" />
-          <circle cx="134" cy="196" r="4.5" fill="#6F8254" />
-          <circle cx="134" cy="104" r="4.5" fill="#D9A441" />
+          <polygon points="200,66 266,104 266,196 200,234 134,196 134,104" fill="#133457" fillOpacity="0.88" stroke="#7DD3FC" strokeWidth="2.2" />
+          <polygon points="200,92 244,118 244,182 200,208 156,182 156,118" fill="#0B1F36" stroke="#38BDF8" strokeWidth="1.8" />
+          <path d="M164 150H180L190 124L204 176L216 140L224 150H236" stroke="#22C55E" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="viya-value-pulse" />
+          <circle cx="200" cy="66" r="4.8" fill="#38BDF8" />
+          <circle cx="266" cy="104" r="4.8" fill="#22C55E" />
+          <circle cx="266" cy="196" r="4.8" fill="#7DD3FC" />
+          <circle cx="200" cy="234" r="4.8" fill="#22C55E" />
+          <circle cx="134" cy="196" r="4.8" fill="#38BDF8" />
+          <circle cx="134" cy="104" r="4.8" fill="#7DD3FC" />
         </svg>
       );
     case 'sustainability':
       return (
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="val-sus-bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFF9EC" />
-              <stop offset="100%" stopColor="#E6EFE0" />
-            </linearGradient>
-            <radialGradient id="val-sus-glow" cx="65%" cy="32%" r="48%">
-              <stop offset="0%" stopColor="#A8B89A" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#FFF9EC" stopOpacity="0" />
+            <radialGradient id="val-sus-glow" cx="62%" cy="38%" r="48%">
+              <stop offset="0%" stopColor="#22C55E" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#0B1F36" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <rect width="400" height="300" fill="url(#val-sus-bg)" />
           <rect width="400" height="300" fill="url(#val-sus-glow)" />
-          <circle cx="200" cy="150" r="92" stroke="#6F8254" strokeOpacity="0.38" strokeWidth="1.6" strokeDasharray="6 6" className="viya-value-orbit" />
+          <circle cx="200" cy="150" r="92" stroke="#38BDF8" strokeOpacity="0.4" strokeWidth="1.8" strokeDasharray="6 6" className="viya-value-orbit" />
           <g className="viya-value-float">
-            <path d="M126 190C126 118 186 78 274 84C272 172 222 216 146 212" fill="#87976A" fillOpacity="0.28" stroke="#5E7047" strokeWidth="2.2" />
-            <path d="M124 218C166 174 210 132 270 88" stroke="#5E7047" strokeWidth="2.2" strokeLinecap="round" />
-            <path d="M178 166L178 134" stroke="#6F8254" strokeOpacity="0.78" strokeWidth="1.6" />
-            <path d="M210 136L210 108" stroke="#6F8254" strokeOpacity="0.78" strokeWidth="1.6" />
-            <path d="M180 164L214 164" stroke="#6F8254" strokeOpacity="0.78" strokeWidth="1.6" />
+            <path d="M126 190C126 118 186 78 274 84C272 172 222 216 146 212" fill="#22C55E" fillOpacity="0.22" stroke="#4ADE80" strokeWidth="2.6" />
+            <path d="M124 218C166 174 210 132 270 88" stroke="#7DD3FC" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M178 166L178 134" stroke="#7DD3FC" strokeOpacity="0.85" strokeWidth="1.8" />
+            <path d="M210 136L210 108" stroke="#7DD3FC" strokeOpacity="0.85" strokeWidth="1.8" />
+            <path d="M180 164L214 164" stroke="#7DD3FC" strokeOpacity="0.85" strokeWidth="1.8" />
           </g>
-          <circle cx="134" cy="96" r="24" fill="#F3D18B" fillOpacity="0.52" stroke="#B8862D" strokeWidth="1.75" className="viya-value-pulse" />
-          <circle cx="134" cy="96" r="10" fill="#D9A441" />
-          <path d="M40 246Q200 218 360 246" stroke="#87976A" strokeOpacity="0.65" strokeWidth="1.75" />
+          <circle cx="134" cy="96" r="24" fill="#38BDF8" fillOpacity="0.22" stroke="#7DD3FC" strokeWidth="2" className="viya-value-pulse" />
+          <circle cx="134" cy="96" r="10" fill="#38BDF8" />
+          <path d="M40 246Q200 218 360 246" stroke="#38BDF8" strokeOpacity="0.55" strokeWidth="2" />
         </svg>
       );
     case 'working-together':
       return (
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
-          <defs>
-            <linearGradient id="val-wrk-bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFF9EC" />
-              <stop offset="100%" stopColor="#EFE5C9" />
-            </linearGradient>
-          </defs>
-          <rect width="400" height="300" fill="url(#val-wrk-bg)" />
-          <g strokeWidth="1.75">
-            <rect x="64" y="88" width="118" height="84" rx="8" fill="#E8EFE0" stroke="#6F8254" className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-1" />
-            <rect x="142" y="128" width="118" height="84" rx="8" fill="#F7E8C6" fillOpacity="0.94" stroke="#B8862D" />
-            <rect x="218" y="88" width="118" height="84" rx="8" fill="#E8EFE0" fillOpacity="0.94" stroke="#6F8254" className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
+          <g strokeWidth="2">
+            <rect x="64" y="88" width="118" height="84" rx="8" fill="#12304F" fillOpacity="0.9" stroke="#38BDF8" className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-1" />
+            <rect x="142" y="128" width="118" height="84" rx="8" fill="#17406B" fillOpacity="0.94" stroke="#7DD3FC" />
+            <rect x="218" y="88" width="118" height="84" rx="8" fill="#12304F" fillOpacity="0.9" stroke="#22C55E" className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
           </g>
-          <line x1="123" y1="130" x2="201" y2="170" stroke="#B8862D" strokeWidth="2" strokeDasharray="3 4" />
-          <line x1="277" y1="130" x2="201" y2="170" stroke="#B8862D" strokeWidth="2" strokeDasharray="3 4" />
-          <line x1="123" y1="130" x2="277" y2="130" stroke="#6F8254" strokeOpacity="0.7" strokeWidth="1.6" />
-          <circle cx="123" cy="130" r="8" fill="#FFF9EC" stroke="#6F8254" strokeWidth="2.5" />
-          <circle cx="277" cy="130" r="8" fill="#FFF9EC" stroke="#6F8254" strokeWidth="2.5" />
-          <circle cx="201" cy="170" r="10" fill="#D9A441" stroke="#FFFDF7" strokeWidth="2" className="viya-value-pulse" />
-          <line x1="64" y1="244" x2="336" y2="244" stroke="#87976A" strokeOpacity="0.45" strokeWidth="1.5" />
+          <line x1="123" y1="130" x2="201" y2="170" stroke="#7DD3FC" strokeWidth="2.2" strokeDasharray="3 4" />
+          <line x1="277" y1="130" x2="201" y2="170" stroke="#22C55E" strokeWidth="2.2" strokeDasharray="3 4" />
+          <line x1="123" y1="130" x2="277" y2="130" stroke="#38BDF8" strokeOpacity="0.75" strokeWidth="1.8" />
+          <circle cx="123" cy="130" r="8" fill="#0B1F36" stroke="#38BDF8" strokeWidth="2.8" />
+          <circle cx="277" cy="130" r="8" fill="#0B1F36" stroke="#22C55E" strokeWidth="2.8" />
+          <circle cx="201" cy="170" r="10.5" fill="#22C55E" stroke="#7DD3FC" strokeWidth="2.2" className="viya-value-pulse" />
+          <line x1="64" y1="244" x2="336" y2="244" stroke="#38BDF8" strokeOpacity="0.4" strokeWidth="1.6" />
         </svg>
       );
     case 'integrity':
@@ -254,24 +217,19 @@ function CoreValueVector({ id, className = '' }: { id: string; className?: strin
       return (
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="val-int-bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFF9EC" />
-              <stop offset="100%" stopColor="#F2E3C2" />
-            </linearGradient>
             <linearGradient id="val-int-prism" x1="200" y1="54" x2="200" y2="246" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#F3D18B" stopOpacity="0.62" />
-              <stop offset="100%" stopColor="#87976A" stopOpacity="0.24" />
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#22C55E" stopOpacity="0.2" />
             </linearGradient>
           </defs>
-          <rect width="400" height="300" fill="url(#val-int-bg)" />
-          <line x1="200" y1="26" x2="200" y2="274" stroke="#B8862D" strokeOpacity="0.48" strokeDasharray="3 5" />
-          <line x1="60" y1="150" x2="340" y2="150" stroke="#87976A" strokeOpacity="0.35" />
-          <polygon points="200,52 292,150 200,248 108,150" fill="url(#val-int-prism)" stroke="#9A6E21" strokeWidth="2" className="origin-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
-          <polygon points="200,84 260,150 200,216 140,150" fill="#FFFDF7" fillOpacity="0.88" stroke="#6F8254" strokeWidth="1.6" />
-          <line x1="200" y1="52" x2="200" y2="248" stroke="#87976A" strokeOpacity="0.55" />
-          <line x1="108" y1="150" x2="292" y2="150" stroke="#87976A" strokeOpacity="0.55" />
-          <circle cx="200" cy="150" r="10" fill="#D9A441" className="viya-value-pulse" />
-          <circle cx="200" cy="150" r="22" stroke="#9A6E21" strokeOpacity="0.52" strokeWidth="1.4" className="viya-value-orbit" />
+          <line x1="200" y1="26" x2="200" y2="274" stroke="#38BDF8" strokeOpacity="0.42" strokeDasharray="3 5" />
+          <line x1="60" y1="150" x2="340" y2="150" stroke="#22C55E" strokeOpacity="0.35" />
+          <polygon points="200,52 292,150 200,248 108,150" fill="url(#val-int-prism)" stroke="#7DD3FC" strokeWidth="2.4" className="origin-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
+          <polygon points="200,84 260,150 200,216 140,150" fill="#0B1F36" fillOpacity="0.88" stroke="#38BDF8" strokeWidth="1.8" />
+          <line x1="200" y1="52" x2="200" y2="248" stroke="#38BDF8" strokeOpacity="0.52" />
+          <line x1="108" y1="150" x2="292" y2="150" stroke="#38BDF8" strokeOpacity="0.52" />
+          <circle cx="200" cy="150" r="10.5" fill="#22C55E" className="viya-value-pulse" />
+          <circle cx="200" cy="150" r="22" stroke="#7DD3FC" strokeOpacity="0.65" strokeWidth="1.6" className="viya-value-orbit" />
         </svg>
       );
   }
@@ -286,20 +244,23 @@ function CoreValueCard({
 }) {
   return (
     <StaggerItem direction="up" className="h-full">
-      <article className="group flex h-full items-center gap-4 pb-5 border-b border-[#E6DAC2] dark:border-[#345577]">
-        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-[#D9A441]/55 bg-[#FFF6E3] dark:bg-[#2E465B] shadow-[0_10px_24px_-10px_rgba(184,134,45,0.28)] dark:shadow-[0_10px_24px_-10px_rgba(16,28,42,0.55)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
+      <article className="group flex h-full items-center gap-4 py-4 border-b border-[rgba(77,184,255,0.22)] dark:border-[rgba(77,184,255,0.15)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1">
+        <div
+          style={{ background: 'linear-gradient(145deg, #12304f, #0b1f36)' }}
+          className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-full border-[1.5px] border-[rgba(77,184,255,0.5)] shadow-[0_0_18px_rgba(77,184,255,0.25)] transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:border-[#4DB8FF]/85 group-hover:shadow-[0_0_26px_rgba(77,184,255,0.5)]"
+        >
           <CoreValueVector
             id={id}
-            className="block h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
+            className="block h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
           />
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col justify-center">
-          <h3 className="font-display text-[15px] font-extrabold leading-snug tracking-tight viya-heading transition-colors duration-200 group-hover:text-[#9A6F21] dark:group-hover:text-[#F3D18B] xl:text-base">
+          <h3 className="viya-core-value-title font-display text-[17px] sm:text-[18px] font-bold leading-snug tracking-tight text-[#122D48] dark:text-white transition-colors duration-200 group-hover:text-[#176EAD] dark:group-hover:text-[#7DD3FC]">
             {title}
           </h3>
-          <div className="mt-2 h-[2px] w-12 overflow-hidden rounded-full bg-[#EDE2CC] dark:bg-[#2E4D6E]">
-            <div className="h-full w-full origin-left scale-x-[0.42] bg-gradient-to-r from-[#D9A441] to-[#F3D18B] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
+          <div className="mt-2 h-[2px] w-12 overflow-hidden rounded-full bg-[rgba(77,184,255,0.18)]">
+            <div className="h-full w-full origin-left scale-x-[0.48] bg-gradient-to-r from-[#38BDF8] to-[#22C55E] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
           </div>
         </div>
       </article>
@@ -429,16 +390,22 @@ export function SolarAbout() {
         </div>
       </section>
 
-      <section id="core-values" className="viya-surface py-14 sm:py-16 lg:py-20 overflow-x-clip">
-        <div className="viya-container">
-          <ClipReveal className="max-w-3xl">
-            <p className="text-sm font-semibold viya-primary-text">
-              {SOLAR_ABOUT_DATA.coreValuesHeading}
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight viya-heading sm:text-4xl">
+      <section
+        id="core-values"
+        className="bg-[#F5FAFF] dark:bg-[#0D2137] py-16 sm:py-20 lg:py-24 overflow-x-clip transition-colors duration-300"
+      >
+        <div className="mx-auto w-full max-w-[1200px] px-6">
+          <ClipReveal className="w-full max-w-[720px] flex flex-col gap-3 sm:gap-3.5 text-left">
+            <div className="inline-flex items-center gap-3">
+              <span className="h-[2px] w-8 rounded-full bg-gradient-to-r from-[#176EAD] to-[#38BDF8] dark:from-[#4DB8FF] dark:to-[#22C55E]" />
+              <p className="text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#176EAD] dark:text-[#4DB8FF]">
+                {SOLAR_ABOUT_DATA.coreValuesHeading}
+              </p>
+            </div>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#122D48] dark:text-white sm:text-4xl">
               {SOLAR_ABOUT_DATA.coreValuesTitle}
             </h2>
-            <p className="mt-3 text-base leading-relaxed viya-body">
+            <p className="text-base leading-relaxed text-[#405B73] dark:text-[#D0DFEE]">
               {SOLAR_ABOUT_DATA.coreValuesIntro}
             </p>
           </ClipReveal>
@@ -446,7 +413,7 @@ export function SolarAbout() {
           <StaggerGroup
             stagger={0.055}
             delayChildren={0.04}
-            className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-4 xl:gap-5"
+            className="mt-12 viya-core-values-grid"
           >
             {SOLAR_ABOUT_DATA.coreValuesDetailed.map((val) => (
               <CoreValueCard
