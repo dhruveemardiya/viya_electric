@@ -43,6 +43,95 @@ import pillarAimSmImg from '../assets/images/viya_hero_clean_mobility_1797235954
 
 const SLIDE_DURATION_MS = 4800;
 
+/**
+ * Light-theme-only morning sky sunray atmosphere (`dark:hidden`) using subtle
+ * daylight-white and ice/sky-blue radial & angled beam gradients.
+ */
+function PortalMorningSunrays({
+  variant = 'hero',
+}: {
+  variant?: 'hero' | 'overview' | 'soft';
+}) {
+  const prefersReduced = !!useReducedMotion();
+
+  if (variant === 'hero') {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden dark:hidden"
+      >
+        {/* Subtle left-side morning sky halo behind hero text — keeps right-side hero subjects crisp */}
+        <motion.div
+          animate={prefersReduced ? undefined : { opacity: [0.35, 0.55, 0.35], scale: [1, 1.03, 1] }}
+          transition={prefersReduced ? undefined : { duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(255,255,255,0.68)_0%,rgba(221,245,255,0.28)_34%,rgba(234,247,255,0)_62%)]"
+        />
+
+        {/* Delicate angled daylight shafts blended softly without washing out photography */}
+        <motion.div
+          animate={prefersReduced ? undefined : { opacity: [0.22, 0.38, 0.22] }}
+          transition={prefersReduced ? undefined : { duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute inset-0 bg-[conic-gradient(from_145deg_at_14%_6%,transparent_0deg,rgba(255,255,255,0.28)_12deg,rgba(221,245,255,0.16)_22deg,transparent_36deg,transparent_48deg,rgba(255,255,255,0.22)_58deg,transparent_74deg)]"
+        />
+      </div>
+    );
+  }
+
+  if (variant === 'overview') {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden dark:hidden"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_14%,rgba(234,247,255,0.92)_0%,rgba(243,250,255,0.45)_42%,transparent_72%)]" />
+        <motion.div
+          animate={prefersReduced ? undefined : { opacity: [0.45, 0.7, 0.45] }}
+          transition={prefersReduced ? undefined : { duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute inset-0 bg-[conic-gradient(from_130deg_at_14%_6%,transparent_0deg,rgba(221,245,255,0.5)_14deg,rgba(255,255,255,0.45)_26deg,transparent_42deg,transparent_54deg,rgba(234,247,255,0.42)_66deg,transparent_82deg)]"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden dark:hidden"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.88)_0%,rgba(221,245,255,0.48)_44%,transparent_75%)]" />
+      <motion.div
+        animate={prefersReduced ? undefined : { opacity: [0.38, 0.62, 0.38] }}
+        transition={prefersReduced ? undefined : { duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-0 bg-[conic-gradient(from_165deg_at_50%_-8%,transparent_0deg,rgba(255,255,255,0.48)_12deg,rgba(221,245,255,0.3)_24deg,transparent_40deg)]"
+      />
+    </div>
+  );
+}
+
+/**
+ * Light-mode subtle curved section transition bridge (`dark:hidden`) so adjacent
+ * white and sky/ice-blue bands blend softly without flat harsh seams.
+ */
+function PortalLightSectionCurve({ fill }: { fill: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-7 sm:h-10 w-full overflow-hidden dark:hidden"
+    >
+      <svg
+        viewBox="0 0 1440 48"
+        preserveAspectRatio="none"
+        className="block h-full w-full"
+      >
+        <path
+          d="M0,32 C380,4 960,44 1440,16 L1440,48 L0,48 Z"
+          fill={fill}
+        />
+      </svg>
+    </div>
+  );
+}
+
 function SlideBadgeIcon({ icon }: { icon: HeroSlide['badgeIcon'] }) {
   if (icon === 'zap') return <Zap className="h-3.5 w-3.5" />;
   if (icon === 'sun') return <Sun className="h-3.5 w-3.5" />;
@@ -78,9 +167,10 @@ function HeroSlideHeadline({
         : 'bg-gradient-to-r from-[#0F5793] via-[#00A859] to-[#D9A441] dark:from-[#5CC8FF] dark:via-[#1FD17A] dark:to-[#E8C77A] bg-clip-text text-transparent';
 
   return (
+              
     <h1
       key={slideId}
-      className="text-[1.75rem] min-[375px]:text-3xl sm:text-5xl lg:text-[3.5rem] xl:text-[3.85rem] font-extrabold leading-[1.16] tracking-tight text-[#103253] dark:text-white max-w-3xl xl:max-w-4xl"
+      className="text-[1.75rem] min-[375px]:text-3xl sm:text-[2.65rem] lg:text-[3.35rem] xl:text-[3.65rem] font-extrabold leading-[1.15] tracking-tight text-[#103253] dark:text-white max-w-xl lg:max-w-2xl"
     >
       {words.map((item, idx) => (
         <span
@@ -231,7 +321,7 @@ function PortalHeroCarousel({
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative min-h-[84svh] sm:min-h-[88svh] lg:min-h-[92svh] w-full overflow-hidden bg-[#FCFDFD] dark:bg-[#1D354E] flex flex-col justify-between pt-20 sm:pt-24 focus:outline-none"
+      className="relative min-h-[84svh] sm:min-h-[88svh] lg:min-h-[92svh] w-full overflow-hidden bg-[#FFFFFF] dark:bg-[#1D354E] flex flex-col justify-between pt-20 sm:pt-24 focus:outline-none"
     >
       <div className="absolute inset-0">
         {PORTAL_HERO_SLIDES.map((s, idx) => {
@@ -257,27 +347,50 @@ function PortalHeroCarousel({
                 sizes="100vw"
                 alt={s.imageAlt}
                 priority={idx === 0}
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-center sm:object-[62%_center] brightness-[1.03] contrast-[1.08] saturate-[1.14] dark:object-center dark:brightness-100 dark:contrast-100 dark:saturate-100"
               />
             </motion.div>
           );
         })}
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FCFDFD]/95 via-[#F4F9F9]/84 to-[#FFF8EC]/28 dark:from-[#1D354E]/93 dark:via-[#24405D]/78 dark:to-[#1D354E]/40 transition-colors duration-300" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FCFDFD]/90 via-transparent to-[#FFF8EC]/40 dark:from-[#1D354E]/90 dark:via-transparent dark:to-[#1D354E]/42 transition-colors duration-300" />
+        {/* Light Theme: directional text-area daylight scrim leaving hero subjects vibrant and clear */}
+        <div
+          aria-hidden="true"
+          className="dark:hidden absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.96)_0%,rgba(245,250,255,0.92)_56%,rgba(236,247,255,0.78)_76%,rgba(221,245,255,0.34)_92%,rgba(221,245,255,0.14)_100%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.94)_0%,rgba(245,250,255,0.86)_36%,rgba(238,247,255,0.64)_50%,rgba(226,244,255,0.20)_66%,transparent_80%)] transition-opacity duration-300"
+        />
+        <div
+          aria-hidden="true"
+          className="dark:hidden absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FFFFFF]/70 via-[#F3FAFF]/25 to-transparent pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="dark:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#EAF7FF]/75 via-[#EAF7FF]/22 to-transparent pointer-events-none"
+        />
+
+        {/* Dark Theme: preserve existing approved overlays */}
+        <div
+          aria-hidden="true"
+          className="hidden dark:block absolute inset-0 bg-gradient-to-r from-[#1D354E]/93 via-[#24405D]/78 to-[#1D354E]/40 transition-colors duration-300"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden dark:block absolute inset-0 bg-gradient-to-t from-[#1D354E]/90 via-transparent to-[#1D354E]/42 transition-colors duration-300"
+        />
+
+        <PortalMorningSunrays variant="hero" />
 
         <div
           aria-hidden="true"
-          className={`absolute -left-24 top-1/3 h-80 w-80 sm:h-96 sm:w-96 rounded-full blur-[110px] pointer-events-none transition-colors duration-700 ${slide.accent === 'solar'
-              ? 'bg-[#E8C77A]/24 dark:bg-[#E8C77A]/18'
+          className={`hidden dark:block absolute -left-24 top-1/3 h-80 w-80 sm:h-96 sm:w-96 rounded-full blur-[110px] pointer-events-none transition-colors duration-700 ${slide.accent === 'solar'
+              ? 'dark:bg-[#E8C77A]/18'
               : slide.accent === 'ev'
-                ? 'bg-[#00A859]/18 dark:bg-[#1FD17A]/16'
-                : 'bg-[#176EAD]/18 dark:bg-[#3BA3E8]/20'
+                ? 'dark:bg-[#1FD17A]/16'
+                : 'dark:bg-[#3BA3E8]/20'
             }`}
         />
         <div
           aria-hidden="true"
-          className="absolute -right-20 top-1/4 h-72 w-72 sm:h-88 sm:w-88 rounded-full bg-[#E8C77A]/16 dark:bg-[#E8C77A]/12 blur-[110px] pointer-events-none"
+          className="hidden dark:block absolute -right-20 top-1/4 h-72 w-72 sm:h-88 sm:w-88 rounded-full dark:bg-[#E8C77A]/12 blur-[110px] pointer-events-none"
         />
       </div>
 
@@ -350,7 +463,7 @@ function PortalHeroCarousel({
         </div>
       </div>
 
-      <div className="relative z-20 viya-container pb-5 sm:pb-8 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+      <div className="relative z-20 viya-container pb-9 sm:pb-12 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div
           className="inline-flex items-center gap-2 rounded-full border border-[#CBE0F3] dark:border-white/18 bg-white/85 dark:bg-[#081524]/60 px-3 py-2 backdrop-blur-md shadow-md"
           role="tablist"
@@ -411,6 +524,8 @@ function PortalHeroCarousel({
           </button>
         </div>
       </div>
+
+      <PortalLightSectionCurve fill="#EAF7FF" />
     </section>
   );
 }
@@ -504,9 +619,10 @@ function CompanyOverviewSection() {
     <section
       id="company-overview"
       aria-labelledby="viya-company-overview-heading"
-      className="relative overflow-hidden py-20 lg:py-28 viya-surface"
+      className="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-b from-[#FFFFFF] via-[#FFFFFF] to-[#F3FAFF]/90 dark:bg-none dark:viya-surface"
     >
       <AmbientDivisionField variant="portal" />
+      <PortalMorningSunrays variant="overview" />
 
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6">
         <div
@@ -618,6 +734,8 @@ function CompanyOverviewSection() {
       <div className="relative z-10 viya-container">
         <OverviewPillarsShowcase prefersReduced={prefersReduced} />
       </div>
+
+      <PortalLightSectionCurve fill="#EAF7FF" />
     </section>
   );
 }
@@ -737,9 +855,9 @@ function DivisionShowcaseCard({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         aria-label={`${card.title} — ${card.ctaLabel}`}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-white/95 dark:bg-[#1C3652]/95 transition-all duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#152B43] ${isEv
-            ? 'border-[#C1E4D4] dark:border-[#2C5D58] hover:border-[#00A859]/80 dark:hover:border-[#1FD17A]/80 shadow-[0_14px_38px_-16px_rgba(15,87,147,0.16)] dark:shadow-[0_18px_44px_-16px_rgba(4,16,30,0.62)] hover:shadow-[0_24px_54px_-16px_rgba(0,168,89,0.24)] dark:hover:shadow-[0_24px_54px_-16px_rgba(31,209,122,0.24)] focus-visible:ring-[#00A859] dark:focus-visible:ring-[#1FD17A]'
-            : 'border-[#E8DFC7] dark:border-[#5D523A] hover:border-[#D9A441]/85 dark:hover:border-[#E8C77A]/85 shadow-[0_14px_38px_-16px_rgba(21,58,89,0.15)] dark:shadow-[0_18px_44px_-16px_rgba(4,16,30,0.62)] hover:shadow-[0_24px_54px_-16px_rgba(217,164,65,0.26)] dark:hover:shadow-[0_24px_54px_-16px_rgba(232,199,122,0.25)] focus-visible:ring-[#D9A441] dark:focus-visible:ring-[#E8C77A]'
+        className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-white dark:bg-[#1C3652]/95 transition-all duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#152B43] ${isEv
+            ? 'border-[#BCE4FA] dark:border-[#2C5D58] hover:border-[#00A859]/80 dark:hover:border-[#1FD17A]/80 shadow-[0_16px_40px_-14px_rgba(14,116,194,0.16)] dark:shadow-[0_18px_44px_-16px_rgba(4,16,30,0.62)] hover:shadow-[0_24px_54px_-14px_rgba(14,165,233,0.24)] dark:hover:shadow-[0_24px_54px_-16px_rgba(31,209,122,0.24)] focus-visible:ring-[#00A859] dark:focus-visible:ring-[#1FD17A]'
+            : 'border-[#CDE7FB] dark:border-[#5D523A] hover:border-[#38BDF8] dark:hover:border-[#E8C77A]/85 shadow-[0_16px_40px_-14px_rgba(14,116,194,0.14)] dark:shadow-[0_18px_44px_-16px_rgba(4,16,30,0.62)] hover:shadow-[0_24px_54px_-14px_rgba(56,189,248,0.24)] dark:hover:shadow-[0_24px_54px_-16px_rgba(232,199,122,0.25)] focus-visible:ring-[#D9A441] dark:focus-visible:ring-[#E8C77A]'
           }`}
       >
         <div
@@ -750,88 +868,91 @@ function DivisionShowcaseCard({
             }`}
         />
 
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#DCEBF7] dark:bg-[#152B43]">
-          <motion.div
-            initial={
-              prefersReduced
-                ? { opacity: 1 }
-                : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 1 }
-            }
-            animate={
-              inView
-                ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
-                : undefined
-            }
-            transition={{
-              duration: prefersReduced ? 0.2 : 0.95,
-              delay: prefersReduced ? 0 : card.delay,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="h-full w-full will-change-[clip-path]"
-          >
+        {/* Compact, framed rectangular visual container keeping text & image evenly balanced */}
+        <div className="px-4 pt-4 sm:px-6 sm:pt-6">
+          <div className="relative h-44 sm:h-48 lg:h-[210px] xl:h-[222px] w-full overflow-hidden rounded-xl border border-[#DCEBF7] dark:border-[#2C4E70] bg-[#DCEBF7] dark:bg-[#152B43] shadow-sm">
             <motion.div
-              style={prefersReduced ? undefined : { x: parallaxX, y: parallaxY }}
-              animate={prefersReduced ? undefined : { scale: isHovered ? 1.06 : 1 }}
-              transition={{ duration: 0.55, ease: VIYA_EASE }}
-              className="h-full w-full will-change-transform"
+              initial={
+                prefersReduced
+                  ? { opacity: 1 }
+                  : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 1 }
+              }
+              animate={
+                inView
+                  ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
+                  : undefined
+              }
+              transition={{
+                duration: prefersReduced ? 0.2 : 0.78,
+                delay: prefersReduced ? 0 : card.delay,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="h-full w-full will-change-[clip-path]"
             >
-              <SafeImage
-                src={card.imageSrc}
-                srcSet={card.imageSrcSet}
-                sizes="(max-width: 1023px) 95vw, 46vw"
-                alt={card.imageAlt}
-                decoding="async"
-                draggable={false}
-                className="h-full w-full object-cover object-center select-none"
-              />
+              <motion.div
+                style={prefersReduced ? undefined : { x: parallaxX, y: parallaxY }}
+                animate={prefersReduced ? undefined : { scale: isHovered ? 1.05 : 1 }}
+                transition={{ duration: 0.55, ease: VIYA_EASE }}
+                className="h-full w-full will-change-transform"
+              >
+                <SafeImage
+                  src={card.imageSrc}
+                  srcSet={card.imageSrcSet}
+                  sizes="(max-width: 1023px) 92vw, 44vw"
+                  alt={card.imageAlt}
+                  decoding="async"
+                  draggable={false}
+                  className="h-full w-full object-cover object-center select-none"
+                />
+              </motion.div>
             </motion.div>
-          </motion.div>
 
-          {/* Soft atmospheric scrim along bottom for brand lockup legibility */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2B48]/72 via-[#12395D]/14 to-transparent dark:from-[#0A1D32]/80 dark:via-[#0F2A46]/20"
-          />
+            {/* Soft atmospheric scrim along bottom for brand lockup legibility */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2B48]/70 via-[#12395D]/12 to-transparent dark:from-[#0A1D32]/78 dark:via-[#0F2A46]/18"
+            />
 
-          {/* Subtle luminous light gradient on hover */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${isEv
-                ? 'bg-gradient-to-tr from-[#0F5793]/20 via-transparent to-[#00A859]/16'
-                : 'bg-gradient-to-tr from-[#D9A441]/20 via-transparent to-[#FFF3D6]/18'
-              }`}
-          />
+            {/* Subtle luminous light gradient on hover */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${isEv
+                  ? 'bg-gradient-to-tr from-[#0F5793]/20 via-transparent to-[#00A859]/16'
+                  : 'bg-gradient-to-tr from-[#D9A441]/20 via-transparent to-[#FFF3D6]/18'
+                }`}
+            />
 
-          <motion.div
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
-            animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{
-              duration: prefersReduced ? 0.2 : 0.35,
-              delay: prefersReduced ? 0 : card.delay + 0.72,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="pointer-events-none absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 flex flex-wrap items-end justify-between gap-2 sm:gap-3"
-          >
-            <div className="rounded-lg bg-white/95 px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-md border border-white/70">
-              <SafeImage
-                src={card.logoSrc}
-                alt={card.logoAlt}
-                className={`${card.logoHeightClass} w-auto object-contain`}
-              />
-            </div>
-            <span className="text-[11px] sm:text-[13px] font-semibold text-[#F2F8FF] tracking-wide drop-shadow-[0_1px_6px_rgba(8,24,42,0.75)]">
-              {card.mediaBadgeText}
-            </span>
-          </motion.div>
+            <motion.div
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+              animate={inView ? { opacity: 1, y: 0 } : undefined}
+              transition={{
+                duration: prefersReduced ? 0.2 : 0.36,
+                delay: prefersReduced ? 0 : card.delay + 0.45,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="pointer-events-none absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-3.5 flex flex-wrap items-end justify-between gap-2 sm:gap-3"
+            >
+              <div className="rounded-lg bg-white/95 px-2.5 py-1.5 sm:px-3 sm:py-1.5 shadow-md border border-white/70">
+                <SafeImage
+                  src={card.logoSrc}
+                  alt={card.logoAlt}
+                  className={`${card.logoHeightClass} w-auto object-contain`}
+                />
+              </div>
+              <span className="text-[11px] sm:text-xs font-semibold text-[#F2F8FF] tracking-wide drop-shadow-[0_1px_6px_rgba(8,24,42,0.75)]">
+                {card.mediaBadgeText}
+              </span>
+            </motion.div>
+          </div>
         </div>
 
-        <div className="flex flex-1 flex-col justify-between p-5 sm:p-8">
+        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-7">
           <motion.div
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
             transition={{
-              duration: prefersReduced ? 0.2 : 0.5,
-              delay: prefersReduced ? 0 : card.delay + 0.95,
+              duration: prefersReduced ? 0.2 : 0.48,
+              delay: prefersReduced ? 0 : card.delay + 0.28,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
@@ -844,41 +965,58 @@ function DivisionShowcaseCard({
               {card.kicker}
             </p>
             <h3
-              className={`mt-2 text-2xl sm:text-[1.65rem] font-extrabold tracking-tight viya-heading transition-colors duration-200 ${isEv
+              className={`mt-1.5 text-xl sm:text-2xl lg:text-[1.55rem] font-extrabold tracking-tight viya-heading transition-colors duration-200 ${isEv
                   ? 'group-hover:text-[#0F5793] dark:group-hover:text-[#55B5F2]'
                   : 'group-hover:text-[#9E6E19] dark:group-hover:text-[#E8C77A]'
                 }`}
             >
               {card.title}
             </h3>
-            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed viya-body">
+            <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed viya-body">
               {card.description}
             </p>
           </motion.div>
 
           <motion.div
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
             transition={{
-              duration: prefersReduced ? 0.2 : 0.45,
-              delay: prefersReduced ? 0 : card.delay + 1.07,
-              ease: [0.22, 1, 0.36, 1],
+              duration: prefersReduced ? 0.2 : 0.46,
+              delay: prefersReduced ? 0 : card.delay + 0.4,
+              ease: VIYA_EASE,
             }}
-            className="mt-7 pt-5 border-t border-[#E1EEF8] dark:border-[#2E5073] flex flex-wrap items-center justify-between gap-4"
+            className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-[#E1EEF8] dark:border-[#2E5073] flex flex-wrap items-center justify-between gap-3 sm:gap-4"
           >
             <span className="text-xs font-medium viya-muted">{card.capabilities}</span>
-            <span
-              className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-300 group-hover:brightness-105 ${isEv
-                  ? 'bg-gradient-to-r from-[#0F5793] to-[#00A859] text-white shadow-[0_8px_20px_-6px_rgba(0,168,89,0.42)] group-hover:shadow-[0_12px_26px_-6px_rgba(0,168,89,0.54)]'
-                  : 'bg-gradient-to-r from-[#C68A24] to-[#DDA846] dark:from-[#E8C77A] dark:to-[#D9AD59] text-white dark:text-[#1A222C] shadow-[0_8px_20px_-6px_rgba(217,164,65,0.42)] group-hover:shadow-[0_12px_26px_-6px_rgba(217,164,65,0.54)]'
+            <motion.span
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+              animate={
+                inView
+                  ? {
+                      opacity: 1,
+                      y: !prefersReduced && isHovered ? -1.5 : 0,
+                      scale: !prefersReduced && isHovered ? 1.03 : 1,
+                    }
+                  : undefined
+              }
+              whileHover={prefersReduced ? undefined : { scale: 1.05, y: -2 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.96, y: 0 }}
+              transition={{ duration: 0.28, ease: VIYA_EASE }}
+              className={`group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg px-5 py-2.5 text-sm font-bold whitespace-nowrap shrink-0 transition-[background-image,box-shadow,filter] duration-300 ${isEv
+                  ? 'bg-gradient-to-r from-[#0F5793] via-[#1374AD] to-[#00A859] group-hover:from-[#1265AA] group-hover:via-[#1685BF] group-hover:to-[#07BE68] text-white shadow-[0_8px_20px_-6px_rgba(0,168,89,0.42)] group-hover:shadow-[0_14px_28px_-6px_rgba(0,168,89,0.58)]'
+                  : 'bg-gradient-to-r from-[#C68A24] via-[#D89D36] to-[#E3B252] group-hover:from-[#B57B1A] group-hover:via-[#D1932C] group-hover:to-[#ECC065] dark:from-[#E8C77A] dark:to-[#D9AD59] dark:group-hover:from-[#F2D590] dark:group-hover:to-[#E2B968] text-white dark:text-[#1A222C] shadow-[0_8px_20px_-6px_rgba(217,164,65,0.42)] group-hover:shadow-[0_14px_28px_-6px_rgba(217,164,65,0.58)]'
                 }`}
             >
-              <span>{card.ctaLabel}</span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-full"
+              />
+              <span className="relative">{card.ctaLabel}</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
+                className="relative h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5"
                 aria-hidden="true"
               />
-            </span>
+            </motion.span>
           </motion.div>
         </div>
       </Link>
@@ -900,9 +1038,10 @@ function CleanEnergyDivisionsSection({
       id="divisions"
       ref={sectionRef}
       aria-labelledby="viya-divisions-heading"
-      className="relative overflow-hidden py-16 sm:py-20 lg:py-24 viya-surface-secondary border-b viya-border"
+      className="relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#EAF7FF] via-[#F3FAFF] to-[#DDF5FF]/65 dark:bg-none dark:viya-surface-secondary border-b border-[#CBE7FA] dark:border-[var(--viya-border)]"
     >
-      <div className="viya-container">
+      <PortalMorningSunrays variant="soft" />
+      <div className="relative z-10 viya-container">
         <motion.div
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
@@ -947,6 +1086,8 @@ function CleanEnergyDivisionsSection({
           ))}
         </div>
       </div>
+
+      <PortalLightSectionCurve fill="#FFFFFF" />
     </section>
   );
 }
@@ -972,9 +1113,10 @@ export function PortalHome({
       <section
         id="enquiry"
         aria-labelledby="portal-enquiry-heading"
-        className="relative overflow-hidden py-14 lg:py-20 viya-surface border-t viya-border"
+        className="relative overflow-hidden py-14 lg:py-20 bg-gradient-to-b from-[#FFFFFF] via-[#F3FAFF] to-[#EAF7FF] dark:bg-none dark:viya-surface border-t border-[#CBE7FA] dark:border-[var(--viya-border)]"
       >
         <AmbientDivisionField variant="portal" />
+        <PortalMorningSunrays variant="soft" />
         <div className="relative z-10 viya-container">
           <ClipReveal className="text-center max-w-2xl mx-auto mb-8">
             <p className="text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase viya-primary-text">

@@ -188,7 +188,7 @@ body {
 }
 
 .dark .viya-logo-blue-adapt {
-  filter: brightness(0) invert() opacity(0.95);
+  filter: brightness(0) invert(1) opacity(0.95);
 }
 
 .dark .viya-logo-ev-adapt {
@@ -637,25 +637,25 @@ body {
 }
 
 [data-viya-division="portal"] {
-  --viya-bg: #fcfdfd;
-  --viya-bg-secondary: #f4f9f9;
-  --viya-bg-section: #fff8ec;
-  --viya-card: #fff;
-  --viya-card-elevated: #fffcf6;
-  --viya-primary: #176ead;
-  --viya-accent: #789941;
+  --viya-bg: #ffffff;
+  --viya-bg-secondary: #eaf7ff;
+  --viya-bg-section: #f3faff;
+  --viya-card: #ffffff;
+  --viya-card-elevated: #ffffff;
+  --viya-primary: #146eb4;
+  --viya-accent: #0ea5e9;
   --viya-heading: #0f375c;
-  --viya-body: #334b5e;
-  --viya-muted: #5f7382;
-  --viya-border: #d8e6e4;
-  --viya-header-bg: #fcfdfde6;
-  --viya-shadow: 0 12px 32px -12px #0f375c1f, inset 0 1px 0 #fffffff0;
-  --viya-shadow-hover: 0 22px 46px -14px #176ead38, inset 0 1px 0 #fff;
+  --viya-body: #2c4a64;
+  --viya-muted: #56738c;
+  --viya-border: #cde9fb;
+  --viya-header-bg: #ffffffeb;
+  --viya-shadow: 0 14px 36px -14px rgba(14, 116, 194, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --viya-shadow-hover: 0 24px 50px -14px rgba(14, 165, 233, 0.22), inset 0 1px 0 #ffffff;
   color: var(--viya-body);
-  background-color: #fcfdfd;
-  background-image: radial-gradient(circle at 12% 14%, #176ead1a, #0000 44%),
-    radial-gradient(circle at 86% 18%, #e8c77a2e, #0000 44%),
-    radial-gradient(circle at 52% 86%, #00a85914, #0000 48%);
+  background-color: #ffffff;
+  background-image: radial-gradient(circle at 14% 12%, rgba(221, 245, 255, 0.85), transparent 46%),
+    radial-gradient(circle at 86% 16%, rgba(234, 247, 255, 0.9), transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(243, 250, 255, 0.85), transparent 52%);
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -681,7 +681,7 @@ body {
 }
 
 [data-viya-division="portal"] .viya-card {
-  background: linear-gradient(135deg, #fffffff5, #f4f9f9e0);
+  background: linear-gradient(145deg, #ffffff, #f3faff);
 }
 
 .dark [data-viya-division="portal"] .viya-card {

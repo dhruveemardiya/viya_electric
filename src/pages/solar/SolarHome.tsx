@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { SOLAR_HOME_DATA, SOLAR_PROJECTS } from '../../data/solarData';
 import { SafeImage } from '../../components/SafeImage';
+import { useTheme } from '../../context/ThemeContext';
 import { InquiryForm } from '../../components/InquiryForm';
 import { NumbersSection } from '../../components/MetricsSection';
 import {
@@ -93,7 +94,7 @@ function SolarHeroSlideTypography({
         animate={{ opacity: 1 }}
         exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
         transition={{ duration: reducedMotion ? 0 : 0.22, ease: VIYA_EASE }}
-        className="max-w-3xl xl:max-w-4xl"
+        className="max-w-xl lg:max-w-2xl"
       >
         <motion.p
           initial={reducedMotion ? false : { opacity: 0, y: 10 }}
@@ -182,92 +183,112 @@ const VALUE_CARDS = [
   {
     icon: ShieldCheck,
     tag: 'Partnership',
-    colClass: 'md:col-span-2 lg:col-span-7',
-    shellShape: 'rounded-tl-[32px] sm:rounded-tl-[56px] rounded-br-[32px] sm:rounded-br-[56px] rounded-tr-[16px] sm:rounded-tr-[20px] rounded-bl-[16px] sm:rounded-bl-[20px]',
+    imageSrc: '/assets/solar/solar-panels-banner.webp',
+    imageAlt: 'Utility-scale solar array powered by transparent stakeholder partnerships',
+    imagePosition: 'object-[58%_58%]',
+    shellShape:
+      'rounded-tl-[30px] sm:rounded-tl-[40px] rounded-br-[30px] sm:rounded-br-[40px] rounded-tr-[14px] rounded-bl-[14px]',
+    mediaShape:
+      'rounded-tl-[20px] sm:rounded-tl-[26px] rounded-br-[22px] rounded-tr-[10px] rounded-bl-[10px]',
     surfaceBg:
-      'bg-gradient-to-br from-[#FFFDF7] via-[#FFF6E3] to-[#F8EBD0]/75 dark:from-[#324D64]/90 dark:via-[#2B4358]/80 dark:to-[#24384B]/85',
+      'bg-gradient-to-br from-[#FFFDF7] via-[#FFF6E3] to-[#F6EBD2]/80 dark:from-[#2C3E31]/95 dark:via-[#283529]/90 dark:to-[#242921]/95',
     glowBg:
-      'bg-[radial-gradient(circle_at_85%_18%,rgba(217,164,65,0.22)_0%,rgba(135,151,106,0.10)_45%,transparent_72%)]',
-    iconShape: 'rounded-[18px_28px_18px_28px]',
+      'bg-[radial-gradient(circle_at_85%_18%,rgba(229,184,75,0.22)_0%,rgba(135,151,106,0.12)_48%,transparent_72%)]',
+    iconShape: 'rounded-[14px_22px_14px_22px]',
     iconBg:
-      'bg-[#FFF3D9] dark:bg-[#435D70] text-[#B8862D] dark:text-[#F3D18B] border-[#E8C77A]/65 dark:border-[#637487]',
-    accentBar: 'from-[#D9A441] via-[#F3D18B] to-[#87976A]',
-    borderTone: 'border-[#E6D3AA]/80 dark:border-[#5B6F82]/80',
+      'bg-[#FFF3D9] dark:bg-[#354C35] text-[#B8862D] dark:text-[#E5B84B] border-[#E8C77A]/70 dark:border-[#E5B84B]/35',
+    accentBar: 'from-[#D9A441] via-[#E5B84B] to-[#87976A]',
+    borderTone: 'border-[#E6D3AA]/85 dark:border-[#495C44]',
     backdropLayer:
-      'rounded-tl-[32px] sm:rounded-tl-[56px] rounded-br-[32px] sm:rounded-br-[56px] rounded-tr-[16px] sm:rounded-tr-[20px] rounded-bl-[16px] sm:rounded-bl-[20px] translate-x-1.5 sm:translate-x-2.5 translate-y-2 sm:translate-y-2.5 bg-gradient-to-br from-[#E8C77A]/22 to-[#87976A]/14 dark:from-[#E8C77A]/12 dark:to-[#87976A]/10',
-    staggerOffset: '',
+      'rounded-tl-[30px] sm:rounded-tl-[40px] rounded-br-[30px] sm:rounded-br-[40px] rounded-tr-[14px] rounded-bl-[14px] translate-x-1.5 sm:translate-x-2 translate-y-1.5 sm:translate-y-2 bg-gradient-to-br from-[#E5B84B]/24 to-[#87976A]/18 dark:from-[#E5B84B]/14 dark:to-[#354C35]/28',
   },
   {
     icon: Lightbulb,
     tag: 'Future-Ready',
-    colClass: 'md:col-span-1 lg:col-span-5',
-    shellShape: 'rounded-tr-[32px] sm:rounded-tr-[56px] rounded-bl-[32px] sm:rounded-bl-[56px] rounded-tl-[16px] sm:rounded-tl-[20px] rounded-br-[16px] sm:rounded-br-[20px]',
+    imageSrc: '/assets/solar/solar-hero-ground-mount.webp',
+    imageAlt: 'Geometric ground-mount solar innovation arrays across open terrain',
+    imagePosition: 'object-[64%_62%]',
+    shellShape:
+      'rounded-tr-[30px] sm:rounded-tr-[40px] rounded-bl-[30px] sm:rounded-bl-[40px] rounded-tl-[14px] rounded-br-[14px]',
+    mediaShape:
+      'rounded-tr-[20px] sm:rounded-tr-[26px] rounded-bl-[22px] rounded-tl-[10px] rounded-br-[10px]',
     surfaceBg:
-      'bg-gradient-to-bl from-[#FAF7EF] via-[#F5F1E4] to-[#E8EDE0]/75 dark:from-[#2E495F]/90 dark:via-[#294155]/85 dark:to-[#2B434A]/80',
+      'bg-gradient-to-bl from-[#FAF8F0] via-[#F4F2E6] to-[#E8EDE0]/80 dark:from-[#2A3A2E]/95 dark:via-[#263226]/90 dark:to-[#22271F]/95',
     glowBg:
-      'bg-[radial-gradient(circle_at_18%_82%,rgba(135,151,106,0.24)_0%,rgba(232,199,122,0.12)_48%,transparent_74%)]',
-    iconShape: 'rounded-t-[24px] rounded-b-[10px]',
+      'bg-[radial-gradient(circle_at_18%_82%,rgba(135,151,106,0.24)_0%,rgba(229,184,75,0.12)_48%,transparent_74%)]',
+    iconShape: 'rounded-t-[20px] rounded-b-[10px]',
     iconBg:
-      'bg-[#F2F4EA] dark:bg-[#3B5566] text-[#6F8254] dark:text-[#BFD1A6] border-[#A8B89A]/65 dark:border-[#5C7284]',
-    accentBar: 'from-[#87976A] via-[#E8C77A] to-[#D9A441]',
-    borderTone: 'border-[#D5DEC8]/85 dark:border-[#576D7E]/80',
+      'bg-[#F2F4EA] dark:bg-[#354C35] text-[#63784A] dark:text-[#C5D8AE] border-[#A8B89A]/70 dark:border-[#6A835E]/50',
+    accentBar: 'from-[#87976A] via-[#E5B84B] to-[#D9A441]',
+    borderTone: 'border-[#D5DEC8]/85 dark:border-[#495C44]',
     backdropLayer:
-      'rounded-tr-[32px] sm:rounded-tr-[56px] rounded-bl-[32px] sm:rounded-bl-[56px] rounded-tl-[16px] sm:rounded-tl-[20px] rounded-br-[16px] sm:rounded-br-[20px] -translate-x-1.5 sm:-translate-x-2 translate-y-2 sm:translate-y-2.5 bg-gradient-to-bl from-[#87976A]/18 to-[#F3D18B]/18 dark:from-[#87976A]/14 dark:to-[#E8C77A]/10',
-    staggerOffset: '',
+      'rounded-tr-[30px] sm:rounded-tr-[40px] rounded-bl-[30px] sm:rounded-bl-[40px] rounded-tl-[14px] rounded-br-[14px] -translate-x-1.5 sm:-translate-x-2 translate-y-1.5 sm:translate-y-2 bg-gradient-to-bl from-[#87976A]/22 to-[#E5B84B]/18 dark:from-[#354C35]/30 dark:to-[#E5B84B]/12',
   },
   {
     icon: Zap,
     tag: 'Momentum',
-    colClass: 'md:col-span-1 lg:col-span-4',
-    shellShape: 'rounded-[28px_14px_30px_14px] sm:rounded-[40px_16px_44px_16px]',
+    imageSrc: '/assets/solar/solar-about-panels.webp',
+    imageAlt: 'High-efficiency solar panels harnessing sunlit clean energy momentum',
+    imagePosition: 'object-[50%_58%]',
+    shellShape:
+      'rounded-[26px_14px_30px_14px] sm:rounded-[34px_14px_38px_14px]',
+    mediaShape:
+      'rounded-[18px_10px_22px_10px] sm:rounded-[24px_10px_26px_10px]',
     surfaceBg:
-      'bg-gradient-to-br from-[#FFFBF2] via-[#FFF4DD] to-[#F7E8C6]/70 dark:from-[#304A61]/90 dark:via-[#283E53]/85 dark:to-[#25384B]/85',
+      'bg-gradient-to-br from-[#FFFBF2] via-[#FFF4DD] to-[#F7E8C6]/75 dark:from-[#2C3C2E]/95 dark:via-[#273427]/90 dark:to-[#242820]/95',
     glowBg:
-      'bg-[radial-gradient(circle_at_82%_20%,rgba(232,199,122,0.26)_0%,rgba(217,164,65,0.08)_50%,transparent_75%)]',
-    iconShape: 'rounded-[14px_26px_14px_26px]',
+      'bg-[radial-gradient(circle_at_82%_20%,rgba(229,184,75,0.26)_0%,rgba(217,164,65,0.08)_50%,transparent_75%)]',
+    iconShape: 'rounded-[12px_22px_12px_22px]',
     iconBg:
-      'bg-[#FFF3D9] dark:bg-[#435D70] text-[#C68E28] dark:text-[#F3D18B] border-[#E8C77A]/65 dark:border-[#637487]',
-    accentBar: 'from-[#E8C77A] via-[#D9A441] to-[#F3D18B]',
-    borderTone: 'border-[#E7D5AE]/80 dark:border-[#5A6F82]/80',
+      'bg-[#FFF3D9] dark:bg-[#354C35] text-[#C68E28] dark:text-[#E5B84B] border-[#E8C77A]/70 dark:border-[#E5B84B]/35',
+    accentBar: 'from-[#E5B84B] via-[#D9A441] to-[#87976A]',
+    borderTone: 'border-[#E7D5AE]/85 dark:border-[#4D5E46]',
     backdropLayer:
-      'rounded-[28px_14px_30px_14px] sm:rounded-[40px_16px_44px_16px] translate-x-1.5 sm:translate-x-2 translate-y-2 bg-gradient-to-br from-[#F3D18B]/20 to-transparent dark:from-[#E8C77A]/10 dark:to-transparent',
-    staggerOffset: '',
+      'rounded-[26px_14px_30px_14px] sm:rounded-[34px_14px_38px_14px] translate-x-1.5 sm:translate-x-2 translate-y-1.5 bg-gradient-to-br from-[#E5B84B]/22 to-[#87976A]/12 dark:from-[#E5B84B]/12 dark:to-transparent',
   },
   {
     icon: Users,
     tag: 'Inclusion',
-    colClass: 'md:col-span-1 lg:col-span-4',
-    shellShape: 'rounded-[16px_32px_16px_32px] sm:rounded-[18px_48px_18px_48px]',
+    imageSrc: '/assets/solar/projects/indian-residential-rooftop.webp',
+    imageAlt: 'Community rooftop solar systems enabling equitable residential energy access',
+    imagePosition: 'object-[50%_38%]',
+    shellShape:
+      'rounded-[14px_28px_14px_28px] sm:rounded-[16px_38px_16px_38px]',
+    mediaShape:
+      'rounded-[10px_20px_10px_20px] sm:rounded-[12px_26px_12px_26px]',
     surfaceBg:
-      'bg-gradient-to-tr from-[#F7F6EE] via-[#F2EFE3] to-[#E6ECDC]/80 dark:from-[#2C465A]/90 dark:via-[#273E52]/85 dark:to-[#294048]/85',
+      'bg-gradient-to-tr from-[#F7F6EE] via-[#F2EFE3] to-[#E6ECDC]/85 dark:from-[#293A2E]/95 dark:via-[#263327]/90 dark:to-[#232820]/95',
     glowBg:
-      'bg-[radial-gradient(circle_at_50%_15%,rgba(168,184,154,0.24)_0%,rgba(232,199,122,0.12)_50%,transparent_75%)]',
-    iconShape: 'rounded-t-[22px] rounded-b-[12px]',
+      'bg-[radial-gradient(circle_at_50%_15%,rgba(168,184,154,0.24)_0%,rgba(229,184,75,0.12)_50%,transparent_75%)]',
+    iconShape: 'rounded-t-[20px] rounded-b-[10px]',
     iconBg:
-      'bg-[#F2F4EA] dark:bg-[#3B5566] text-[#6F8254] dark:text-[#BFD1A6] border-[#A8B89A]/65 dark:border-[#5C7284]',
-    accentBar: 'from-[#A8B89A] via-[#E8C77A] to-[#D9A441]',
-    borderTone: 'border-[#D5DEC8]/85 dark:border-[#576D7E]/80',
+      'bg-[#F2F4EA] dark:bg-[#354C35] text-[#63784A] dark:text-[#C5D8AE] border-[#A8B89A]/70 dark:border-[#6A835E]/50',
+    accentBar: 'from-[#A8B89A] via-[#E5B84B] to-[#D9A441]',
+    borderTone: 'border-[#D5DEC8]/85 dark:border-[#495C44]',
     backdropLayer:
-      'rounded-[16px_32px_16px_32px] sm:rounded-[18px_48px_18px_48px] -translate-x-1.5 sm:-translate-x-2 translate-y-2 bg-gradient-to-tr from-[#87976A]/18 to-[#E8C77A]/14 dark:from-[#87976A]/12 dark:to-transparent',
-    staggerOffset: '',
+      'rounded-[14px_28px_14px_28px] sm:rounded-[16px_38px_16px_38px] -translate-x-1.5 sm:-translate-x-2 translate-y-1.5 bg-gradient-to-tr from-[#87976A]/22 to-[#E5B84B]/16 dark:from-[#354C35]/28 dark:to-transparent',
   },
   {
     icon: Award,
     tag: 'Quality',
-    colClass: 'md:col-span-1 lg:col-span-4',
-    shellShape: 'rounded-[30px_16px_32px_14px] sm:rounded-[44px_20px_48px_16px]',
+    imageSrc: '/assets/solar/projects/nacof-oorja-module.webp',
+    imageAlt: 'High-quality engineered photovoltaic modules in large-scale solar plants',
+    imagePosition: 'object-[50%_62%]',
+    shellShape:
+      'rounded-[28px_14px_28px_14px] sm:rounded-[38px_16px_38px_16px]',
+    mediaShape:
+      'rounded-[20px_10px_20px_10px] sm:rounded-[26px_12px_26px_12px]',
     surfaceBg:
-      'bg-gradient-to-bl from-[#FFFDF7] via-[#FDF3DC] to-[#EFEAD8]/80 dark:from-[#334F67]/90 dark:via-[#2B4358]/85 dark:to-[#253B4E]/85',
+      'bg-gradient-to-bl from-[#FFFDF7] via-[#FDF3DC] to-[#EFEAD8]/85 dark:from-[#2C3E31]/95 dark:via-[#273429]/90 dark:to-[#242820]/95',
     glowBg:
       'bg-[radial-gradient(circle_at_80%_80%,rgba(217,164,65,0.22)_0%,rgba(135,151,106,0.14)_48%,transparent_76%)]',
-    iconShape: 'rounded-[24px_12px_24px_12px]',
+    iconShape: 'rounded-[20px_10px_20px_10px]',
     iconBg:
-      'bg-[#FFF3D9] dark:bg-[#435D70] text-[#B8862D] dark:text-[#F3D18B] border-[#E8C77A]/65 dark:border-[#637487]',
-    accentBar: 'from-[#D9A441] via-[#E8C77A] to-[#87976A]',
-    borderTone: 'border-[#E6D3AA]/85 dark:border-[#5B6F82]/80',
+      'bg-[#FFF3D9] dark:bg-[#354C35] text-[#B8862D] dark:text-[#E5B84B] border-[#E8C77A]/70 dark:border-[#E5B84B]/35',
+    accentBar: 'from-[#D9A441] via-[#E5B84B] to-[#87976A]',
+    borderTone: 'border-[#E6D3AA]/85 dark:border-[#495C44]',
     backdropLayer:
-      'rounded-[30px_16px_32px_14px] sm:rounded-[44px_20px_48px_16px] translate-x-1.5 sm:translate-x-2 translate-y-2 bg-gradient-to-bl from-[#D9A441]/20 to-[#87976A]/14 dark:from-[#E8C77A]/12 dark:to-[#87976A]/10',
-    staggerOffset: '',
+      'rounded-[28px_14px_28px_14px] sm:rounded-[38px_16px_38px_16px] translate-x-1.5 sm:translate-x-2 translate-y-1.5 bg-gradient-to-bl from-[#D9A441]/22 to-[#87976A]/16 dark:from-[#E5B84B]/12 dark:to-[#354C35]/24',
   },
 ];
 
@@ -287,64 +308,98 @@ function SolarValueCard({
 
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{
-        duration: prefersReduced ? 0 : 0.6,
+        duration: prefersReduced ? 0 : 0.56,
         delay: prefersReduced ? 0 : idx * 0.08,
         ease: VIYA_EASE,
       }}
       whileHover={prefersReduced ? undefined : { y: -5 }}
-      className={`group relative h-full ${meta.colClass} ${meta.staggerOffset}`}
+      className="group relative flex w-full md:w-[calc((100%-1.75rem)/2)] lg:w-[calc((100%-3.5rem)/3)]"
     >
-      {/* Subtle offset organic silhouette layer */}
+      {/* Layered architectural silhouette offset behind the frame */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 ${meta.backdropLayer} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:translate-y-3`}
+        className={`pointer-events-none absolute inset-0 ${meta.backdropLayer} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2.5 group-hover:translate-y-2.5`}
       />
 
       <article
-        className={`relative flex h-full flex-col justify-between overflow-hidden border ${meta.borderTone} ${meta.shellShape} ${meta.surfaceBg} p-6 sm:p-8 shadow-[0_14px_38px_-18px_rgba(143,100,29,0.22)] dark:shadow-[0_18px_40px_-18px_rgba(12,24,38,0.55)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-16px_rgba(184,134,45,0.28)] dark:group-hover:shadow-[0_24px_50px_-16px_rgba(232,199,122,0.16)]`}
+        className={`relative flex w-full flex-col justify-between overflow-hidden border ${meta.borderTone} ${meta.shellShape} ${meta.surfaceBg} p-4 sm:p-5 lg:p-6 shadow-[0_14px_38px_-18px_rgba(143,100,29,0.2)] dark:shadow-[0_18px_40px_-18px_rgba(10,16,12,0.6)] transition-[border-color,box-shadow] duration-500 group-hover:border-[#D9A441] dark:group-hover:border-[#E5B84B]/70 group-hover:shadow-[0_22px_48px_-16px_rgba(184,134,45,0.28)] dark:group-hover:shadow-[0_24px_50px_-16px_rgba(229,184,75,0.18)]`}
       >
-        {/* Soft sunlit hover aura */}
+        {/* Subtle sunlit radial glow */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 ${meta.glowBg} opacity-65 transition-opacity duration-500 group-hover:opacity-100`}
+          className={`pointer-events-none absolute inset-0 ${meta.glowBg} opacity-55 transition-opacity duration-500 group-hover:opacity-100`}
         />
 
         <div className="relative z-10">
-          <div className="flex items-center justify-between gap-3">
-            <div
-              className={`relative flex h-12 w-12 items-center justify-center border ${meta.iconShape} ${meta.iconBg} shadow-xs transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:rotate-3`}
+          {/* Layered asymmetric organic image container */}
+          <div className={`relative aspect-[3/2] w-full overflow-hidden border border-[#E6D3AA]/80 dark:border-[#4D6148] bg-[#25271F] shadow-sm ${meta.mediaShape}`}>
+            <motion.div
+              initial={prefersReduced ? { scale: 1, opacity: 1 } : { scale: 1.07, opacity: 0.75 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: prefersReduced ? 0 : 0.72,
+                delay: prefersReduced ? 0 : idx * 0.08 + 0.08,
+                ease: VIYA_EASE,
+              }}
+              className="h-full w-full will-change-transform"
             >
-              <IconComp className="h-5 w-5" aria-hidden="true" />
-            </div>
-
-            <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold tracking-widest uppercase text-[#9A6E21] dark:text-[#F3D18B]">
-              <span>0{idx + 1}</span>
-              <span className="opacity-50">·</span>
-              <span>{meta.tag}</span>
+              <SafeImage
+                src={meta.imageSrc}
+                alt={meta.imageAlt}
+                loading="eager"
+                className={`h-full w-full object-cover ${meta.imagePosition} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105`}
+              />
+            </motion.div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#25271F]/55 via-transparent to-transparent"
+            />
+            <span className="pointer-events-none absolute right-3 bottom-2.5 rounded-full border border-[#FFF8E8]/35 bg-[#25271F]/65 backdrop-blur-sm px-2.5 py-0.5 font-mono-tech text-[10px] font-bold tracking-widest uppercase text-[#F7F3E8]">
+              0{idx + 1} · {meta.tag}
             </span>
           </div>
 
-          <h3 className="mt-6 font-display text-xl sm:text-[1.4rem] font-extrabold tracking-tight viya-heading transition-colors duration-300 group-hover:text-[var(--viya-primary)]">
-            {title}
-          </h3>
+          <motion.div
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{
+              duration: prefersReduced ? 0 : 0.5,
+              delay: prefersReduced ? 0 : idx * 0.08 + 0.14,
+              ease: VIYA_EASE,
+            }}
+            className="mt-4"
+          >
+            <div className="flex items-center gap-3">
+              <div
+                className={`relative flex h-10 w-10 shrink-0 items-center justify-center border ${meta.iconShape} ${meta.iconBg} shadow-xs transition-transform duration-300 group-hover:scale-105`}
+              >
+                <IconComp className="h-4.5 w-4.5" aria-hidden="true" />
+              </div>
+              <h3 className="font-display text-xl sm:text-[1.32rem] font-extrabold tracking-tight viya-heading transition-colors duration-300 group-hover:text-[var(--viya-primary)]">
+                {title}
+              </h3>
+            </div>
 
-          <p className="mt-3 text-sm sm:text-[15px] leading-[1.75] viya-body">
-            {description}
-          </p>
+            <p className="mt-3 text-sm sm:text-[15px] leading-[1.7] viya-body">
+              {description}
+            </p>
+          </motion.div>
         </div>
 
-        <div className="relative z-10 mt-7 flex items-center gap-2.5">
+        <div className="relative z-10 mt-5 flex items-center gap-2.5">
           <div
             aria-hidden="true"
             className={`h-[3px] w-12 rounded-full bg-gradient-to-r ${meta.accentBar} transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-28`}
           />
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-[#D9A441]/55 dark:bg-[#E8C77A]/55 transition-transform duration-500 group-hover:scale-125"
+            className="h-1.5 w-1.5 rounded-full bg-[#D9A441]/60 dark:bg-[#E5B84B]/65 transition-transform duration-500 group-hover:scale-125"
           />
         </div>
       </article>
@@ -352,27 +407,95 @@ function SolarValueCard({
   );
 }
 
+function SolarAboutImageReveal({ prefersReduced }: { prefersReduced: boolean }) {
+  const aboutFrameRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(aboutFrameRef, { once: true, amount: 0.1 });
+
+  return (
+    <div ref={aboutFrameRef} className="relative w-full">
+      <motion.div
+        whileHover={prefersReduced ? undefined : { y: -4 }}
+        transition={{ duration: 0.35, ease: VIYA_EASE }}
+        className="group relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#E9DFC9] dark:border-[#637487] bg-[#242A23] shadow-xl"
+      >
+        <motion.div
+          initial={
+            prefersReduced
+              ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
+              : { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.25 }
+          }
+          animate={
+            prefersReduced || isInView
+              ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
+              : { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.25 }
+          }
+          transition={{ duration: prefersReduced ? 0 : 0.85, ease: VIYA_EASE }}
+          className="h-full w-full will-change-[clip-path,opacity]"
+        >
+          <motion.div
+            initial={prefersReduced ? { scale: 1 } : { scale: 1.05 }}
+            animate={prefersReduced || isInView ? { scale: 1 } : { scale: 1.05 }}
+            transition={{ duration: prefersReduced ? 0 : 0.95, ease: VIYA_EASE }}
+            className="h-full w-full will-change-transform"
+          >
+            <SafeImage
+              src="/assets/solar/solar-about-panels.webp"
+              srcSet="/assets/solar/solar-about-panels-sm.webp 680w, /assets/solar/solar-about-panels.webp 1280w"
+              sizes="(max-width: 1023px) 92vw, 42vw"
+              alt="Viya Solar Photovoltaic Panels"
+              loading="eager"
+              className="h-full w-full object-cover object-[50%_58%] transition-transform duration-700 group-hover:scale-105"
+            />
+          </motion.div>
+        </motion.div>
+
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#242A23]/80 via-[#242A23]/12 to-transparent" />
+        <div className="absolute inset-x-3.5 bottom-3.5 rounded-xl border border-[#FFF3D9]/25 bg-[#242A23]/82 backdrop-blur-md px-3.5 py-2 flex items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#DDB64D]/20 border border-[#DDB64D]/45 text-[#F3D18B] shrink-0">
+              <Sparkles className="h-3.5 w-3.5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-[#F8F5EB] truncate">
+                Solar + Storage Innovation
+              </p>
+              <p className="text-[11px] text-[#DDD8C9] truncate">
+                Research · Education · Clean Power Advocacy
+              </p>
+            </div>
+          </div>
+          <span className="font-mono-tech text-[11px] font-semibold text-[#F3D18B] shrink-0 whitespace-nowrap">
+            25+ Yr Output
+          </span>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 function SolarProjectImageReveal({
   to,
   src,
   alt,
+  objectPosition = 'object-center',
   delay = 0,
   prefersReduced,
 }: {
   to: string;
   src: string;
   alt: string;
+  objectPosition?: string;
   delay?: number;
   prefersReduced: boolean;
 }) {
   const frameRef = useRef<HTMLAnchorElement>(null);
-  const isInView = useInView(frameRef, { once: true, amount: 0.12 });
+  const isInView = useInView(frameRef, { once: true, amount: 0.1 });
 
   return (
     <Link
       ref={frameRef}
       to={to}
-      className="relative aspect-[16/10] w-full overflow-hidden block rounded-xl bg-[var(--viya-bg-section)] border border-[#E9DFC9] dark:border-[#637487] shadow-lg"
+      className="relative aspect-square w-full max-w-[260px] sm:w-[216px] md:w-[236px] xl:w-[230px] 2xl:w-[250px] shrink-0 overflow-hidden block rounded-2xl bg-[var(--viya-bg-section)] border border-[#E9DFC9] dark:border-[#637487] shadow-md"
     >
       {prefersReduced ? (
         <div className="h-full w-full">
@@ -380,16 +503,16 @@ function SolarProjectImageReveal({
             src={src}
             alt={alt}
             loading="eager"
-            className="h-full w-full object-cover object-center"
+            className={`h-full w-full object-cover ${objectPosition}`}
           />
         </div>
       ) : (
         <motion.div
-          initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0, y: 14 }}
+          initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0, y: 12 }}
           animate={
             isInView
               ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, y: 0 }
-              : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0, y: 14 }
+              : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0, y: 12 }
           }
           transition={{ duration: 0.72, delay, ease: VIYA_EASE }}
           className="h-full w-full will-change-[clip-path,transform,opacity]"
@@ -398,7 +521,7 @@ function SolarProjectImageReveal({
             src={src}
             alt={alt}
             loading="eager"
-            className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+            className={`h-full w-full object-cover ${objectPosition} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]`}
           />
         </motion.div>
       )}
@@ -408,6 +531,7 @@ function SolarProjectImageReveal({
 
 export function SolarHome() {
   const prefersReduced = !!useReducedMotion();
+  const { isNight } = useTheme();
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -482,7 +606,11 @@ export function SolarHome() {
                     sizes="100vw"
                     alt={slide.alt}
                     priority={idx === 0}
-                    className="h-full w-full object-cover object-center brightness-[1.06] dark:brightness-[0.92]"
+                    className={`h-full w-full object-cover object-center ${
+                      isNight
+                        ? 'brightness-[0.92]'
+                        : 'brightness-[1.03] contrast-[1.09] saturate-[1.16]'
+                    }`}
                   />
                   {/* Golden Sunrise Illumination & Panel Reflection Sweep (Zero Blur) */}
                   {!prefersReduced && active && (
@@ -554,14 +682,33 @@ export function SolarHome() {
             </svg>
           )}
 
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/96 via-[#FFFAF0]/85 to-[#FFF3D9]/35 dark:from-[#263B50]/94 dark:via-[#304B62]/80 dark:to-[#263B50]/42"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#FFF9EE]/88 via-transparent to-[#FFF9EE]/25 dark:from-[#263B50]/88 dark:via-transparent dark:to-[#263B50]/35"
-          />
+          {isNight ? (
+            <>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-[#263B50]/94 via-[#304B62]/80 to-[#263B50]/42"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#263B50]/88 via-transparent to-[#263B50]/35"
+              />
+            </>
+          ) : (
+            <>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,252,244,0.95)_0%,rgba(255,249,238,0.89)_48%,rgba(255,245,222,0.68)_72%,rgba(255,243,217,0.22)_90%,transparent_100%)] lg:bg-[linear-gradient(90deg,rgba(255,252,244,0.94)_0%,rgba(255,249,238,0.85)_36%,rgba(255,245,222,0.52)_54%,rgba(255,243,217,0.12)_74%,transparent_88%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FFF9EE]/62 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFF9EE]/72 via-[#FFF9EE]/20 to-transparent"
+              />
+            </>
+          )}
         </div>
 
         <div className="relative z-10 viya-container py-8 sm:py-16 lg:py-24 w-full">
@@ -628,17 +775,17 @@ export function SolarHome() {
         <AmbientDivisionField variant="solar" />
 
         <div className="relative z-10 viya-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <DirectionalReveal direction="left" className="lg:col-span-6 flex flex-col justify-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <DirectionalReveal direction="left" delay={0.14} className="lg:col-span-7 flex flex-col justify-center">
               <div className="inline-flex self-start items-center gap-2 rounded-full border viya-border bg-[var(--viya-bg-section)] px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase viya-primary-text">
                 <Sun className="h-4 w-4 text-[#D9A441] dark:text-[#E8C77A] shrink-0" />
                 <span>Clean Energy Economy · Est. 2021</span>
               </div>
-              <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.12] tracking-tight viya-heading">
+              <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold leading-[1.12] tracking-tight viya-heading">
                 {SOLAR_HOME_DATA.aboutHeading}
               </h2>
               <EnergyDividerLine className="mt-3 w-20 bg-gradient-to-r from-[#E8C77A] via-[#D9A441] to-[#87976A]" />
-              <p className="mt-5 text-base sm:text-[17px] leading-[1.75] viya-body">
+              <p className="mt-5 text-base sm:text-[17.5px] lg:text-[18px] leading-[1.78] viya-body">
                 {SOLAR_HOME_DATA.aboutBody}
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -652,43 +799,9 @@ export function SolarHome() {
               </div>
             </DirectionalReveal>
 
-            <DirectionalReveal direction="right" className="lg:col-span-6">
-              <div className="relative mx-auto max-w-xl lg:max-w-none">
-                <motion.div
-                  whileHover={prefersReduced ? undefined : { y: -4 }}
-                  transition={{ duration: 0.35, ease: VIYA_EASE }}
-                  className="group relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#E9DFC9] dark:border-[#637487] shadow-xl"
-                >
-                  <SafeImage
-                    src="/assets/solar/solar-about-panels.webp"
-                    srcSet="/assets/solar/solar-about-panels-sm.webp 680w, /assets/solar/solar-about-panels.webp 1280w"
-                    sizes="(max-width: 1023px) 95vw, 48vw"
-                    alt="Viya Solar Photovoltaic Panels"
-                    loading="eager"
-                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#263B50]/82 via-[#263B50]/15 to-transparent" />
-                  <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-[#FFF3D9]/25 bg-[#263B50]/78 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8C77A]/20 border border-[#E8C77A]/40 text-[#F3D18B] shrink-0">
-                        <Sparkles className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#FFF8E8] truncate">
-                          Solar + Storage Innovation
-                        </p>
-                        <p className="text-[11px] text-[#E1D9C8] truncate">
-                          Research · Education · Clean Power Advocacy
-                        </p>
-                      </div>
-                    </div>
-                    <span className="font-mono-tech text-[11px] font-semibold text-[#F3D18B] shrink-0">
-                      25+ Yr Output
-                    </span>
-                  </div>
-                </motion.div>
-              </div>
-            </DirectionalReveal>
+            <div className="lg:col-span-5 w-full max-w-[540px] mx-auto lg:max-w-none">
+              <SolarAboutImageReveal prefersReduced={prefersReduced} />
+            </div>
           </div>
 
           <div className="mt-14 lg:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
@@ -808,7 +921,7 @@ export function SolarHome() {
             />
           </ClipReveal>
 
-          <div className="mt-12 lg:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-7 lg:gap-8 items-stretch">
+          <div className="mt-12 lg:mt-14 flex flex-wrap justify-center gap-7 items-stretch">
             {SOLAR_HOME_DATA.values.map((val, idx) => (
               <SolarValueCard
                 key={val.title}
@@ -838,40 +951,47 @@ export function SolarHome() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 lg:gap-10">
             {SOLAR_PROJECTS.map((project, idx) => (
               <article
                 key={project.id}
-                className="flex flex-col justify-between h-full group pb-6 border-b border-[#E9DFC9] dark:border-[#637487]"
+                className="group flex flex-col sm:flex-row sm:items-center gap-6 lg:gap-7 h-full pb-7 border-b border-[#E9DFC9] dark:border-[#637487]"
               >
-                <div>
-                  <SolarProjectImageReveal
-                    to={`/solar/projects/${project.slug}`}
-                    src={project.cardImage}
-                    alt={project.title}
-                    delay={idx * 0.12}
-                    prefersReduced={prefersReduced}
-                  />
-                  <h3 className="mt-6 text-2xl font-bold viya-heading">
+                <SolarProjectImageReveal
+                  to={`/solar/projects/${project.slug}`}
+                  src={project.cardImage}
+                  alt={project.title}
+                  objectPosition={
+                    project.id === 'indian-residential-solar-rooftop'
+                      ? 'object-[50%_42%]'
+                      : 'object-[52%_55%]'
+                  }
+                  delay={idx * 0.12}
+                  prefersReduced={prefersReduced}
+                />
+                <div className="flex flex-1 flex-col justify-between min-w-0">
+                  <div>
+                    <h3 className="font-display text-xl sm:text-[1.35rem] font-extrabold leading-snug viya-heading">
+                      <Link
+                        to={`/solar/projects/${project.slug}`}
+                        className="hover:text-[var(--viya-primary)] transition-colors"
+                      >
+                        {project.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2.5 text-[15px] sm:text-[15.5px] leading-[1.68] viya-body">
+                      {project.cardExcerpt}
+                    </p>
+                  </div>
+                  <div className="mt-5">
                     <Link
                       to={`/solar/projects/${project.slug}`}
-                      className="hover:text-[var(--viya-primary)] transition-colors"
+                      className="group/cta viya-solar-link gap-2 text-sm font-bold text-[#8F641D] hover:text-[#B8862D] dark:text-[#E8C77A] dark:hover:text-[#F3D18B] whitespace-nowrap"
                     >
-                      {project.title}
+                      <span>Read Full Project Details</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1.5" />
                     </Link>
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed viya-body">
-                    {project.cardExcerpt}
-                  </p>
-                </div>
-                <div className="mt-6">
-                  <Link
-                    to={`/solar/projects/${project.slug}`}
-                    className="group/cta viya-solar-link gap-2 text-sm font-bold text-[#8F641D] hover:text-[#B8862D] dark:text-[#E8C77A] dark:hover:text-[#F3D18B] whitespace-nowrap"
-                  >
-                    <span>Read Full Project Details</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1.5" />
-                  </Link>
+                  </div>
                 </div>
               </article>
             ))}

@@ -1,7 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, FileText, ShieldCheck } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  FileText,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
 import { SafeImage } from '../../components/SafeImage';
 import { ClipReveal, DirectionalReveal, TiltSurface } from '../../components/MotionPrimitives';
 import { EV_ABOUT_DATA, EV_PRODUCTS, EvProduct, EvProductSpecRow } from '../../data/evData';
@@ -41,17 +52,17 @@ function SpecGroupRows({
 }) {
   return (
     <>
-      <tr className="border-y border-[#CFE2F3] dark:border-[#32567A] bg-gradient-to-r from-[#EAF4FD] via-[#F1F8FE] to-[#EAF4FD] dark:from-[#162E47] dark:via-[#1B3755] dark:to-[#162E47]">
+      <tr className="border-y border-[#CBE0F3] dark:border-[#2C5378] bg-gradient-to-r from-[#EAF6FF] via-[#F3FAFF] to-[#EAF6FF] dark:from-[#122D48] dark:via-[#173B5E] dark:to-[#122D48]">
         <td colSpan={colCount + 1} className="relative py-3 px-4 sm:px-6">
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#00B557] to-[#3199D5]"
+            className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#16A58A] to-[#1677C8] dark:from-[#16A58A] dark:to-[#36BCEB]"
           />
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-6 min-w-[26px] items-center justify-center rounded-md bg-[#176EAD]/12 dark:bg-[#55B5F2]/18 px-1.5 font-mono-tech text-[11px] font-extrabold text-[#176EAD] dark:text-[#66C0F4]">
+            <span className="inline-flex h-6 min-w-[26px] items-center justify-center rounded-md bg-[#1677C8]/12 dark:bg-[#36BCEB]/18 px-1.5 font-mono-tech text-[11px] font-extrabold text-[#1677C8] dark:text-[#36BCEB]">
               {String(groupNumber).padStart(2, '0')}
             </span>
-            <span className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-[#153A59] dark:text-[#F2F7FC]">
+            <span className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-[#17324D] dark:text-white">
               {group.category}
             </span>
           </div>
@@ -60,11 +71,11 @@ function SpecGroupRows({
       {group.rows.map((row, idx) => (
         <tr
           key={`${group.category}-${row.parameter}-${idx}`}
-          className={`group/row border-b border-[#E7F1FA] dark:border-[#2C4E70] transition-colors duration-150 hover:bg-[#EAF4FD]/75 dark:hover:bg-[#254668]/80 ${
-            idx % 2 === 1 ? 'bg-[#F8FBFF] dark:bg-[#1A344F]/75' : 'bg-white dark:bg-[#1E3A57]'
+          className={`group/row border-b border-[#D7E9F7] dark:border-[#294D70] transition-colors duration-150 hover:bg-[#DDF5FF]/65 dark:hover:bg-[#1E4870]/85 ${
+            idx % 2 === 1 ? 'bg-[#F3FAFF] dark:bg-[#143350]' : 'bg-white dark:bg-[#102A43]'
           }`}
         >
-          <td className="py-3.5 px-4 sm:px-6 font-semibold text-[#153A59] dark:text-[#EAF3FC] align-top transition-colors group-hover/row:text-[#176EAD] dark:group-hover/row:text-[#7AC7F8]">
+          <td className="py-3.5 px-4 sm:px-6 font-semibold text-[#17324D] dark:text-white align-top transition-colors group-hover/row:text-[#1677C8] dark:group-hover/row:text-[#36BCEB]">
             {row.parameter}
           </td>
           {row.values.map((val, vIdx) => {
@@ -72,10 +83,10 @@ function SpecGroupRows({
             return (
               <td
                 key={vIdx}
-                className="py-3.5 px-4 sm:px-6 border-l border-[#E7F1FA] dark:border-[#2C4E70] font-mono-tech text-xs sm:text-[13.5px] leading-relaxed text-[#35526B] dark:text-[#D9E7F5] align-top"
+                className="py-3.5 px-4 sm:px-6 border-l border-[#E0EFFA] dark:border-[#26486B] font-mono-tech text-xs sm:text-[13.5px] leading-relaxed text-[#2F4B66] dark:text-[#D5E2EC] align-top"
               >
                 {isBadge ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#00B557]/30 bg-[#00B557]/10 dark:bg-[#00B557]/16 px-2.5 py-0.5 text-xs font-bold text-[#008A43] dark:text-[#4ADE80]">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#16A58A]/35 bg-[#E6F8F4] dark:bg-[#16A58A]/18 px-2.5 py-0.5 text-xs font-bold text-[#0F7B66] dark:text-[#4ADE80]">
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                     <span>{val}</span>
                   </span>
@@ -306,24 +317,24 @@ function EvProductDetailView({ product }: { product: EvProduct }) {
             })}
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-[#CBE0F3] dark:border-[#395F85] bg-white dark:bg-[#1E3A57] shadow-[0_22px_54px_-18px_rgba(21,58,89,0.16)] dark:shadow-[0_26px_60px_-18px_rgba(4,12,24,0.68)]">
+          <div className="overflow-hidden rounded-2xl border border-[#CBE0F3] dark:border-[#2C5378] bg-white dark:bg-[#102A43] shadow-[0_20px_50px_-18px_rgba(22,119,200,0.16)] dark:shadow-[0_26px_60px_-18px_rgba(4,12,24,0.7)]">
             <div className="overflow-x-auto">
               <table
                 className={`w-full text-left border-collapse ${
-                  product.specColumns.length > 2 ? 'min-w-[820px]' : 'min-w-[580px]'
+                  product.specColumns.length > 2 ? 'min-w-[760px]' : 'min-w-[520px]'
                 }`}
               >
                 <thead>
-                  <tr className="bg-gradient-to-r from-[#12304E] via-[#175080] to-[#176EAD] dark:from-[#0E243B] dark:via-[#153B60] dark:to-[#1C4D7B] text-white">
-                    <th className="py-4 sm:py-5 px-4 sm:px-6 text-xs font-bold uppercase tracking-wider text-sky-100 w-[30%] min-w-[160px] sm:min-w-[210px]">
+                  <tr className="border-b-2 border-[#1677C8]/25 dark:border-[#36BCEB]/30 bg-gradient-to-r from-[#EAF6FF] via-[#DFF2FF] to-[#E6F8F4] dark:from-[#0C2136] dark:via-[#153B60] dark:to-[#173B5E] text-[#17324D] dark:text-white">
+                    <th className="py-4 sm:py-5 px-4 sm:px-6 text-xs font-extrabold uppercase tracking-wider text-[#1677C8] dark:text-[#36BCEB] w-[30%] min-w-[160px] sm:min-w-[210px]">
                       Technical Characteristic
                     </th>
                     {product.specColumns.map((col, idx) => (
-                      <th key={col} className="py-4 sm:py-5 px-4 sm:px-6 border-l border-white/15 align-bottom">
-                        <span className="block font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-sky-300/90">
+                      <th key={col} className="py-4 sm:py-5 px-4 sm:px-6 border-l border-[#CBE0F3] dark:border-white/15 align-bottom">
+                        <span className="block font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[#1677C8] dark:text-[#36BCEB]">
                           Variant {String(idx + 1).padStart(2, '0')}
                         </span>
-                        <span className="mt-1 block text-xs sm:text-sm font-extrabold text-white leading-snug">
+                        <span className="mt-1 block text-xs sm:text-sm font-extrabold text-[#17324D] dark:text-white leading-snug">
                           {col}
                         </span>
                       </th>
@@ -346,16 +357,16 @@ function EvProductDetailView({ product }: { product: EvProduct }) {
               </table>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DCEBF8] dark:border-[#2F5275] bg-[#F5FAFF] dark:bg-[#17304A] px-6 py-4 text-xs text-[#587590] dark:text-[#AFC4D9]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D3E7F7] dark:border-[#2C5378] bg-[#F3FAFF] dark:bg-[#13324F] px-4 sm:px-6 py-4 text-xs text-[#3D5B75] dark:text-[#D5E2EC]">
               <div className="flex items-center gap-2 font-medium">
-                <ShieldCheck className="h-4 w-4 text-[#00B557] shrink-0" />
+                <ShieldCheck className="h-4 w-4 text-[#16A58A] shrink-0" />
                 <span>
                   Tested &amp; validated to IEC / ARAI EV safety standards by Viya Electric Private Limited.
                 </span>
               </div>
               <Link
                 to="/ev/contact-us/"
-                className="inline-flex items-center gap-1.5 font-bold text-[#176EAD] dark:text-[#66C0F4] hover:underline whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 font-bold text-[#1677C8] dark:text-[#36BCEB] hover:underline whitespace-nowrap"
               >
                 <span>Request Custom Project Quote</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -399,137 +410,517 @@ function EvProductDetailView({ product }: { product: EvProduct }) {
   );
 }
 
+type ProductCategoryFilter = 'AC' | 'DC' | 'Combo';
+type PowerTierFilter = 'low' | 'mid' | 'high';
+type MountingFilter = 'wall' | 'floor';
+type AttributeFilter = 'type2' | 'ccs2' | 'arai';
+type SortOption = 'default' | 'name-asc' | 'power-asc' | 'power-desc';
+
+const CATEGORY_OPTIONS: { value: ProductCategoryFilter; label: string }[] = [
+  { value: 'AC', label: 'AC Chargers' },
+  { value: 'DC', label: 'DC Chargers' },
+  { value: 'Combo', label: 'Combo Chargers' },
+];
+
+const POWER_TIER_OPTIONS: { value: PowerTierFilter; label: string }[] = [
+  { value: 'low', label: '3.3 – 22 kW (AC)' },
+  { value: 'mid', label: '15 – 30 kW (Compact DC)' },
+  { value: 'high', label: '60 – 240 kW (Fast & Combo)' },
+];
+
+const MOUNTING_OPTIONS: { value: MountingFilter; label: string }[] = [
+  { value: 'wall', label: 'Wall / Pole / Stand' },
+  { value: 'floor', label: 'Floor Mount' },
+];
+
+const ATTRIBUTE_OPTIONS: { value: AttributeFilter; label: string }[] = [
+  { value: 'type2', label: 'Type-2 (IEC 62196)' },
+  { value: 'ccs2', label: 'CCS2 Fast Connector' },
+  { value: 'arai', label: 'ARAI Certified' },
+];
+
+function getMaxPowerKw(product: EvProduct): number {
+  const nums = Array.from(product.powerRange.matchAll(/(\d+(?:\.\d+)?)\s*kW/gi)).map((m) =>
+    Number(m[1])
+  );
+  return nums.length ? Math.max(...nums) : 0;
+}
+
+function getMinPowerKw(product: EvProduct): number {
+  const nums = Array.from(product.powerRange.matchAll(/(\d+(?:\.\d+)?)\s*kW/gi)).map((m) =>
+    Number(m[1])
+  );
+  return nums.length ? Math.min(...nums) : 0;
+}
+
+function matchesPowerTier(product: EvProduct, tiers: PowerTierFilter[]): boolean {
+  if (tiers.length === 0) return true;
+  const minKw = getMinPowerKw(product);
+  const maxKw = getMaxPowerKw(product);
+  return tiers.some((tier) => {
+    if (tier === 'low') return minKw <= 22;
+    if (tier === 'mid') return maxKw >= 15 && minKw <= 30 && product.category === 'DC';
+    return maxKw >= 60;
+  });
+}
+
+function matchesMounting(product: EvProduct, mountings: MountingFilter[]): boolean {
+  if (mountings.length === 0) return true;
+  const mountingText = product.specs
+    .filter((r) => r.parameter.toLowerCase().includes('mounting'))
+    .flatMap((r) => r.values)
+    .join(' ')
+    .toLowerCase();
+  return mountings.some((m) =>
+    m === 'wall'
+      ? mountingText.includes('wall') || mountingText.includes('pole') || mountingText.includes('stand')
+      : mountingText.includes('floor')
+  );
+}
+
+function matchesAttributes(product: EvProduct, attrs: AttributeFilter[]): boolean {
+  if (attrs.length === 0) return true;
+  const blob = `${product.fullTitle} ${product.shortDescription} ${product.highlights.join(' ')} ${product.specs
+    .flatMap((s) => s.values)
+    .join(' ')}`.toLowerCase();
+  return attrs.some((attr) => {
+    if (attr === 'type2') return blob.includes('type2') || blob.includes('type-2') || blob.includes('type 2');
+    if (attr === 'ccs2') return blob.includes('ccs2');
+    return blob.includes('arai');
+  });
+}
+
+function FilterCheckboxRow({
+  label,
+  count,
+  checked,
+  onToggle,
+}: {
+  label: string;
+  count?: number;
+  checked: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <label className="group flex items-center justify-between gap-2.5 rounded-lg px-2 py-1.5 cursor-pointer transition-colors hover:bg-[#EAF6FF] dark:hover:bg-[#173B5E]/70">
+      <span className="flex items-center gap-2.5 min-w-0">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={onToggle}
+          className="sr-only"
+        />
+        <span
+          aria-hidden="true"
+          className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-[5px] border transition-colors ${
+            checked
+              ? 'border-[#1677C8] bg-[#1677C8] dark:border-[#36BCEB] dark:bg-[#36BCEB] text-white dark:text-[#0B2239]'
+              : 'border-[#B6D4EE] dark:border-[#3A648C] bg-white dark:bg-[#0D2338] group-hover:border-[#1677C8] dark:group-hover:border-[#36BCEB]'
+          }`}
+        >
+          {checked && <Check className="h-3 w-3 stroke-[3]" />}
+        </span>
+        <span
+          className={`text-xs sm:text-[13px] truncate transition-colors ${
+            checked
+              ? 'font-bold text-[#17324D] dark:text-white'
+              : 'font-medium text-[#35526B] dark:text-[#D5E2EC] group-hover:text-[#17324D] dark:group-hover:text-white'
+          }`}
+        >
+          {label}
+        </span>
+      </span>
+      {typeof count === 'number' && (
+        <span className="font-mono-tech text-[11px] font-semibold text-[#5C7A94] dark:text-[#8FB0CC] shrink-0">
+          {count}
+        </span>
+      )}
+    </label>
+  );
+}
+
 export function EvProducts() {
   const { slug } = useParams<{ slug?: string }>();
-  const [filter, setFilter] = useState<'All' | 'AC' | 'DC' | 'Combo'>('All');
+  const [selectedCategories, setSelectedCategories] = useState<ProductCategoryFilter[]>([]);
+  const [selectedPowerTiers, setSelectedPowerTiers] = useState<PowerTierFilter[]>([]);
+  const [selectedMountings, setSelectedMountings] = useState<MountingFilter[]>([]);
+  const [selectedAttributes, setSelectedAttributes] = useState<AttributeFilter[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<SortOption>('default');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   if (slug) {
     const matched = EV_PRODUCTS.find((p) => p.slug === slug);
     if (matched) return <EvProductDetailView product={matched} />;
   }
 
-  const filtered = filter === 'All' ? EV_PRODUCTS : EV_PRODUCTS.filter((p) => p.category === filter);
+  const toggleItem = <T extends string>(
+    value: T,
+    setter: React.Dispatch<React.SetStateAction<T[]>>
+  ) => {
+    setter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
+  };
+
+  const clearAllFilters = () => {
+    setSelectedCategories([]);
+    setSelectedPowerTiers([]);
+    setSelectedMountings([]);
+    setSelectedAttributes([]);
+    setSearchQuery('');
+    setSortBy('default');
+  };
+
+  const activeFilterCount =
+    selectedCategories.length +
+    selectedPowerTiers.length +
+    selectedMountings.length +
+    selectedAttributes.length +
+    (searchQuery.trim() ? 1 : 0);
+
+  const filtered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const list = EV_PRODUCTS.filter((product) => {
+      if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) {
+        return false;
+      }
+      if (!matchesPowerTier(product, selectedPowerTiers)) return false;
+      if (!matchesMounting(product, selectedMountings)) return false;
+      if (!matchesAttributes(product, selectedAttributes)) return false;
+      if (q) {
+        const hay = `${product.fullTitle} ${product.name} ${product.category} ${product.powerRange} ${product.shortDescription} ${product.highlights.join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === 'name-asc') {
+      return [...list].sort((a, b) => a.fullTitle.localeCompare(b.fullTitle));
+    }
+    if (sortBy === 'power-asc') {
+      return [...list].sort((a, b) => getMaxPowerKw(a) - getMaxPowerKw(b));
+    }
+    if (sortBy === 'power-desc') {
+      return [...list].sort((a, b) => getMaxPowerKw(b) - getMaxPowerKw(a));
+    }
+    return list;
+  }, [selectedCategories, selectedPowerTiers, selectedMountings, selectedAttributes, searchQuery, sortBy]);
+
+  const activeChips: { key: string; label: string; onRemove: () => void }[] = [
+    ...selectedCategories.map((c) => ({
+      key: `cat-${c}`,
+      label: `${c} Chargers`,
+      onRemove: () => toggleItem(c, setSelectedCategories),
+    })),
+    ...selectedPowerTiers.map((p) => ({
+      key: `pow-${p}`,
+      label: POWER_TIER_OPTIONS.find((o) => o.value === p)?.label ?? p,
+      onRemove: () => toggleItem(p, setSelectedPowerTiers),
+    })),
+    ...selectedMountings.map((m) => ({
+      key: `mnt-${m}`,
+      label: MOUNTING_OPTIONS.find((o) => o.value === m)?.label ?? m,
+      onRemove: () => toggleItem(m, setSelectedMountings),
+    })),
+    ...selectedAttributes.map((a) => ({
+      key: `att-${a}`,
+      label: ATTRIBUTE_OPTIONS.find((o) => o.value === a)?.label ?? a,
+      onRemove: () => toggleItem(a, setSelectedAttributes),
+    })),
+  ];
 
   return (
     <div className="viya-surface pt-[76px] sm:pt-[84px]">
-      <section className="relative overflow-hidden bg-[#12263C] py-16 lg:py-24">
+      <section className="relative overflow-hidden border-b border-[#CBE0F3] dark:border-[#2C4E70] bg-gradient-to-br from-[#FFFFFF] via-[#F3FAFF] to-[#EAF6FF] dark:bg-none dark:bg-[#102A43] py-16 lg:py-24 transition-colors duration-300">
         <SafeImage
           src="/assets/ev/ev-hero-banner.webp"
           srcSet="/assets/ev/ev-hero-banner-sm.webp 720w, /assets/ev/ev-hero-banner.webp 1440w"
           sizes="100vw"
           alt="Viya EV Charging Products Banner"
           priority
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          className="absolute inset-0 h-full w-full object-cover opacity-20 dark:opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1E31]/92 via-[#122942]/80 to-[#0D1E31]/60" />
+        <div className="dark:hidden absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/95 via-[#F3FAFF]/88 to-[#DDF5FF]/58" />
+        <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-[#0D1E31]/92 via-[#122942]/80 to-[#0D1E31]/60" />
         <div className="relative z-10 viya-container">
-          <p className="text-sm font-semibold text-sky-300">Viya EV Solutions · Certified Hardware</p>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold text-white">Products</h1>
-          <p className="mt-4 max-w-2xl text-base text-slate-200/90 leading-relaxed">
+          <p className="text-sm font-semibold text-[#1677C8] dark:text-[#36BCEB]">
+            Viya EV Solutions · Certified Hardware
+          </p>
+          <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold text-[#17324D] dark:text-white">
+            Products
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-[#35526B] dark:text-[#D5E2EC] leading-relaxed">
             {EV_ABOUT_DATA.introParagraphs[0]}
           </p>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 viya-surface overflow-x-clip">
+      <section className="py-12 lg:py-20 bg-gradient-to-b from-[#FFFFFF] via-[#F3FAFF]/65 to-[#EAF6FF]/60 dark:bg-none dark:viya-surface overflow-x-clip">
         <div className="viya-container">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#CBE0F3] dark:border-[#2C5378]">
             <ClipReveal>
-              <h2 className="text-3xl font-extrabold viya-heading">Our Product Portfolio</h2>
-              <p className="mt-2 text-sm sm:text-base viya-body">
+              <h2 className="text-3xl font-extrabold text-[#17324D] dark:text-white">
+                Our Product Portfolio
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#35526B] dark:text-[#D5E2EC]">
                 Six certified Viya EV chargers with full IEC / ARAI technical datasheets.
               </p>
             </ClipReveal>
 
-            <div
-              role="group"
-              aria-label="Filter EV products by charger type"
-              className="inline-flex flex-wrap items-center gap-1 rounded-xl p-1 bg-[var(--viya-bg-section)] border viya-border self-start sm:self-auto max-w-full"
-            >
-              {(['All', 'AC', 'DC', 'Combo'] as const).map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setFilter(cat)}
-                  className={`rounded-lg px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                    filter === cat
-                      ? 'bg-[var(--viya-primary)] text-white shadow-xs'
-                      : 'text-[var(--viya-body)] hover:text-[var(--viya-heading)]'
-                  }`}
-                >
-                  {cat === 'All' ? 'All (6)' : `${cat} Chargers`}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="relative flex-1 min-w-[210px] sm:w-64">
+                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5C7A94] dark:text-[#8FB0CC]" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search chargers or power..."
+                  aria-label="Search EV products"
+                  className="w-full min-h-[40px] rounded-xl border border-[#CBE0F3] dark:border-[#2C5378] bg-white dark:bg-[#102A43] pl-9 pr-3 py-2 text-xs sm:text-sm text-[#17324D] dark:text-white placeholder:text-[#6A88A2] dark:placeholder:text-[#8FB0CC] focus:border-[#1677C8] dark:focus:border-[#36BCEB] focus:outline-none"
+                />
+              </div>
+
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                aria-label="Sort EV products"
+                className="min-h-[40px] rounded-xl border border-[#CBE0F3] dark:border-[#2C5378] bg-white dark:bg-[#102A43] px-3 py-2 text-xs sm:text-sm font-semibold text-[#17324D] dark:text-white focus:border-[#1677C8] dark:focus:border-[#36BCEB] focus:outline-none cursor-pointer"
+              >
+                <option value="default">Sort: Featured</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="power-asc">Power: Low to High</option>
+                <option value="power-desc">Power: High to Low</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen((prev) => !prev)}
+                aria-expanded={mobileFiltersOpen}
+                className="lg:hidden inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#1677C8]/35 dark:border-[#36BCEB]/40 bg-[#EAF6FF] dark:bg-[#173B5E] px-3.5 py-2 text-xs font-bold text-[#1677C8] dark:text-[#36BCEB] cursor-pointer"
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+                <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+              </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filtered.map((product, idx) => (
-              <DirectionalReveal key={product.id} direction="up" delay={idx * 0.05} className="h-full">
-                <TiltSurface intensity={4.5} className="h-full">
-                  <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#CBE0F3] dark:border-[#395F85] bg-white dark:bg-[#213E5B] shadow-[0_14px_34px_-16px_rgba(21,58,89,0.14)] dark:shadow-[0_18px_40px_-16px_rgba(6,16,28,0.58)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#3199D5] dark:hover:border-[#55B5F2] hover:shadow-[0_22px_48px_-14px_rgba(23,110,173,0.28)] dark:hover:shadow-[0_24px_50px_-14px_rgba(59,155,224,0.34)]">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-                    />
-                    <Link
-                      to={`/ev/products/${product.slug}`}
-                      className="relative h-60 w-full bg-gradient-to-b from-[#F4F9FE] via-[#FFFFFF] to-[#E6F2FC] dark:from-[#1A3552] dark:via-[#224368] dark:to-[#172F49] p-6 flex items-center justify-center overflow-hidden border-b border-[#DCEBF8] dark:border-[#355A80]"
+          <div className="mt-8 flex flex-col lg:flex-row items-start gap-7 xl:gap-9">
+            <aside
+              aria-label="Filter EV products"
+              className={`${
+                mobileFiltersOpen ? 'block' : 'hidden'
+              } lg:block w-full lg:w-[270px] xl:w-[290px] shrink-0 lg:sticky lg:top-32`}
+            >
+              <div className="rounded-2xl border border-[#CBE0F3] dark:border-[#2C5378] bg-white dark:bg-[#102A43] p-5 shadow-[0_14px_34px_-18px_rgba(22,119,200,0.16)] dark:shadow-[0_18px_40px_-18px_rgba(4,12,24,0.65)]">
+                <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#D7E9F7] dark:border-[#274B6E]">
+                  <div className="flex items-center gap-2">
+                    <SlidersHorizontal className="h-4 w-4 text-[#1677C8] dark:text-[#36BCEB]" />
+                    <h3 className="text-sm font-extrabold text-[#17324D] dark:text-white tracking-tight">
+                      Filter Products
+                    </h3>
+                    {activeFilterCount > 0 && (
+                      <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#1677C8] dark:bg-[#36BCEB] px-1.5 text-[10px] font-bold text-white dark:text-[#0B2239]">
+                        {activeFilterCount}
+                      </span>
+                    )}
+                  </div>
+                  {activeFilterCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={clearAllFilters}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#1677C8] dark:text-[#36BCEB] hover:underline cursor-pointer"
                     >
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute h-36 w-36 rounded-full bg-[#3199D5]/14 dark:bg-[#55B5F2]/18 blur-2xl transition-transform duration-500 group-hover:scale-125"
-                      />
-                      <SafeImage
-                        src={product.detailImage}
-                        alt={product.fullTitle}
-                        className="relative z-10 h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108 drop-shadow-md"
-                      />
-                    </Link>
-                    <div className="p-6 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center gap-2 text-xs viya-muted">
-                          <span className="font-semibold viya-primary-text">
-                            {product.category} Series
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-mono-tech">{product.powerRange}</span>
-                        </div>
-                        <h3 className="mt-2 font-display text-xl font-extrabold viya-heading">
+                      <RotateCcw className="h-3 w-3" />
+                      <span>Clear All</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="mt-4 space-y-5">
+                  <div>
+                    <p className="mb-1.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-[#1677C8] dark:text-[#36BCEB]">
+                      Charger Category
+                    </p>
+                    <div className="space-y-0.5">
+                      {CATEGORY_OPTIONS.map((opt) => (
+                        <FilterCheckboxRow
+                          key={opt.value}
+                          label={opt.label}
+                          count={EV_PRODUCTS.filter((p) => p.category === opt.value).length}
+                          checked={selectedCategories.includes(opt.value)}
+                          onToggle={() => toggleItem(opt.value, setSelectedCategories)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#E1EFFA] dark:border-[#244668]">
+                    <p className="mb-1.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-[#1677C8] dark:text-[#36BCEB]">
+                      Power Rating
+                    </p>
+                    <div className="space-y-0.5">
+                      {POWER_TIER_OPTIONS.map((opt) => (
+                        <FilterCheckboxRow
+                          key={opt.value}
+                          label={opt.label}
+                          checked={selectedPowerTiers.includes(opt.value)}
+                          onToggle={() => toggleItem(opt.value, setSelectedPowerTiers)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#E1EFFA] dark:border-[#244668]">
+                    <p className="mb-1.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-[#1677C8] dark:text-[#36BCEB]">
+                      Mounting Type
+                    </p>
+                    <div className="space-y-0.5">
+                      {MOUNTING_OPTIONS.map((opt) => (
+                        <FilterCheckboxRow
+                          key={opt.value}
+                          label={opt.label}
+                          checked={selectedMountings.includes(opt.value)}
+                          onToggle={() => toggleItem(opt.value, setSelectedMountings)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#E1EFFA] dark:border-[#244668]">
+                    <p className="mb-1.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-[#1677C8] dark:text-[#36BCEB]">
+                      Connector &amp; Standards
+                    </p>
+                    <div className="space-y-0.5">
+                      {ATTRIBUTE_OPTIONS.map((opt) => (
+                        <FilterCheckboxRow
+                          key={opt.value}
+                          label={opt.label}
+                          checked={selectedAttributes.includes(opt.value)}
+                          onToggle={() => toggleItem(opt.value, setSelectedAttributes)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <div className="flex-1 min-w-0 w-full">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs sm:text-sm font-semibold text-[#35526B] dark:text-[#D5E2EC]">
+                  Showing{' '}
+                  <span className="font-mono-tech font-extrabold text-[#17324D] dark:text-white">
+                    {filtered.length}
+                  </span>{' '}
+                  of {EV_PRODUCTS.length} certified EV chargers
+                </p>
+
+                {activeChips.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {activeChips.map((chip) => (
+                      <button
+                        key={chip.key}
+                        type="button"
+                        onClick={chip.onRemove}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#1677C8]/30 dark:border-[#36BCEB]/40 bg-[#EAF6FF] dark:bg-[#173B5E] px-3 py-1 text-xs font-semibold text-[#1677C8] dark:text-[#36BCEB] hover:border-[#1677C8] dark:hover:border-[#36BCEB] cursor-pointer"
+                      >
+                        <span>{chip.label}</span>
+                        <X className="h-3 w-3" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {filtered.length === 0 ? (
+                <div className="rounded-2xl border border-[#CBE0F3] dark:border-[#2C5378] bg-white dark:bg-[#102A43] p-10 text-center">
+                  <p className="text-lg font-bold text-[#17324D] dark:text-white">
+                    No matching EV chargers found
+                  </p>
+                  <p className="mt-2 text-sm text-[#35526B] dark:text-[#D5E2EC]">
+                    Try adjusting or clearing your selected filters to see all available chargers.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={clearAllFilters}
+                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#1677C8] to-[#16A58A] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer hover:brightness-105"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                    <span>Clear All Filters</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {filtered.map((product, idx) => (
+                    <DirectionalReveal key={product.id} direction="up" delay={idx * 0.05} className="h-full">
+                      <TiltSurface intensity={4.5} className="h-full">
+                        <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#CBE0F3] dark:border-[#2C5378] bg-white dark:bg-[#173B5E]/90 shadow-[0_14px_34px_-16px_rgba(22,119,200,0.14)] dark:shadow-[0_18px_40px_-16px_rgba(6,16,28,0.58)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#1677C8] dark:hover:border-[#36BCEB] hover:shadow-[0_22px_48px_-14px_rgba(22,119,200,0.26)] dark:hover:shadow-[0_24px_50px_-14px_rgba(54,188,235,0.3)]">
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#1677C8] via-[#36BCEB] to-[#16A58A] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                          />
                           <Link
                             to={`/ev/products/${product.slug}`}
-                            className="hover:text-[var(--viya-primary)] transition-colors"
+                            className="relative h-56 w-full bg-gradient-to-b from-[#F3FAFF] via-[#FFFFFF] to-[#EAF6FF] dark:from-[#102A43] dark:via-[#173B5E] dark:to-[#122D48] p-5 flex items-center justify-center overflow-hidden border-b border-[#D7E9F7] dark:border-[#2C5378]"
                           >
-                            {product.fullTitle}
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute h-36 w-36 rounded-full bg-[#36BCEB]/16 dark:bg-[#36BCEB]/18 blur-2xl transition-transform duration-500 group-hover:scale-125"
+                            />
+                            <SafeImage
+                              src={product.detailImage}
+                              alt={product.fullTitle}
+                              className="relative z-10 h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108 drop-shadow-md"
+                            />
                           </Link>
-                        </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed viya-body">
-                          {product.shortDescription}
-                        </p>
-                        <ul className="mt-4 space-y-1.5 text-xs viya-muted">
-                          {product.highlights.slice(0, 2).map((hl, hIdx) => (
-                            <li key={hIdx} className="flex items-start gap-2">
-                              <CheckCircle2 className="h-3.5 w-3.5 text-[#00A859] dark:text-[#1FD17A] shrink-0 mt-0.5" />
-                              <span>{hl}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="mt-6 pt-4 border-t border-[#DFECF7] dark:border-[#34567A] flex items-center justify-between">
-                        <span className="text-xs font-medium viya-muted">Available in India</span>
-                        <Link
-                          to={`/ev/products/${product.slug}`}
-                          className="group/cta inline-flex items-center gap-1.5 rounded-lg border border-[#176EAD]/25 dark:border-[#55B5F2]/35 bg-[#EAF3FC]/85 dark:bg-[#1B3552]/90 px-3.5 py-1.5 text-xs font-bold text-[#176EAD] dark:text-[#7AC7F8] transition-all duration-200 hover:border-transparent hover:bg-[#176EAD] dark:hover:bg-[#3B9BE0] hover:text-white"
-                        >
-                          <span>See Details</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/cta:translate-x-0.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                </TiltSurface>
-              </DirectionalReveal>
-            ))}
+                          <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                              <div className="flex items-center gap-2 text-xs text-[#46647E] dark:text-[#AFC6DB]">
+                                <span className="font-semibold text-[#1677C8] dark:text-[#36BCEB]">
+                                  {product.category} Series
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-mono-tech">{product.powerRange}</span>
+                              </div>
+                              <h3 className="mt-2 font-display text-xl font-extrabold text-[#17324D] dark:text-white">
+                                <Link
+                                  to={`/ev/products/${product.slug}`}
+                                  className="hover:text-[#1677C8] dark:hover:text-[#36BCEB] transition-colors"
+                                >
+                                  {product.fullTitle}
+                                </Link>
+                              </h3>
+                              <p className="mt-2.5 text-sm leading-relaxed text-[#35526B] dark:text-[#D5E2EC]">
+                                {product.shortDescription}
+                              </p>
+                              <ul className="mt-4 space-y-1.5 text-xs text-[#44627C] dark:text-[#C5D8E9]">
+                                {product.highlights.slice(0, 2).map((hl, hIdx) => (
+                                  <li key={hIdx} className="flex items-start gap-2">
+                                    <CheckCircle2 className="h-3.5 w-3.5 text-[#16A58A] shrink-0 mt-0.5" />
+                                    <span>{hl}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            <div className="mt-6 pt-4 border-t border-[#E1EFFA] dark:border-[#2C5378] flex items-center justify-between">
+                              <span className="text-xs font-medium text-[#54718B] dark:text-[#AFC6DB]">
+                                Available in India
+                              </span>
+                              <Link
+                                to={`/ev/products/${product.slug}`}
+                                className="group/cta inline-flex items-center gap-1.5 rounded-lg border border-[#1677C8]/25 dark:border-[#36BCEB]/35 bg-[#EAF6FF] dark:bg-[#102A43]/90 px-3.5 py-1.5 text-xs font-bold text-[#1677C8] dark:text-[#36BCEB] transition-all duration-200 hover:border-transparent hover:bg-[#1677C8] dark:hover:bg-[#36BCEB] hover:text-white dark:hover:text-[#0B2239]"
+                              >
+                                <span>See Details</span>
+                                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/cta:translate-x-0.5" />
+                              </Link>
+                            </div>
+                          </div>
+                        </article>
+                      </TiltSurface>
+                    </DirectionalReveal>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>

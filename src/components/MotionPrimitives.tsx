@@ -375,7 +375,7 @@ export function AmbientDivisionField({
       <motion.div
         animate={{ y: ['2%', '-2%', '2%'], opacity: [0.28, 0.45, 0.28] }}
         transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-[#E8C77A]/18 dark:bg-[#E8C77A]/12 blur-[100px]"
+        className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-[#7DD3FC]/26 dark:bg-[#E8C77A]/12 blur-[100px]"
       />
     </div>
   );

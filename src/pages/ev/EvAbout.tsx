@@ -13,6 +13,7 @@ import {
 } from 'framer-motion';
 import { ArrowRight, Award, Eye, Plug, Target, Zap } from 'lucide-react';
 import { SafeImage } from '../../components/SafeImage';
+import { useTheme } from '../../context/ThemeContext';
 import {
   ClipReveal,
   DirectionalReveal,
@@ -165,6 +166,7 @@ export function EvAbout() {
   const visionMediaRef = useRef<HTMLDivElement>(null);
   const visionZoomCleanupRef = useRef<ReturnType<typeof animate> | null>(null);
   const reducedMotion = !!useReducedMotion();
+  const { isNight } = useTheme();
 
   useEffect(() => {
     return () => {
@@ -190,19 +192,27 @@ export function EvAbout() {
 
   return (
     <div className="viya-surface pt-[76px] sm:pt-[84px]">
-      <section className="relative overflow-hidden bg-[#12263C] py-20 lg:py-24">
+      <section
+        className={`relative overflow-hidden border-b py-20 lg:py-24 transition-colors duration-300 ${
+          isNight
+            ? 'border-[#2C4E70] bg-[#12263C]'
+            : 'border-[#CBE0F3] bg-gradient-to-br from-[#FFFFFF] via-[#F3FAFF] to-[#EAF6FF]'
+        }`}
+      >
         <motion.div
           aria-hidden="true"
-          initial={reducedMotion ? false : { scale: 1.09, opacity: 0.18 }}
-          animate={{ scale: 1.02, opacity: 0.38 }}
-          transition={{ duration: reducedMotion ? 0 : 1.35, ease: VIYA_EASE }}
+          initial={reducedMotion ? false : { scale: 1.07, opacity: isNight ? 0.18 : 0.7 }}
+          animate={{ scale: 1.02, opacity: isNight ? 0.38 : 1 }}
+          transition={{ duration: reducedMotion ? 0 : 1.1, ease: VIYA_EASE }}
           className="pointer-events-none absolute inset-0 will-change-transform"
         >
           <SafeImage
             src="/assets/viya/viya-office-ahmedabad.webp"
             alt="Viya Electric Corporate Office Ahmedabad"
             priority
-            className="h-full w-full object-cover"
+            className={`h-full w-full object-cover object-center ${
+              isNight ? '' : 'brightness-[1.03] contrast-[1.07] saturate-[1.1]'
+            }`}
           />
         </motion.div>
         {!reducedMotion && (
@@ -214,9 +224,9 @@ export function EvAbout() {
           >
             <defs>
               <linearGradient id="evAboutHeroBeam" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#176EAD" stopOpacity="0" />
-                <stop offset="50%" stopColor="#00A859" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#3BA3E8" stopOpacity="0" />
+                <stop offset="0%" stopColor="#1677C8" stopOpacity="0" />
+                <stop offset="50%" stopColor="#16A58A" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#36BCEB" stopOpacity="0" />
               </linearGradient>
             </defs>
             <motion.path
@@ -232,13 +242,23 @@ export function EvAbout() {
             />
           </svg>
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1E31]/92 via-[#122942]/82 to-[#0D1E31]/62" />
+        {isNight ? (
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0D1E31]/92 via-[#122942]/82 to-[#0D1E31]/62" />
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.95)_0%,rgba(243,250,255,0.88)_44%,rgba(234,246,255,0.58)_68%,rgba(221,245,255,0.18)_90%,rgba(221,245,255,0.06)_100%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.94)_0%,rgba(243,250,255,0.84)_34%,rgba(234,246,255,0.40)_54%,rgba(221,245,255,0.06)_74%,transparent_90%)]" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#FFFFFF]/65 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#EAF6FF]/65 to-transparent" />
+          </>
+        )}
         <div className="relative z-10 viya-container">
           <motion.p
             initial={reducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: VIYA_EASE }}
-            className="text-sm font-semibold text-sky-300"
+            className={`text-sm font-semibold ${
+              isNight ? 'text-sky-300' : 'text-[#1677C8]'
+            }`}
           >
             About Viya EV Solutions
           </motion.p>
@@ -246,7 +266,9 @@ export function EvAbout() {
             initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.06, ease: VIYA_EASE }}
-            className="mt-2.5 text-3xl sm:text-5xl font-extrabold text-white max-w-3xl leading-[1.12] tracking-tight"
+            className={`mt-2.5 text-3xl sm:text-5xl font-extrabold max-w-2xl lg:max-w-3xl leading-[1.12] tracking-tight ${
+              isNight ? 'text-white' : 'text-[#17324D]'
+            }`}
           >
             {EV_ABOUT_DATA.heading}
           </motion.h1>
@@ -255,7 +277,9 @@ export function EvAbout() {
             initial={reducedMotion ? false : { scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.7, delay: 0.14, ease: VIYA_EASE }}
-            className="mt-5 h-[3px] w-20 origin-left rounded-full bg-gradient-to-r from-[#3199D5] to-[#7DD3FC]"
+            className={`mt-5 h-[3px] w-20 origin-left rounded-full bg-gradient-to-r ${
+              isNight ? 'from-[#3199D5] to-[#7DD3FC]' : 'from-[#1677C8] via-[#36BCEB] to-[#16A58A]'
+            }`}
           />
         </div>
       </section>
@@ -338,7 +362,11 @@ export function EvAbout() {
       <section
         ref={capRef}
         aria-labelledby="ev-capabilities-heading"
-        className="relative w-full overflow-hidden border-y border-[#2A537A]/50 py-20 lg:py-28"
+        className={`relative w-full overflow-hidden border-y py-20 lg:py-28 transition-colors duration-300 ${
+          isNight
+            ? 'border-[#2A537A]/50 bg-[#0C1D30]'
+            : 'border-[#CBE0F3] bg-[#EAF6FF]'
+        }`}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <motion.div
@@ -350,10 +378,16 @@ export function EvAbout() {
               srcSet="/assets/ev/ev-about-manufacturing-bg-sm.webp 720w, /assets/ev/ev-about-manufacturing-bg.webp 1280w"
               sizes="100vw"
               alt="Viya Electric EV Facility and Corporate Lounge"
-              className="h-full w-full object-cover object-center"
+              className={`h-full w-full object-cover object-center ${
+                isNight ? '' : 'brightness-[1.14] contrast-[1.04] saturate-[1.06]'
+              }`}
             />
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#133558]/72 via-[#175082]/52 to-[#0E2640]/80 dark:from-[#0C1D30]/84 dark:via-[#152D47]/72 dark:to-[#0A1829]/88" />
+          {isNight ? (
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0C1D30]/84 via-[#152D47]/72 to-[#0A1829]/88" />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/68 via-[#F3FAFF]/58 to-[#EAF6FF]/72" />
+          )}
         </div>
 
         <div className="relative z-10 viya-container">
@@ -363,7 +397,7 @@ export function EvAbout() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.5, ease: VIYA_EASE }}
-              className="text-sm font-semibold text-sky-300"
+              className={`text-sm font-semibold ${isNight ? 'text-sky-300' : 'text-[#0F5FA8]'}`}
             >
               Core EV Offerings
             </motion.p>
@@ -373,7 +407,9 @@ export function EvAbout() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.65, delay: 0.06, ease: VIYA_EASE }}
-              className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white"
+              className={`mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight ${
+                isNight ? 'text-white' : 'text-[#0F2C48] [text-shadow:0_1px_14px_rgba(255,255,255,0.85)]'
+              }`}
             >
               EV Charger Manufacturing &amp; Services
             </motion.h2>
@@ -383,7 +419,9 @@ export function EvAbout() {
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.7, delay: 0.14, ease: VIYA_EASE }}
-              className="mx-auto mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#3199D5] to-[#7DD3FC]"
+              className={`mx-auto mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r ${
+                isNight ? 'from-[#3199D5] to-[#7DD3FC]' : 'from-[#1677C8] via-[#36BCEB] to-[#16A58A]'
+              }`}
             />
           </div>
 
@@ -395,19 +433,35 @@ export function EvAbout() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: VIYA_EASE }}
-                className="group flex items-start gap-5 pb-8 border-b border-white/20"
+                className={`group flex items-start gap-5 pb-8 border-b ${
+                  isNight ? 'border-white/20' : 'border-[#1677C8]/25'
+                }`}
               >
                 <div className="shrink-0">
                   <CapabilityServiceIcon index={idx} />
                 </div>
                 <div className="min-w-0">
-                  <span className="font-mono-tech text-xs font-bold text-sky-300">
+                  <span
+                    className={`font-mono-tech text-xs font-bold ${
+                      isNight ? 'text-sky-300' : 'text-[#0F5FA8]'
+                    }`}
+                  >
                     {String(idx + 1).padStart(2, '0')} · CAPABILITY
                   </span>
-                  <h3 className="mt-1.5 text-xl font-extrabold text-white tracking-tight">
+                  <h3
+                    className={`mt-1.5 text-xl font-extrabold tracking-tight ${
+                      isNight ? 'text-white' : 'text-[#0F2C48] [text-shadow:0_1px_10px_rgba(255,255,255,0.85)]'
+                    }`}
+                  >
                     {service.title}
                   </h3>
-                  <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-sky-100/90">
+                  <p
+                    className={`mt-2.5 text-sm sm:text-base leading-relaxed ${
+                      isNight
+                        ? 'text-sky-100/90'
+                        : 'font-medium text-[#17324D] [text-shadow:0_1px_12px_rgba(255,255,255,0.92)]'
+                    }`}
+                  >
                     {service.description}
                   </p>
                 </div>

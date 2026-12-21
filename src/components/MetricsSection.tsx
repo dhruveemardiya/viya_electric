@@ -68,21 +68,21 @@ export function NumbersSection({
       ? 'bg-[#FFF3D9]/70 dark:bg-[#304B62] border-y border-[#E9DFC9] dark:border-[#637487]'
       : variant === 'ev'
         ? 'bg-gradient-to-r from-[#F4FAFF] via-[#ECF8F3] to-[#E6F4FE] dark:from-[#1B344D] dark:via-[#22415E] dark:to-[#1B344D] border-y border-[#C7E3DE] dark:border-[#4A6D8C]'
-        : 'bg-[#F4F9F9] dark:bg-[#24405D] border-y border-[#D8E6E4] dark:border-[#4D6C8A]';
+        : 'bg-gradient-to-r from-[#EAF7FF] via-[#F3FAFF] to-[#DDF5FF]/80 dark:bg-none dark:bg-[#24405D] border-y border-[#CBE7FA] dark:border-[#4D6C8A]';
 
   const dividerClasses =
     variant === 'solar'
       ? 'divide-[#E9DFC9] dark:divide-[#637487]'
       : variant === 'ev'
         ? 'divide-[#C7E3DE] dark:divide-[#4A6D8C]'
-        : 'divide-[#D8E6E4] dark:divide-[#4D6C8A]';
+        : 'divide-[#CBE7FA] dark:divide-[#4D6C8A]';
 
   const cellBorderClasses =
     variant === 'solar'
       ? 'border-[#E9DFC9] dark:border-[#637487]'
       : variant === 'ev'
         ? 'border-[#C7E3DE] dark:border-[#4A6D8C]'
-        : 'border-[#D8E6E4] dark:border-[#4D6C8A]';
+        : 'border-[#CBE7FA] dark:border-[#4D6C8A]';
 
   const numberColorClasses =
     variant === 'solar'
