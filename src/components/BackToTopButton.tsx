@@ -8,9 +8,9 @@ const SCROLL_THRESHOLD_PX = 280;
 
 const SECTION_STYLES: Record<DivisionType, string> = {
   portal:
-    'bg-gradient-to-br from-[#176EAD] to-[#3199D5] text-white border-[#7DD3FC]/45 shadow-[0_10px_26px_-8px_rgba(23,110,173,0.55)] hover:shadow-[0_14px_30px_-6px_rgba(49,153,213,0.65)] focus-visible:ring-[#55B5F2]',
+    'bg-gradient-to-br from-[#1B314B] via-[#0D69AD] to-[#7A9B43] text-white border-[#9BC155]/45 shadow-[0_10px_26px_-8px_rgba(27,49,75,0.45)] hover:shadow-[0_14px_30px_-6px_rgba(13,105,173,0.55)] focus-visible:ring-[#7A9B43]',
   ev:
-    'bg-gradient-to-br from-[#0F5793] to-[#00A859] text-white border-[#4ADE80]/45 shadow-[0_10px_26px_-8px_rgba(0,168,89,0.5)] hover:shadow-[0_14px_30px_-6px_rgba(0,168,89,0.65)] focus-visible:ring-[#4ADE80]',
+    'bg-gradient-to-br from-[#04783B] via-[#00A651] to-[#76C822] text-white border-[#86EFAC]/55 shadow-[0_10px_26px_-8px_rgba(0,166,81,0.48)] hover:shadow-[0_14px_30px_-6px_rgba(0,166,81,0.65)] focus-visible:ring-[#76C822]',
   solar:
     'bg-gradient-to-br from-[#FFF8E8] via-[#F3D18B] to-[#D9A441] dark:from-[#E8C77A] dark:to-[#C68E28] text-[#292A26] border-[#D9A441]/60 dark:border-[#FFF3D9]/45 shadow-[0_10px_26px_-8px_rgba(184,134,45,0.45)] hover:shadow-[0_14px_30px_-6px_rgba(217,164,65,0.6)] focus-visible:ring-[#D9A441]',
 };

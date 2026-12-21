@@ -302,10 +302,10 @@ export function EnergyDividerLine({
   const prefersReduced = useReducedMotion();
   const gradient =
     variant === 'ev'
-      ? 'from-transparent via-[#176EAD]/55 via-[#00A859]/60 to-transparent'
+      ? 'from-transparent via-[#00A651]/60 via-[#76C822]/65 to-transparent'
       : variant === 'solar'
         ? 'from-transparent via-[#D9A441]/55 via-[#E8C77A]/70 to-transparent'
-        : 'from-transparent via-[#176EAD]/45 via-[#00A859]/45 via-[#E8C77A]/55 to-transparent';
+        : 'from-transparent via-[#7A9B43]/55 via-[#0D69AD]/50 to-transparent';
 
   if (prefersReduced) {
     return <div className={`h-px w-full bg-gradient-to-r ${gradient} ${className}`} />;
@@ -337,12 +337,12 @@ export function AmbientDivisionField({
         <motion.div
           animate={{ x: ['-4%', '4%', '-4%'], opacity: [0.35, 0.55, 0.35] }}
           transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#176EAD]/12 dark:bg-[#3BA3E8]/14 blur-[110px]"
+          className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#76C822]/14 blur-[110px]"
         />
         <motion.div
           animate={{ x: ['4%', '-4%', '4%'], opacity: [0.3, 0.52, 0.3] }}
           transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#00A859]/12 dark:bg-[#1FD17A]/14 blur-[110px]"
+          className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#0D9488]/14 blur-[110px]"
         />
       </div>
     );
@@ -370,12 +370,12 @@ export function AmbientDivisionField({
       <motion.div
         animate={{ y: ['-2%', '2%', '-2%'], opacity: [0.3, 0.48, 0.3] }}
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[#176EAD]/10 dark:bg-[#3BA3E8]/14 blur-[100px]"
+        className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[#7A9B43]/12 blur-[100px]"
       />
       <motion.div
         animate={{ y: ['2%', '-2%', '2%'], opacity: [0.28, 0.45, 0.28] }}
         transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-[#7DD3FC]/26 dark:bg-[#E8C77A]/12 blur-[100px]"
+        className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-[#0D69AD]/12 blur-[100px]"
       />
     </div>
   );

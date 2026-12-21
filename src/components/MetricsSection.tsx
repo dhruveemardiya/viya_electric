@@ -67,43 +67,43 @@ export function NumbersSection({
     variant === 'solar'
       ? 'bg-[#FFF3D9]/70 dark:bg-[#304B62] border-y border-[#E9DFC9] dark:border-[#637487]'
       : variant === 'ev'
-        ? 'bg-gradient-to-r from-[#F4FAFF] via-[#ECF8F3] to-[#E6F4FE] dark:from-[#1B344D] dark:via-[#22415E] dark:to-[#1B344D] border-y border-[#C7E3DE] dark:border-[#4A6D8C]'
-        : 'bg-gradient-to-r from-[#EAF7FF] via-[#F3FAFF] to-[#DDF5FF]/80 dark:bg-none dark:bg-[#24405D] border-y border-[#CBE7FA] dark:border-[#4D6C8A]';
+        ? 'bg-gradient-to-r from-[#F4FBF6] via-[#EBF8EF] to-[#E2F5E8] border-y border-[#BFE5CC]'
+        : 'bg-gradient-to-r from-[#EEF6FB] via-[#F4F9F0] to-[#EAF5FA] border-y border-[#C5DECF]';
 
   const dividerClasses =
     variant === 'solar'
       ? 'divide-[#E9DFC9] dark:divide-[#637487]'
       : variant === 'ev'
-        ? 'divide-[#C7E3DE] dark:divide-[#4A6D8C]'
-        : 'divide-[#CBE7FA] dark:divide-[#4D6C8A]';
+        ? 'divide-[#BFE5CC]'
+        : 'divide-[#C5DECF]';
 
   const cellBorderClasses =
     variant === 'solar'
       ? 'border-[#E9DFC9] dark:border-[#637487]'
       : variant === 'ev'
-        ? 'border-[#C7E3DE] dark:border-[#4A6D8C]'
-        : 'border-[#CBE7FA] dark:border-[#4D6C8A]';
+        ? 'border-[#BFE5CC]'
+        : 'border-[#C5DECF]';
 
   const numberColorClasses =
     variant === 'solar'
       ? 'text-[#34352F] dark:text-[#FFF8E8]'
       : variant === 'ev'
-        ? 'text-[#0F375C] dark:text-[#F4FAFF]'
-        : 'text-[#0F375C] dark:text-[#F7FAFC]';
+        ? 'text-[#0B3B24]'
+        : 'text-[#182D46]';
 
   const labelColorClasses =
     variant === 'solar'
       ? 'text-[#777365] dark:text-[#E1D9C8]'
       : variant === 'ev'
-        ? 'text-[#334B5E] dark:text-[#ADC2D6]'
-        : 'text-[#5F7382] dark:text-[#B2C4D6]';
+        ? 'text-[#214633]'
+        : 'text-[#2E465F]';
 
   const eyebrowColorClasses =
     variant === 'solar'
       ? 'text-[#B8862D] dark:text-[#E8C77A]'
       : variant === 'ev'
-        ? 'text-[#00A859] dark:text-[#1FD17A]'
-        : 'text-[#176EAD] dark:text-[#4BB2F0]';
+        ? 'text-[#00A651]'
+        : 'text-[#617E32]';
 
   return (
     <section

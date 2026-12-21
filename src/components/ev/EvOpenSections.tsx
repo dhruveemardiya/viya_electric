@@ -6,10 +6,10 @@ import { COMPANY_INFO } from '../../data/siteData';
 import { VIYA_EASE } from '../MotionPrimitives';
 
 const METRIC_RING_PALETTES = [
-  { start: '#176EAD', end: '#3199D5' },
-  { start: '#00A859', end: '#4ADE80' },
-  { start: '#0EA5E9', end: '#38BDF8' },
-  { start: '#0F5793', end: '#00A859' },
+  { start: '#04783B', end: '#00A651' },
+  { start: '#00A651', end: '#76C822' },
+  { start: '#0D9488', end: '#14B8A6' },
+  { start: '#65B827', end: '#009B4D' },
 ];
 
 const RING_SIZE = 152;
@@ -76,15 +76,15 @@ export function EvOpenMetricsStrip({ idPrefix = 'ev-open' }: { idPrefix?: string
   return (
     <div ref={ref} className="w-full">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#00A859] dark:text-[#1FD17A]">
+        <p className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#00A651]">
           Network Footprint
         </p>
-        <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#153A59] dark:text-[#F2F7FC]">
+        <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B3B24]">
           Diving into the Numbers
         </h2>
         <div
           aria-hidden="true"
-          className="mx-auto mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859]"
+          className="mx-auto mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822]"
         />
       </div>
 
@@ -120,7 +120,7 @@ export function EvOpenMetricsStrip({ idPrefix = 'ev-open' }: { idPrefix?: string
                     cy={RING_CENTER}
                     r={RING_RADIUS}
                     fill="none"
-                    className="stroke-[#D5E7F6] dark:stroke-[#2D4F72]"
+                    className="stroke-[#D3EEDB]"
                     strokeWidth="6"
                   />
                   <motion.circle
@@ -143,7 +143,7 @@ export function EvOpenMetricsStrip({ idPrefix = 'ev-open' }: { idPrefix?: string
                   />
                 </svg>
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <span className="text-2xl sm:text-[1.85rem] font-extrabold tracking-tight text-[#12304D] dark:text-[#F2F7FC]">
+                  <span className="text-2xl sm:text-[1.85rem] font-extrabold tracking-tight text-[#0B3B24]">
                     <OpenAnimatedCounter
                       value={stat.value}
                       active={inView}
@@ -154,8 +154,8 @@ export function EvOpenMetricsStrip({ idPrefix = 'ev-open' }: { idPrefix?: string
                 </div>
               </div>
 
-              <div className="mt-4 h-[2px] w-10 rounded-full bg-gradient-to-r from-[#176EAD] to-[#00A859] opacity-55 transition-all duration-300 group-hover:w-16 group-hover:opacity-100" />
-              <p className="mt-3 text-sm sm:text-base font-semibold text-[#1E3B58] dark:text-[#DCEAF7]">
+              <div className="mt-4 h-[2px] w-10 rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822] opacity-65 transition-all duration-300 group-hover:w-16 group-hover:opacity-100" />
+              <p className="mt-3 text-sm sm:text-base font-semibold text-[#184830]">
                 {stat.label}
               </p>
             </motion.div>
@@ -235,21 +235,21 @@ export function EvOpenEnquiryForm({
     : `mailto:${COMPANY_INFO.email}`;
 
   const underlineFieldClass =
-    'w-full border-0 border-b-2 border-[#C7E3DE] dark:border-[#4A6D8C] bg-transparent px-1 py-3 text-sm sm:text-base viya-heading placeholder:text-[var(--viya-muted)] transition-colors duration-200 focus:border-[#00A859] dark:focus:border-[#1FD17A] focus:outline-none';
+    'w-full border-0 border-b-2 border-[#BCE3C8] bg-transparent px-1 py-3 text-sm sm:text-base text-[#0B3B24] placeholder:text-[#557A66] transition-colors duration-200 focus:border-[#00A651] focus:outline-none';
 
   return (
     <div className="w-full">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-4">
-          <p className="text-xs font-semibold tracking-wider uppercase text-[#00A859] dark:text-[#1FD17A]">
+          <p className="text-xs font-semibold tracking-wider uppercase text-[#00A651]">
             Direct EV Enquiry · {COMPANY_INFO.email}
           </p>
-          <h3 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight viya-heading">
+          <h3 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B3B24]">
             {heading}
           </h3>
           <div
             aria-hidden="true"
-            className="mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#0F5793] via-[#176EAD] to-[#00A859]"
+            className="mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822]"
           />
           <p className="mt-4 text-sm sm:text-base leading-relaxed viya-body">{subheading}</p>
           <p className="mt-5 text-xs font-medium viya-muted">{COMPANY_INFO.openHours}</p>
@@ -264,15 +264,15 @@ export function EvOpenEnquiryForm({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3, ease: VIYA_EASE }}
-                className="border-t-2 border-[#00A859] pt-6 space-y-5"
+                className="border-t-2 border-[#00A651] pt-6 space-y-5"
               >
                 <div className="flex items-start gap-3.5">
-                  <CheckCircle2 className="h-6 w-6 text-[#00A859] dark:text-[#1FD17A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-6 w-6 text-[#00A651] shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-lg font-bold viya-heading">
+                    <h4 className="text-lg font-bold text-[#0B3B24]">
                       Enquiry Ready for Viya EV Solutions
                     </h4>
-                    <p className="mt-1 text-sm viya-body leading-relaxed">
+                    <p className="mt-1 text-sm text-[#214633] leading-relaxed">
                       Thank you, <span className="font-semibold">{submitted.name}</span>. Your
                       enquiry details have been validated and prepared below. Click below to open
                       it directly in your email client addressed to{' '}
@@ -281,7 +281,7 @@ export function EvOpenEnquiryForm({
                     </p>
                   </div>
                 </div>
-                <div className="border-l-2 border-[#3199D5] pl-4 py-1 text-sm space-y-1.5 viya-body">
+                <div className="border-l-2 border-[#00A651] pl-4 py-1 text-sm space-y-1.5 text-[#214633]">
                   <p>
                     <strong className="viya-heading">Email:</strong> {submitted.email}
                   </p>
@@ -449,7 +449,7 @@ export function EvOpenEnquiryForm({
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 rounded-full viya-btn-primary px-7 py-3.5 text-sm font-semibold cursor-pointer whitespace-nowrap shadow-md shadow-[#176EAD]/20"
+                    className="inline-flex items-center justify-center gap-2 rounded-full viya-btn-primary px-7 py-3.5 text-sm font-semibold cursor-pointer whitespace-nowrap shadow-md shadow-[#00A651]/25"
                   >
                     <Send className="h-4 w-4" />
                     <span>Make an Enquiry!</span>

@@ -665,12 +665,16 @@ export function SolarAbout() {
             </h2>
           </ClipReveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:gap-8 md:grid-cols-2">
             {SOLAR_ABOUT_DATA.capabilities.map((cap, idx) => {
               const IconComp = CAPABILITY_ICONS[cap.id] || Settings;
               return (
                 <DirectionalReveal key={cap.id} direction="scale" delay={idx * 0.06} className="h-full">
-                  <article className="group flex h-full flex-col sm:flex-row sm:items-center gap-5 sm:gap-6 pb-8 border-b border-[#E9DFC9] dark:border-[#637487]">
+                  <article className="group relative overflow-hidden flex h-full flex-col sm:flex-row sm:items-center gap-5 sm:gap-6 rounded-2xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/75 dark:from-[#304B62]/90 dark:via-[#2B4358]/90 dark:to-[#263B50]/90 p-5 sm:p-6 shadow-[0_14px_34px_-16px_rgba(184,134,45,0.14)] dark:shadow-[0_18px_40px_-16px_rgba(14,26,38,0.58)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#D9A441] dark:hover:border-[#E8C77A] hover:shadow-[0_22px_46px_-16px_rgba(184,134,45,0.24)]">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A] opacity-75 transition-opacity group-hover:opacity-100"
+                    />
                     <ImageMaskReveal
                       delay={idx * 0.05}
                       className="relative w-full max-w-[280px] sm:w-[196px] lg:w-[214px] aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-[#E6D3AA]/90 dark:border-[#637487] bg-[#F7F0E3] dark:bg-[#304B62] shadow-md"
@@ -688,9 +692,6 @@ export function SolarAbout() {
                         <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2C88C]/80 dark:border-[#637487] bg-[#FFF8E6] dark:bg-[#304B62] text-[#B8862D] dark:text-[#E8C77A] shadow-xs">
                           <IconComp className="h-4 w-4" aria-hidden="true" />
                         </span>
-                        <p className="font-mono-tech text-xs font-semibold viya-primary-text">
-                          {String(idx + 1).padStart(2, '0')}.
-                        </p>
                       </div>
                       <h3 className="mt-2.5 font-display text-xl font-bold tracking-tight viya-heading">
                         {cap.title}

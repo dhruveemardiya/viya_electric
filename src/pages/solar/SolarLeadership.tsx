@@ -69,7 +69,11 @@ function SolarLeaderEditorialProfile({
   };
 
   return (
-    <article className="group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <article className="group relative overflow-hidden rounded-3xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/80 dark:from-[#304B62]/92 dark:via-[#2B4358]/92 dark:to-[#263B50]/92 p-6 sm:p-9 lg:p-11 shadow-[0_22px_54px_-22px_rgba(184,134,45,0.18)] dark:shadow-[0_24px_58px_-22px_rgba(14,26,38,0.68)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A] opacity-85"
+      />
       {/* Portrait Column */}
       <div
         className={`lg:col-span-5 flex justify-center ${
@@ -77,11 +81,15 @@ function SolarLeaderEditorialProfile({
         }`}
       >
         <div className="relative w-[236px] min-[375px]:w-64 sm:w-72 lg:w-[310px] xl:w-[340px] h-[290px] min-[375px]:h-[310px] sm:h-[340px] lg:h-[370px] xl:h-[400px]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-3 rounded-2xl bg-gradient-to-br from-[#E8C77A]/25 via-transparent to-[#87976A]/20 blur-xl opacity-75 transition-opacity duration-500 group-hover:opacity-100"
+          />
           <button
             type="button"
             onClick={handleImageTrigger}
             aria-label={`Zoom out portrait of ${leader.name}`}
-            className="block h-full w-full overflow-hidden rounded-xl border border-[#E9DFC9] dark:border-[#637487] bg-gradient-to-b from-[#FFF9EE] via-[#FFF3D9] to-[#E9DFC9] dark:from-[#435D70] dark:via-[#3B5569] dark:to-[#263B50] shadow-md cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-[#D9A441] focus-visible:outline-offset-4"
+            className="relative block h-full w-full overflow-hidden rounded-xl border border-[#E9DFC9] dark:border-[#637487] bg-gradient-to-b from-[#FFF9EE] via-[#FFF3D9] to-[#E9DFC9] dark:from-[#435D70] dark:via-[#3B5569] dark:to-[#263B50] shadow-lg cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-[#D9A441] focus-visible:outline-offset-4"
           >
             <motion.div
               ref={mediaRef}
@@ -110,10 +118,10 @@ function SolarLeaderEditorialProfile({
         }`}
       >
         <div className="text-center lg:text-left">
-          <span className="font-mono-tech text-xs font-bold tracking-[0.2em] uppercase text-[#87976A] dark:text-[#A8B89A]">
-            0{index + 1} · Board of Directors
+          <span className="inline-flex items-center rounded-full border border-[#87976A]/30 dark:border-[#A8B89A]/35 bg-[#F4F6EE] dark:bg-[#243B34]/75 px-3 py-1 font-mono-tech text-[11px] font-bold tracking-[0.18em] uppercase text-[#6F8254] dark:text-[#A8B89A]">
+            Board of Directors
           </span>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#34352F] dark:text-[#FFF8E8]">
+          <h2 className="mt-2.5 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#34352F] dark:text-[#FFF8E8]">
             {leader.name}
           </h2>
           <p className="mt-1.5 text-sm sm:text-base font-bold text-[#B8862D] dark:text-[#E8C77A]">
@@ -129,47 +137,47 @@ function SolarLeaderEditorialProfile({
           <div
             role="tablist"
             aria-label={`${leader.name} profile sections`}
-            className="inline-flex items-center gap-5 min-[375px]:gap-7 border-b border-[#E9DFC9] dark:border-[#637487]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E9DFC9] dark:border-[#637487] bg-[#FFF3D9]/75 dark:bg-[#263B50]/80 p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'about'}
               onClick={() => setActiveTab('about')}
-              className={`relative inline-flex min-h-[42px] items-center gap-2 px-1 pb-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'about'
-                  ? 'text-[#B8862D] dark:text-[#E8C77A]'
+                  ? 'text-[#292A26]'
                   : 'text-[#777365] dark:text-[#E1D9C8] hover:text-[#34352F] dark:hover:text-[#FFF8E8]'
               }`}
             >
-              <UserCheck className="h-4 w-4" />
-              <span>More about him</span>
               {activeTab === 'about' && (
                 <motion.span
                   layoutId={`solar-leader-tab-line-${leader.id}`}
-                  className="absolute inset-x-0 -bottom-[1px] h-[2.5px] rounded-full bg-gradient-to-r from-[#D9A441] to-[#87976A]"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E8C77A] via-[#F3D18B] to-[#D9A441] shadow-sm"
                 />
               )}
+              <UserCheck className="relative z-10 h-4 w-4" />
+              <span className="relative z-10">More about him</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'career'}
               onClick={() => setActiveTab('career')}
-              className={`relative inline-flex min-h-[42px] items-center gap-2 px-1 pb-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'career'
-                  ? 'text-[#B8862D] dark:text-[#E8C77A]'
+                  ? 'text-[#292A26]'
                   : 'text-[#777365] dark:text-[#E1D9C8] hover:text-[#34352F] dark:hover:text-[#FFF8E8]'
               }`}
             >
-              <Briefcase className="h-4 w-4" />
-              <span>Career</span>
               {activeTab === 'career' && (
                 <motion.span
                   layoutId={`solar-leader-tab-line-${leader.id}`}
-                  className="absolute inset-x-0 -bottom-[1px] h-[2.5px] rounded-full bg-gradient-to-r from-[#D9A441] to-[#87976A]"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E8C77A] via-[#F3D18B] to-[#D9A441] shadow-sm"
                 />
               )}
+              <Briefcase className="relative z-10 h-4 w-4" />
+              <span className="relative z-10">Career</span>
             </button>
           </div>
         </div>
@@ -206,8 +214,11 @@ function SolarLeaderEditorialProfile({
                         key={mIdx}
                         className="flex items-start gap-3.5 pb-3.5 border-b last:border-b-0 last:pb-0 border-[#E9DFC9] dark:border-[#637487]"
                       >
-                        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF3D9] dark:bg-[#304B62] font-mono-tech text-[11px] font-bold text-[#B8862D] dark:text-[#E8C77A]">
-                          {String(mIdx + 1).padStart(2, '0')}
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF3D9] dark:bg-[#304B62]"
+                        >
+                          <span className="h-2 w-2 rounded-full bg-[#B8862D] dark:bg-[#E8C77A]" />
                         </span>
                         <span>{milestone}</span>
                       </li>
@@ -254,14 +265,14 @@ export function SolarLeadership() {
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/95 via-[#FFFAF0]/86 to-[#FFF3D9]/55 dark:from-[#263B50]/92 dark:via-[#304B62]/82 dark:to-[#263B50]/62" />
         <div className="relative z-10 viya-container">
-          <motion.p
+          <motion.div
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: VIYA_EASE }}
-            className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#B8862D] dark:text-[#E8C77A]"
+            className="inline-flex items-center rounded-full border border-[#D9A441]/35 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3.5 py-1 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#B8862D] dark:text-[#E8C77A] shadow-xs"
           >
             Viya Solar Solutions · Executive Board
-          </motion.p>
+          </motion.div>
           <motion.h1
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -289,21 +300,14 @@ export function SolarLeadership() {
       </section>
 
       <section className="relative overflow-hidden py-16 lg:py-24 viya-surface">
-        <div className="relative z-10 viya-container space-y-16 lg:space-y-24">
+        <div className="relative z-10 viya-container space-y-10 lg:space-y-14">
           {SOLAR_LEADER_PROFILES.map((leader, idx) => (
-            <React.Fragment key={leader.id}>
-              {idx > 0 && (
-                <div
-                  aria-hidden="true"
-                  className="h-px w-full bg-gradient-to-r from-transparent via-[#E9DFC9] dark:via-[#637487] to-transparent"
-                />
-              )}
-              <SolarLeaderEditorialProfile
-                leader={leader}
-                index={idx}
-                reducedMotion={reducedMotion}
-              />
-            </React.Fragment>
+            <SolarLeaderEditorialProfile
+              key={leader.id}
+              leader={leader}
+              index={idx}
+              reducedMotion={reducedMotion}
+            />
           ))}
         </div>
       </section>

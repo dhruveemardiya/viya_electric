@@ -54,7 +54,7 @@ export function SolarContact() {
       id: 'email',
       title: 'Email',
       value: COMPANY_INFO.email,
-      detail: 'Official EV Enquiries & Support',
+      detail: 'Official Solar Enquiries & Support',
       actionLabel: 'Send an Email',
       icon: Mail,
       href: `mailto:${COMPANY_INFO.email}`,
@@ -72,16 +72,16 @@ export function SolarContact() {
     {
       id: 'call',
       title: 'Call Us',
-      value: COMPANY_INFO.evPhone,
-      detail: 'Viya EV Solutions Desk',
+      value: COMPANY_INFO.solarMobilePhone,
+      detail: `Office: ${COMPANY_INFO.solarOfficePhone}`,
       actionLabel: 'Call Now',
       icon: Phone,
-      href: `tel:${COMPANY_INFO.evPhone.replace(/\s+/g, '')}`,
+      href: `tel:${COMPANY_INFO.solarMobilePhone.replace(/\s+/g, '')}`,
     },
     {
       id: 'message',
       title: 'Message Us',
-      value: 'Direct EV Enquiry Form',
+      value: 'Direct Solar Enquiry Form',
       detail: COMPANY_INFO.openHours,
       actionLabel: 'Write a Message',
       icon: MessageCircle,
@@ -164,24 +164,24 @@ export function SolarContact() {
             transition={{ duration: prefersReduced ? 0 : 0.45, ease: VIYA_EASE }}
             className="mx-auto max-w-3xl text-center"
           >
-            <p className="text-sm font-semibold viya-primary-text">
-              Viya EV Solutions · Ahmedabad Headquarters
-            </p>
-            <h1 className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-tight viya-heading">
+            <div className="inline-flex items-center rounded-full border border-[#D9A441]/35 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3.5 py-1 text-xs sm:text-sm font-semibold viya-primary-text shadow-xs">
+              Viya Solar Solutions · Ahmedabad Headquarters
+            </div>
+            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-tight viya-heading">
               Contact Us
             </h1>
             <p className="mt-4 text-base sm:text-lg viya-body leading-relaxed">
-              Reach out to our EV engineering, dealership, and Charge Point Operator advisory team
-              for commercial, residential, or public charging infrastructure across India.
+              Reach out to our Solar EPC, residential rooftop (PM Surya Ghar), and utility
+              ground-mount project advisory team across India.
             </p>
           </motion.div>
 
-          <div className="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
+          <div className="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-5">
             {contactItems.map((card, idx) => {
               const IconComp = card.icon;
               const content = (
-                <div className="group flex h-full w-full flex-col items-center text-center px-2 py-3 transition-transform duration-200 hover:-translate-y-1">
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#D9A441] via-[#E8C77A] to-[#87976A] text-[#292A26] shadow-[0_10px_22px_-8px_rgba(217,164,65,0.45)] transition-transform duration-200 group-hover:scale-108">
+                <div className="group flex h-full w-full flex-col items-center text-center rounded-2xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-[#FFFDF7]/92 dark:bg-[#304B62]/88 px-4 py-6 shadow-[0_14px_34px_-18px_rgba(184,134,45,0.18)] dark:shadow-[0_18px_40px_-18px_rgba(14,26,38,0.62)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#D9A441] dark:hover:border-[#E8C77A] hover:shadow-[0_22px_46px_-16px_rgba(184,134,45,0.26)]">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#D9A441] via-[#E8C77A] to-[#87976A] text-[#292A26] shadow-[0_10px_22px_-8px_rgba(217,164,65,0.45)] transition-transform duration-300 group-hover:scale-108">
                     <IconComp className="h-6 w-6 stroke-[2]" />
                   </div>
                   <h2 className="text-base font-bold viya-heading">{card.title}</h2>
@@ -206,7 +206,7 @@ export function SolarContact() {
                     delay: prefersReduced ? 0 : idx * 0.06,
                     ease: VIYA_EASE,
                   }}
-                  className={`h-full border-b sm:border-b lg:border-b-0 lg:border-r last:border-b-0 last:border-r-0 border-[#E9DFC9]/85 dark:border-[#637487]/80 pb-4 lg:pb-0 lg:pr-4 last:pr-0 ${
+                  className={`h-full ${
                     idx === contactItems.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
                   }`}
                 >
@@ -243,24 +243,25 @@ export function SolarContact() {
         className="py-16 sm:py-20 lg:py-24 viya-surface scroll-mt-24"
       >
         <div className="viya-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-4">
-              <p className="text-xs font-semibold tracking-wider uppercase viya-primary-text">
-                Direct EV Enquiry · {COMPANY_INFO.email}
-              </p>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight viya-heading">
-                Send a Message
-              </h2>
-              <div
-                aria-hidden="true"
-                className="mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A]"
-              />
-              <p className="mt-4 text-sm sm:text-base leading-relaxed viya-body">
-                Connect with Viya EV Solutions for EV chargers, dealerships, or charging station
-                partnerships.
-              </p>
-              <p className="mt-5 text-xs font-medium viya-muted">{COMPANY_INFO.openHours}</p>
-            </div>
+          <div className="rounded-3xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/80 dark:from-[#304B62]/92 dark:via-[#2B4358]/92 dark:to-[#263B50]/92 p-6 sm:p-10 lg:p-12 shadow-[0_24px_60px_-24px_rgba(184,134,45,0.18)] dark:shadow-[0_26px_64px_-22px_rgba(14,26,38,0.68)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              <div className="lg:col-span-4">
+                <p className="text-xs font-semibold tracking-wider uppercase viya-primary-text">
+                  Direct Solar Enquiry · {COMPANY_INFO.email}
+                </p>
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight viya-heading">
+                  Send a Message
+                </h2>
+                <div
+                  aria-hidden="true"
+                  className="mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A]"
+                />
+                <p className="mt-4 text-sm sm:text-base leading-relaxed viya-body">
+                  Connect with Viya Solar Solutions for residential rooftop solar under PM Surya Ghar,
+                  commercial EPC, or utility-scale ground-mount partnerships.
+                </p>
+                <p className="mt-5 text-xs font-medium viya-muted">{COMPANY_INFO.openHours}</p>
+              </div>
 
             <div className="lg:col-span-8">
               <AnimatePresence mode="wait">
@@ -277,7 +278,7 @@ export function SolarContact() {
                       <CheckCircle2 className="h-6 w-6 text-[#B8862D] dark:text-[#E8C77A] shrink-0 mt-0.5" />
                       <div>
                         <h3 className="text-lg font-bold viya-heading">
-                          Enquiry Ready for Viya EV Solutions
+                          Enquiry Ready for Viya Solar Solutions
                         </h3>
                         <p className="mt-1 text-sm viya-body leading-relaxed">
                           Thank you, <span className="font-semibold">{submittedData.name}</span>.
@@ -443,7 +444,7 @@ export function SolarContact() {
                           setMessage(e.target.value);
                           if (errors.message) setErrors((prev) => ({ ...prev, message: '' }));
                         }}
-                        placeholder="Write your enquiry regarding EV chargers, dealership, or charging station partnerships..."
+                        placeholder="Write your enquiry regarding solar rooftop, ground-mount EPC, or partnerships..."
                         className={`${underlineFieldClass} resize-y`}
                       />
                       {errors.message && (
@@ -467,6 +468,7 @@ export function SolarContact() {
                 )}
               </AnimatePresence>
             </div>
+          </div>
           </div>
         </div>
       </section>

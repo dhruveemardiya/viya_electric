@@ -82,7 +82,7 @@ export function EvContact() {
 
   return (
     <div className="viya-surface pt-[76px] sm:pt-[84px] overflow-x-clip">
-      <section className="relative pt-14 sm:pt-16 lg:pt-20 pb-12 sm:pb-14 lg:pb-16 bg-gradient-to-b from-[#E6F4FE] via-[var(--viya-bg)] to-[var(--viya-bg)] dark:from-[#22415E] dark:via-[#1B344D] dark:to-[#1B344D] border-b viya-border">
+      <section className="relative pt-14 sm:pt-16 lg:pt-20 pb-12 sm:pb-14 lg:pb-16 bg-gradient-to-b from-[#E5F6EC] via-[#F4FBF6] to-[#FFFFFF] border-b border-[#BFE5CC]">
         <div className="relative z-10 viya-container">
           <motion.div
             initial={!reducedMotion && { opacity: 0, y: 14 }}
@@ -90,10 +90,10 @@ export function EvContact() {
             transition={{ duration: reducedMotion ? 0 : 0.45, ease: VIYA_EASE }}
             className="mx-auto max-w-3xl text-center"
           >
-            <p className="text-sm font-semibold viya-primary-text">
+            <div className="inline-flex items-center rounded-full border border-[#00A651]/25 bg-white/95 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#04783B] shadow-xs">
               Viya EV Solutions · Ahmedabad Headquarters
-            </p>
-            <h1 className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-tight viya-heading">
+            </div>
+            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-tight viya-heading">
               Contact Us
             </h1>
             <p className="mt-4 text-base sm:text-lg viya-body leading-relaxed">
@@ -102,12 +102,12 @@ export function EvContact() {
             </p>
           </motion.div>
 
-          <div className="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
+          <div className="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-5">
             {contactItems.map((card, idx) => {
               const Icon = card.icon;
               const content = (
-                <div className="group flex h-full w-full flex-col items-center text-center px-2 py-3 transition-transform duration-200 hover:-translate-y-1">
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#0F5793] via-[#176EAD] to-[#00A859] text-white shadow-[0_10px_22px_-8px_rgba(0,168,89,0.45)] transition-transform duration-200 group-hover:scale-108">
+                <div className="group flex h-full w-full flex-col items-center text-center rounded-2xl border border-[#BFE5CC] bg-white/95 px-4 py-6 shadow-[0_14px_34px_-18px_rgba(4,120,59,0.16)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#00A651] hover:shadow-[0_22px_46px_-16px_rgba(0,166,81,0.22)]">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#04783B] via-[#00A651] to-[#76C822] text-white shadow-[0_10px_22px_-8px_rgba(0,166,81,0.45)] transition-transform duration-300 group-hover:scale-108">
                     <Icon className="h-6 w-6 stroke-[2]" />
                   </div>
                   <h2 className="text-base font-bold viya-heading">{card.title}</h2>
@@ -132,7 +132,7 @@ export function EvContact() {
                     delay: reducedMotion ? 0 : idx * 0.06,
                     ease: VIYA_EASE,
                   }}
-                  className={`h-full border-b sm:border-b lg:border-b-0 lg:border-r last:border-b-0 last:border-r-0 border-[#CBE0F3]/80 dark:border-[#34567A]/80 pb-4 lg:pb-0 lg:pr-4 last:pr-0 ${
+                  className={`h-full ${
                     idx === contactItems.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
                   }`}
                 >
@@ -166,14 +166,16 @@ export function EvContact() {
       <section
         id="ev-enquiry-form"
         ref={formSectionRef}
-        className="py-16 sm:py-20 lg:py-24 viya-surface scroll-mt-24"
+        className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#FFFFFF] via-[#F4FBF6] to-[#EBF8EF] scroll-mt-24"
       >
         <div className="viya-container">
-          <EvOpenEnquiryForm
-            heading="Send a Message"
-            subheading="Connect with Viya EV Solutions for EV chargers, dealerships, or charging station partnerships."
-            firstNameInputRef={firstNameRef}
-          />
+          <div className="rounded-3xl border border-[#BFE5CC] bg-gradient-to-br from-white via-[#F7FCF9] to-[#EBF8EF] p-6 sm:p-10 lg:p-12 shadow-[0_24px_60px_-24px_rgba(4,120,59,0.16)]">
+            <EvOpenEnquiryForm
+              heading="Send a Message"
+              subheading="Connect with Viya EV Solutions for EV chargers, dealerships, or charging station partnerships."
+              firstNameInputRef={firstNameRef}
+            />
+          </div>
         </div>
       </section>
     </div>

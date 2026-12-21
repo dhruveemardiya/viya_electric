@@ -360,7 +360,7 @@ function SolarValueCard({
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#25271F]/55 via-transparent to-transparent"
             />
             <span className="pointer-events-none absolute right-3 bottom-2.5 rounded-full border border-[#FFF8E8]/35 bg-[#25271F]/65 backdrop-blur-sm px-2.5 py-0.5 font-mono-tech text-[10px] font-bold tracking-widest uppercase text-[#F7F3E8]">
-              0{idx + 1} · {meta.tag}
+              {meta.tag}
             </span>
           </div>
 
@@ -744,9 +744,6 @@ export function SolarHome() {
                   </button>
                 );
               })}
-              <span className="ml-2 font-mono-tech text-xs font-semibold text-[#8F641D] dark:text-[#F3D18B] tabular-nums">
-                0{slideIdx + 1} / 0{SOLAR_HERO_SLIDES.length}
-              </span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -804,16 +801,16 @@ export function SolarHome() {
             </div>
           </div>
 
-          <div className="mt-14 lg:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          <div className="mt-14 lg:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
             <DirectionalReveal direction="left" className="h-full">
-              <div className="group relative rounded-tl-[32px] sm:rounded-tl-[52px] rounded-br-[32px] sm:rounded-br-[52px] rounded-tr-[16px] sm:rounded-tr-[18px] rounded-bl-[16px] sm:rounded-bl-[18px] bg-gradient-to-br from-[#FFF9EE] via-[#FFFAF0] to-transparent dark:from-[#304B62]/65 dark:via-[#263B50]/40 dark:to-transparent p-6 sm:p-9 h-full flex flex-col justify-between">
+              <div className="group relative rounded-tl-[32px] sm:rounded-tl-[52px] rounded-br-[32px] sm:rounded-br-[52px] rounded-tr-[16px] sm:rounded-tr-[18px] rounded-bl-[16px] sm:rounded-bl-[18px] border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/75 dark:from-[#304B62]/80 dark:via-[#294156]/75 dark:to-[#263B50]/65 p-6 sm:p-9 h-full flex flex-col justify-between shadow-[0_16px_38px_-18px_rgba(184,134,45,0.18)] dark:shadow-[0_18px_42px_-16px_rgba(14,26,38,0.65)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A441] dark:hover:border-[#E8C77A]">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#E8C77A] to-[#D9AD59] text-[#292A26] shadow-md transition-transform duration-300 group-hover:scale-105">
                       <Target className="h-6 w-6" />
                     </div>
                     <span className="font-mono-tech text-xs font-bold tracking-widest uppercase viya-primary-text">
-                      01 · Mission
+                      Mission
                     </span>
                   </div>
                   <h3 className="mt-5 text-2xl font-extrabold tracking-tight viya-heading">
@@ -832,14 +829,14 @@ export function SolarHome() {
             </DirectionalReveal>
 
             <DirectionalReveal direction="right" className="h-full">
-              <div className="group relative rounded-tr-[32px] sm:rounded-tr-[52px] rounded-bl-[32px] sm:rounded-bl-[52px] rounded-tl-[16px] sm:rounded-tl-[18px] rounded-br-[16px] sm:rounded-br-[18px] bg-gradient-to-bl from-[#FFF9EE] via-[#FFFAF0] to-transparent dark:from-[#304B62]/65 dark:via-[#263B50]/40 dark:to-transparent p-6 sm:p-9 h-full flex flex-col justify-between">
+              <div className="group relative rounded-tr-[32px] sm:rounded-tr-[52px] rounded-bl-[32px] sm:rounded-bl-[52px] rounded-tl-[16px] sm:rounded-tl-[18px] rounded-br-[16px] sm:rounded-br-[18px] border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-bl from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/75 dark:from-[#304B62]/80 dark:via-[#294156]/75 dark:to-[#263B50]/65 p-6 sm:p-9 h-full flex flex-col justify-between shadow-[0_16px_38px_-18px_rgba(184,134,45,0.18)] dark:shadow-[0_18px_42px_-16px_rgba(14,26,38,0.65)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A441] dark:hover:border-[#E8C77A]">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#D9A441] to-[#E8C77A] text-[#292A26] shadow-md transition-transform duration-300 group-hover:scale-105">
                       <Eye className="h-6 w-6" />
                     </div>
                     <span className="font-mono-tech text-xs font-bold tracking-widest uppercase viya-primary-text">
-                      02 · Vision
+                      Vision
                     </span>
                   </div>
                   <h3 className="mt-5 text-2xl font-extrabold tracking-tight viya-heading">
@@ -951,12 +948,16 @@ export function SolarHome() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-7 lg:gap-8">
             {SOLAR_PROJECTS.map((project, idx) => (
               <article
                 key={project.id}
-                className="group flex flex-col sm:flex-row sm:items-center gap-6 lg:gap-7 h-full pb-7 border-b border-[#E9DFC9] dark:border-[#637487]"
+                className="group relative overflow-hidden flex flex-col sm:flex-row sm:items-center gap-6 lg:gap-7 h-full rounded-2xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/75 dark:from-[#304B62]/90 dark:via-[#2B4358]/90 dark:to-[#263B50]/90 p-5 sm:p-6 shadow-[0_16px_38px_-18px_rgba(184,134,45,0.16)] dark:shadow-[0_18px_42px_-16px_rgba(14,26,38,0.6)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#D9A441] dark:hover:border-[#E8C77A] hover:shadow-[0_24px_48px_-16px_rgba(184,134,45,0.24)]"
               >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A] opacity-75 transition-opacity group-hover:opacity-100"
+                />
                 <SolarProjectImageReveal
                   to={`/solar/projects/${project.slug}`}
                   src={project.cardImage}
@@ -1038,13 +1039,13 @@ export function SolarHome() {
                   >
                     <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                       <span
-                        className={`font-mono-tech inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-all duration-200 ${
+                        className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${
                           isOpen
                             ? 'bg-gradient-to-br from-[#E8C77A] to-[#D9AD59] text-[#292A26] shadow-sm'
                             : 'bg-[var(--viya-bg-section)] viya-primary-text border viya-border group-hover:border-[#D9A441] group-hover:scale-105'
                         }`}
                       >
-                        {String(idx + 1).padStart(2, '0')}
+                        <Sun className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <span className="text-base sm:text-lg font-bold viya-heading leading-snug transition-colors duration-200 group-hover:text-[#8F641D] dark:group-hover:text-[#F3D18B]">
                         {faq.question}
@@ -1094,7 +1095,9 @@ export function SolarHome() {
               Connect with Viya Solar Solutions
             </h2>
           </ClipReveal>
-          <InquiryForm division="solar" hideContactInfo />
+          <div className="rounded-3xl border border-[#E9DFC9] dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/80 dark:from-[#304B62]/88 dark:to-[#263B50]/88 p-2 sm:p-4 shadow-[0_24px_60px_-24px_rgba(184,134,45,0.18)] dark:shadow-[0_26px_64px_-22px_rgba(14,26,38,0.68)]">
+            <InquiryForm division="solar" hideContactInfo />
+          </div>
         </div>
       </section>
     </div>

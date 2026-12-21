@@ -63,7 +63,7 @@ function SolarProjectDetail({ project }: { project: SolarProject }) {
             <Link
               to="/solar/projects/"
               state={{ restoreScroll: true }}
-              className="group/back viya-solar-link min-h-[40px] gap-2 text-sm font-semibold text-[#8F641D] hover:text-[#B8862D] dark:text-[#E8C77A] dark:hover:text-[#FFF8E8] whitespace-nowrap"
+              className="group/back inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#D9A441]/40 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/80 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#8F641D] hover:text-[#B8862D] dark:text-[#E8C77A] dark:hover:text-[#FFF8E8] shadow-xs whitespace-nowrap transition-colors"
             >
               <ArrowLeft className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/back:-translate-x-1" />
               <span>Back to All Solar Projects</span>
@@ -105,11 +105,12 @@ function SolarProjectDetail({ project }: { project: SolarProject }) {
           <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
             {project.sections.map((section, idx) => (
               <DirectionalReveal key={section.heading} direction="scale" delay={idx * 0.06}>
-                <div className="viya-card rounded-xl p-7 h-full">
-                  <p className="font-mono-tech text-xs font-semibold viya-primary-text">
-                    {String(idx + 1).padStart(2, '0')}.
-                  </p>
-                  <h3 className="mt-2 text-xl font-bold viya-heading">{section.heading}</h3>
+                <div className="relative overflow-hidden viya-card rounded-2xl p-7 h-full transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A441] dark:hover:border-[#E8C77A]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A]"
+                  />
+                  <h3 className="text-xl font-bold viya-heading">{section.heading}</h3>
                   <p className="mt-3 text-sm sm:text-base leading-relaxed viya-body">
                     {section.body}
                   </p>
@@ -119,7 +120,7 @@ function SolarProjectDetail({ project }: { project: SolarProject }) {
           </div>
 
           {otherProjects.length > 0 && (
-            <div className="mt-14 pt-10 border-t viya-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="mt-14 rounded-2xl border border-[#E9DFC9] dark:border-[#637487] bg-gradient-to-r from-[#FFFDF7] via-[#FFF8E8] to-[#FFF3D9] dark:from-[#304B62]/90 dark:to-[#263B50]/90 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
               <div>
                 <p className="text-xs font-semibold viya-muted">Next Project</p>
                 <h3 className="text-xl font-bold viya-heading">{otherProjects[0].title}</h3>
@@ -215,10 +216,10 @@ export function SolarProjects() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: VIYA_EASE }}
           >
-            <p className="text-sm font-semibold text-[#B8862D] dark:text-[#E8C77A]">
+            <div className="inline-flex items-center rounded-full border border-[#D9A441]/35 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/80 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#B8862D] dark:text-[#E8C77A] backdrop-blur-md shadow-xs">
               Viya Solar Solutions · Portfolio
-            </p>
-            <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold text-[#34352F] dark:text-[#FFF8E8]">
+            </div>
+            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold text-[#34352F] dark:text-[#FFF8E8]">
               Our Projects
             </h1>
             <p className="mt-4 max-w-2xl text-base text-[#34352F]/90 dark:text-[#FFF3D9]/90 leading-relaxed">
@@ -243,7 +244,11 @@ export function SolarProjects() {
                 className="h-full"
               >
                 <TiltSurface intensity={5} className="h-full">
-                  <article className="viya-card rounded-xl overflow-hidden flex flex-col h-full group hover:border-[var(--viya-primary)]">
+                  <article className="viya-card relative rounded-2xl overflow-hidden flex flex-col h-full group hover:border-[#D9A441] dark:hover:border-[#E8C77A]">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A]"
+                    />
                     <Link
                       to={`/solar/projects/${project.slug}`}
                       onClick={handleProjectClick}

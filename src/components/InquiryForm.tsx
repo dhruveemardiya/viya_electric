@@ -51,20 +51,22 @@ export function InquiryForm({
     division === 'solar'
       ? 'from-[#D9A441] via-[#E8C77A] to-[#87976A]'
       : division === 'ev'
-        ? 'from-[#0F5793] via-[#3199D5] to-[#00A859]'
-        : 'from-[#00A859] via-[#176EAD] to-[#E8C77A]';
+        ? 'from-[#04783B] via-[#00A651] to-[#76C822]'
+        : 'from-[#1B314B] via-[#0D69AD] to-[#7A9B43]';
 
   const openSurfaceTint =
     division === 'solar'
       ? 'bg-gradient-to-br from-[#FFF9EE]/75 via-[#FFFAF0]/50 to-transparent dark:from-[#304B62]/55 dark:via-[#263B50]/35 dark:to-transparent'
       : division === 'ev'
-        ? 'bg-gradient-to-br from-[#F4FAFF]/80 via-[#ECF8F3]/55 to-transparent dark:from-[#22415E]/55 dark:via-[#1B344D]/35 dark:to-transparent'
-        : 'bg-gradient-to-br from-[#F4F9F9]/85 via-[#FCFDFD]/60 to-transparent dark:from-[#24405D]/55 dark:via-[#1D354E]/35 dark:to-transparent';
+        ? 'bg-gradient-to-br from-[#F4FBF6] via-[#EBF8EF] to-[#FFFFFF]'
+        : 'bg-gradient-to-br from-[#F6FAF4] via-[#EFF7FC] to-[#FFFFFF]';
 
   const spotlightTint =
     division === 'solar'
       ? 'rgba(232, 199, 122, 0.14)'
-      : 'rgba(49, 153, 213, 0.14)';
+      : division === 'portal'
+        ? 'rgba(122, 155, 67, 0.13)'
+        : 'rgba(0, 166, 81, 0.13)';
 
   const handleCardPointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = cardRef.current;
@@ -137,11 +139,15 @@ export function InquiryForm({
     division === 'solar'
       ? 'focus:border-[#B8862D] dark:focus:border-[#E8C77A] focus:bg-[#FFF9EE]/90 dark:focus:bg-[#354F63]/75'
       : division === 'ev'
-        ? 'focus:border-[#00A859] dark:focus:border-[#1FD17A] focus:bg-[#ECF8F3]/85 dark:focus:bg-[#22415E]/80'
-        : 'focus:border-[#176EAD] dark:focus:border-[#4BB2F0] focus:bg-white/95 dark:focus:bg-[#24405D]/80';
+        ? 'focus:border-[#00A651] focus:bg-white'
+        : 'focus:border-[#7A9B43] focus:bg-white';
 
   const inputBaseClass =
-    'w-full rounded-t-2xl border-0 border-b-2 bg-[var(--viya-bg-secondary)]/60 dark:bg-white/[0.04] px-4 py-3.5 text-sm sm:text-[15px] viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none';
+    division === 'portal'
+      ? 'w-full rounded-t-2xl border-0 border-b-2 bg-[#F5F9F6] px-4 py-3.5 text-sm sm:text-[15px] viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none'
+      : division === 'ev'
+        ? 'w-full rounded-t-2xl border-0 border-b-2 bg-[#ECF8F0] px-4 py-3.5 text-sm sm:text-[15px] viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none'
+        : 'w-full rounded-t-2xl border-0 border-b-2 bg-[var(--viya-bg-secondary)]/60 dark:bg-white/[0.04] px-4 py-3.5 text-sm sm:text-[15px] viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none';
 
   return (
     <div

@@ -35,34 +35,18 @@ interface FooterVisualTheme {
 
 function getFooterVisualTheme(section: DivisionType, isNight: boolean): FooterVisualTheme {
   if (section === 'ev') {
-    if (!isNight) {
-      return {
-        bodyGradient: ['#F2F9FF', '#E6F4FE', '#E4F6F1'],
-        waveBackGradient: ['#BAE6FD', '#99F6E4', '#A7F3D0'],
-        waveMidGradient: ['#D6EFFE', '#C2F2F8', '#C9F2E4'],
-        crestGradient: ['#38BDF8', '#06B6D4', '#22C55E'],
-        waveBackOpacity: 0.58,
-        waveMidOpacity: 0.78,
-        crestOpacity: 0.72,
-        rightCurve1: 'rgba(202, 234, 253, 0.72)',
-        rightCurve2: 'rgba(186, 234, 224, 0.68)',
-        glowStyle:
-          'radial-gradient(620px circle at 10% 34%, rgba(56, 189, 248, 0.14), transparent 70%), radial-gradient(560px circle at 92% 86%, rgba(16, 185, 129, 0.11), transparent 68%)',
-        isLightSurface: true,
-      };
-    }
     return {
-      bodyGradient: ['#15304D', '#193A5B', '#13364C'],
-      waveBackGradient: ['#1E4E7A', '#0E7490', '#0F685A'],
-      waveMidGradient: ['#194168', '#145374', '#11525A'],
-      crestGradient: ['#38BDF8', '#22D3EE', '#34D399'],
-      waveBackOpacity: 0.52,
-      waveMidOpacity: 0.72,
-      crestOpacity: 0.65,
-      rightCurve1: 'rgba(20, 68, 102, 0.68)',
-      rightCurve2: 'rgba(15, 77, 90, 0.66)',
+      bodyGradient: ['#062E1B', '#0A4428', '#0A4D3C'],
+      waveBackGradient: ['#04783B', '#00A651', '#0D9488'],
+      waveMidGradient: ['#083C23', '#0B5334', '#0E5D49'],
+      crestGradient: ['#76C822', '#00A651', '#14B8A6'],
+      waveBackOpacity: 0.62,
+      waveMidOpacity: 0.84,
+      crestOpacity: 0.78,
+      rightCurve1: 'rgba(0, 166, 81, 0.24)',
+      rightCurve2: 'rgba(118, 200, 34, 0.18)',
       glowStyle:
-        'radial-gradient(620px circle at 10% 34%, rgba(56, 189, 248, 0.14), transparent 70%), radial-gradient(560px circle at 92% 86%, rgba(20, 184, 166, 0.13), transparent 68%)',
+        'radial-gradient(620px circle at 10% 34%, rgba(118, 200, 34, 0.16), transparent 70%), radial-gradient(560px circle at 92% 86%, rgba(20, 184, 166, 0.16), transparent 68%)',
       isLightSurface: false,
     };
   }
@@ -100,36 +84,19 @@ function getFooterVisualTheme(section: DivisionType, isNight: boolean): FooterVi
     };
   }
 
-  // Main Portal: EV Blue + Cyan + Solar Green combination
-  if (!isNight) {
-    return {
-      bodyGradient: ['#FFFFFF', '#EEF8FF', '#E8F7F1'],
-      waveBackGradient: ['#BFE6FD', '#A5F3FC', '#BBF7D0'],
-      waveMidGradient: ['#DAF0FE', '#CAF6FA', '#D2F5E5'],
-      crestGradient: ['#176EAD', '#0EA5E9', '#10B981'],
-      waveBackOpacity: 0.54,
-      waveMidOpacity: 0.76,
-      crestOpacity: 0.66,
-      rightCurve1: 'rgba(210, 236, 253, 0.74)',
-      rightCurve2: 'rgba(197, 238, 220, 0.7)',
-      glowStyle:
-        'radial-gradient(620px circle at 10% 34%, rgba(14, 165, 233, 0.12), transparent 70%), radial-gradient(560px circle at 92% 86%, rgba(34, 197, 94, 0.11), transparent 68%)',
-      isLightSurface: true,
-    };
-  }
-
+  // Main Portal: Dedicated Official Viya Logo Theme (Solar Panel Navy + Ocean Blue + Olive/Natural Green + Clean White)
   return {
-    bodyGradient: ['#142D49', '#183858', '#133846'],
-    waveBackGradient: ['#1D4B76', '#0E6D80', '#15634A'],
-    waveMidGradient: ['#183E63', '#145169', '#165245'],
-    crestGradient: ['#38BDF8', '#22D3EE', '#4ADE80'],
-    waveBackOpacity: 0.5,
-    waveMidOpacity: 0.7,
-    crestOpacity: 0.62,
-    rightCurve1: 'rgba(19, 71, 97, 0.7)',
-    rightCurve2: 'rgba(20, 84, 71, 0.68)',
+    bodyGradient: ['#182C44', '#163B59', '#193C32'],
+    waveBackGradient: ['#7A9B43', '#2E8E57', '#63C5EE'],
+    waveMidGradient: ['#234463', '#165278', '#22523F'],
+    crestGradient: ['#9BC155', '#63C5EE', '#85A34A'],
+    waveBackOpacity: 0.56,
+    waveMidOpacity: 0.78,
+    crestOpacity: 0.76,
+    rightCurve1: 'rgba(13, 105, 173, 0.26)',
+    rightCurve2: 'rgba(122, 155, 67, 0.22)',
     glowStyle:
-      'radial-gradient(620px circle at 10% 34%, rgba(56, 189, 248, 0.14), transparent 70%), radial-gradient(560px circle at 92% 86%, rgba(52, 211, 153, 0.12), transparent 68%)',
+      'radial-gradient(620px circle at 10% 34%, rgba(122, 155, 67, 0.16), transparent 70%), radial-gradient(560px circle at 92% 86%, rgba(99, 197, 238, 0.16), transparent 68%)',
     isLightSurface: false,
   };
 }
@@ -152,32 +119,40 @@ function FooterLinkRow({
   const underlineClass =
     section === 'solar' && !isLightSurface
       ? 'from-[#FFB900] via-[#FF8A00] to-[#FFD15C]'
-      : accent === 'ev'
-        ? 'from-[#38BDF8] via-[#34D399] to-[#A3E635]'
-        : accent === 'solar'
-          ? 'from-[#D9A441] via-[#F3D18B] to-[#34D399]'
-          : 'from-[#38BDF8] via-[#34D399] to-[#F3D18B]';
+      : section === 'ev'
+        ? 'from-[#76C822] via-[#00A651] to-[#14B8A6]'
+        : section === 'portal'
+          ? 'from-[#9BC155] via-[#63C5EE] to-[#2E8E57]'
+          : accent === 'ev'
+            ? 'from-[#38BDF8] via-[#34D399] to-[#A3E635]'
+            : accent === 'solar'
+              ? 'from-[#D9A441] via-[#F3D18B] to-[#34D399]'
+              : 'from-[#38BDF8] via-[#34D399] to-[#F3D18B]';
 
   const dotClass =
-    accent === 'ev'
-      ? isLightSurface
-        ? 'bg-[#176EAD] group-hover:bg-[#00A859]'
-        : section === 'solar'
-          ? 'bg-[#38BDF8] group-hover:bg-[#FFB900]'
-          : 'bg-[#34D399] group-hover:bg-[#7DD3FC]'
-      : accent === 'solar'
+    section === 'ev'
+      ? accent === 'solar'
+        ? 'bg-[#34D399] group-hover:bg-[#A3E635]'
+        : 'bg-[#76C822] group-hover:bg-[#5EEAD4]'
+      : accent === 'ev'
         ? isLightSurface
-          ? section === 'solar'
-            ? 'bg-[#B8862D] group-hover:bg-[#6F8254]'
-            : 'bg-[#B8862D] group-hover:bg-[#176EAD]'
-          : 'bg-[#FFB900] group-hover:bg-[#FF8A00]'
-        : isLightSurface
-          ? section === 'solar'
-            ? 'bg-[#8F641D] group-hover:bg-[#6F8254]'
-            : 'bg-[#176EAD] group-hover:bg-[#00A859]'
+          ? 'bg-[#176EAD] group-hover:bg-[#00A859]'
           : section === 'solar'
-            ? 'bg-[#FFB900] group-hover:bg-[#FF8A00]'
-            : 'bg-[#86EFAC] group-hover:bg-[#FDE68A]';
+            ? 'bg-[#38BDF8] group-hover:bg-[#FFB900]'
+            : 'bg-[#34D399] group-hover:bg-[#7DD3FC]'
+        : accent === 'solar'
+          ? isLightSurface
+            ? section === 'solar'
+              ? 'bg-[#B8862D] group-hover:bg-[#6F8254]'
+              : 'bg-[#B8862D] group-hover:bg-[#176EAD]'
+            : 'bg-[#FFB900] group-hover:bg-[#FF8A00]'
+          : isLightSurface
+            ? section === 'solar'
+              ? 'bg-[#8F641D] group-hover:bg-[#6F8254]'
+              : 'bg-[#176EAD] group-hover:bg-[#00A859]'
+            : section === 'solar'
+              ? 'bg-[#FFB900] group-hover:bg-[#FF8A00]'
+              : 'bg-[#86EFAC] group-hover:bg-[#FDE68A]';
 
   const linkTextClasses = isLightSurface
     ? section === 'solar'
@@ -185,7 +160,9 @@ function FooterLinkRow({
       : 'text-[#284762] hover:text-[#0F5793]'
     : section === 'solar'
       ? 'text-white/95 hover:text-[#FFB900]'
-      : 'text-[#E3F1FB]/90 hover:text-[#FFF7E0]';
+      : section === 'ev'
+        ? 'text-[#E3F8EA]/95 hover:text-[#BEF264]'
+        : 'text-[#E3F1FB]/90 hover:text-[#FFF7E0]';
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (item.divisionTrigger === 'portal' && onPortalLogoClick) {
@@ -233,6 +210,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
 
   const theme = getFooterVisualTheme(section, isNight);
   const isLight = theme.isLightSurface;
+  const isEvFooter = section === 'ev';
   const isSolarLight = section === 'solar' && isLight;
   const isSolarDark = section === 'solar' && !isLight;
   const isCoolLight = section !== 'solar' && isLight;
@@ -286,7 +264,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
       ? 'border-[#E8C77A]/35 bg-[#304B62]/80 backdrop-blur-sm'
       : isCoolLight
         ? 'border-[#BEE0F7] bg-white/85 shadow-[0_4px_12px_-6px_rgba(14,116,194,0.2)]'
-        : 'border-white/15 bg-white/[0.08]';
+        : isEvFooter
+          ? 'border-[#76C822]/30 bg-white/[0.08]'
+          : 'border-white/15 bg-white/[0.08]';
 
   return (
     <footer
@@ -297,7 +277,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
             ? 'text-white'
             : isCoolLight
               ? 'text-[#203F5A]'
-              : 'text-[#EAF4FC]'
+              : isEvFooter
+                ? 'text-[#EDFCF2]'
+                : 'text-[#EAF4FC]'
       }`}
     >
       {/* Top Curved Multi-Layer Wave Transition (Zero Straight Top Border) */}
@@ -448,7 +430,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         ? 'bg-[#FFFDF7] border-[#FFB900]/80 shadow-[0_10px_24px_-10px_rgba(3,26,56,0.65)] group-hover:border-[#FFB900]'
                         : isCoolLight
                           ? 'bg-white border-[#C4E2F9] shadow-[0_10px_24px_-10px_rgba(14,116,194,0.18)] group-hover:border-[#38BDF8]'
-                          : 'bg-[#FFFDF7] border-[#F3D18B]/75 shadow-[0_10px_24px_-10px_rgba(7,26,44,0.45)] group-hover:border-[#FFF3D1] group-hover:shadow-[0_14px_28px_-10px_rgba(243,209,139,0.4)]'
+                          : isEvFooter
+                            ? 'bg-white border-[#76C822]/55 shadow-[0_10px_24px_-10px_rgba(4,40,22,0.5)] group-hover:border-[#A3E635]'
+                            : 'bg-[#FFFDF7] border-[#F3D18B]/75 shadow-[0_10px_24px_-10px_rgba(7,26,44,0.45)] group-hover:border-[#FFF3D1] group-hover:shadow-[0_14px_28px_-10px_rgba(243,209,139,0.4)]'
                   }`}
                 >
                   <SafeImage
@@ -468,7 +452,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         ? 'text-[#FFB900]'
                         : isCoolLight
                           ? 'text-[#0F375C]'
-                          : 'text-[#FFFDF7]'
+                          : isEvFooter
+                            ? 'text-[#A3E635]'
+                            : 'text-[#FFFDF7]'
                   }`}
                 >
                   {section === 'ev'
@@ -485,7 +471,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         ? 'text-white/90'
                         : isCoolLight
                           ? 'text-[#34546E]'
-                          : 'text-[#D8ECF8]/90'
+                          : isEvFooter
+                            ? 'text-[#D8F3E2]/92'
+                            : 'text-[#D8ECF8]/90'
                   }`}
                 >
                   {brandDescription}
@@ -505,7 +493,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         ? 'border-[#E8C77A]/38 bg-[#304B62]/80 text-[#FFF8E8] hover:border-[#F3D18B] hover:bg-[#354F63] hover:text-[#F3D18B]'
                         : isCoolLight
                           ? 'border-[#BDE0F7] bg-white/85 text-[#0F375C] shadow-[0_4px_12px_-6px_rgba(14,116,194,0.16)] hover:border-[#38BDF8] hover:bg-white'
-                          : 'border-white/20 bg-white/[0.08] text-[#FFF7E0] hover:border-[#F3D18B]/70 hover:bg-white/[0.15]'
+                          : isEvFooter
+                            ? 'border-[#76C822]/30 bg-white/[0.08] text-[#ECFDF3] hover:border-[#76C822]/75 hover:bg-white/[0.15]'
+                            : 'border-white/20 bg-white/[0.08] text-[#FFF7E0] hover:border-[#F3D18B]/70 hover:bg-white/[0.15]'
                   }`}
                 >
                   <Globe
@@ -516,7 +506,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-[#F3D18B] group-hover:text-[#FFB900]'
                           : isCoolLight
                             ? 'text-[#176EAD] group-hover:text-[#0EA5E9]'
-                            : 'text-[#7DD3FC] group-hover:text-[#FDE68A]'
+                            : isEvFooter
+                              ? 'text-[#76C822] group-hover:text-[#BEF264]'
+                              : 'text-[#7DD3FC] group-hover:text-[#FDE68A]'
                     }`}
                   />
                   <span>{COMPANY_INFO.website}</span>
@@ -533,7 +525,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         ? 'border-[#E8C77A]/38 bg-[#304B62]/80 text-[#F3D18B] hover:border-[#F3D18B] hover:bg-[#354F63] hover:text-white'
                         : isCoolLight
                           ? 'border-[#BDE0F7] bg-white/85 text-[#0F5793] shadow-[0_4px_12px_-6px_rgba(14,116,194,0.16)] hover:border-[#38BDF8] hover:bg-white'
-                          : 'border-white/20 bg-white/[0.08] text-[#E6F4FD] hover:border-[#F3D18B]/70 hover:bg-white/[0.15] hover:text-[#FFF7E0]'
+                          : isEvFooter
+                            ? 'border-[#76C822]/30 bg-white/[0.08] text-[#E6FAEE] hover:border-[#76C822]/75 hover:bg-white/[0.15] hover:text-white'
+                            : 'border-white/20 bg-white/[0.08] text-[#E6F4FD] hover:border-[#F3D18B]/70 hover:bg-white/[0.15] hover:text-[#FFF7E0]'
                   }`}
                 >
                   <Mail
@@ -544,7 +538,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-[#F3D18B]'
                           : isCoolLight
                             ? 'text-[#176EAD]'
-                            : 'text-[#FDE68A]'
+                            : isEvFooter
+                              ? 'text-[#86EFAC]'
+                              : 'text-[#FDE68A]'
                     }`}
                   />
                 </a>
@@ -559,7 +555,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         ? 'border-[#E8C77A]/38 bg-[#304B62]/80 text-[#F3D18B] hover:border-[#F3D18B] hover:bg-[#354F63] hover:text-white'
                         : isCoolLight
                           ? 'border-[#BDE0F7] bg-white/85 text-[#007A40] shadow-[0_4px_12px_-6px_rgba(14,116,194,0.16)] hover:border-[#00A859] hover:bg-white'
-                          : 'border-white/20 bg-white/[0.08] text-[#E6F4FD] hover:border-[#34D399]/75 hover:bg-white/[0.15] hover:text-[#FFF7E0]'
+                          : isEvFooter
+                            ? 'border-[#76C822]/30 bg-white/[0.08] text-[#E6FAEE] hover:border-[#5EEAD4]/75 hover:bg-white/[0.15] hover:text-white'
+                            : 'border-white/20 bg-white/[0.08] text-[#E6F4FD] hover:border-[#34D399]/75 hover:bg-white/[0.15] hover:text-[#FFF7E0]'
                   }`}
                 >
                   <Phone
@@ -570,7 +568,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-[#FFB900]'
                           : isCoolLight
                             ? 'text-[#008A48]'
-                            : 'text-[#6EE7B7]'
+                            : isEvFooter
+                              ? 'text-[#5EEAD4]'
+                              : 'text-[#6EE7B7]'
                     }`}
                   />
                 </a>
@@ -587,7 +587,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       ? 'text-[#FFB900]'
                       : isCoolLight
                         ? 'text-[#0F375C]'
-                        : 'text-[#FFF7E0]'
+                        : isEvFooter
+                          ? 'text-[#BEF264]'
+                          : 'text-[#FFF7E0]'
                 }`}
               >
                 <span
@@ -595,7 +597,11 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   className={`h-3 w-1 rounded-full ${
                     section === 'solar'
                       ? 'bg-gradient-to-b from-[#FFB900] to-[#FF8A00]'
-                      : 'bg-gradient-to-b from-[#38BDF8] via-[#34D399] to-[#F3D18B]'
+                      : section === 'ev'
+                        ? 'bg-gradient-to-b from-[#76C822] via-[#00A651] to-[#14B8A6]'
+                        : section === 'portal'
+                          ? 'bg-gradient-to-b from-[#9BC155] via-[#63C5EE] to-[#2E8E57]'
+                          : 'bg-gradient-to-b from-[#38BDF8] via-[#34D399] to-[#F3D18B]'
                   }`}
                 />
                 <span>Quick Links</span>
@@ -625,7 +631,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       ? 'text-[#FFB900]'
                       : isCoolLight
                         ? 'text-[#0F5793]'
-                        : 'text-[#D8F3FF]'
+                        : isEvFooter
+                          ? 'text-[#86EFAC]'
+                          : 'text-[#D8F3FF]'
                 }`}
               >
                 <span
@@ -633,7 +641,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   className={`h-3 w-1 rounded-full ${
                     isSolarDark
                       ? 'bg-gradient-to-b from-[#38BDF8] to-[#FFB900]'
-                      : 'bg-gradient-to-b from-[#38BDF8] to-[#22C55E]'
+                      : isEvFooter
+                        ? 'bg-gradient-to-b from-[#76C822] to-[#00A651]'
+                        : 'bg-gradient-to-b from-[#38BDF8] to-[#22C55E]'
                   }`}
                 />
                 <span>EV Solutions</span>
@@ -662,7 +672,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       ? 'text-[#FFB900]'
                       : isCoolLight
                         ? 'text-[#8F641D]'
-                        : 'text-[#FFF2CF]'
+                        : isEvFooter
+                          ? 'text-[#5EEAD4]'
+                          : 'text-[#FFF2CF]'
                 }`}
               >
                 <span
@@ -670,7 +682,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   className={`h-3 w-1 rounded-full ${
                     isSolarDark
                       ? 'bg-gradient-to-b from-[#FFB900] to-[#FF8A00]'
-                      : 'bg-gradient-to-b from-[#FDE68A] to-[#4ADE80]'
+                      : isEvFooter
+                        ? 'bg-gradient-to-b from-[#34D399] to-[#14B8A6]'
+                        : 'bg-gradient-to-b from-[#FDE68A] to-[#4ADE80]'
                   }`}
                 />
                 <span>Solar Solutions</span>
@@ -699,7 +713,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       ? 'text-[#FFB900]'
                       : isCoolLight
                         ? 'text-[#0F375C]'
-                        : 'text-[#FFF7E0]'
+                        : isEvFooter
+                          ? 'text-[#BEF264]'
+                          : 'text-[#FFF7E0]'
                 }`}
               >
                 <span
@@ -707,7 +723,11 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   className={`h-3 w-1 rounded-full ${
                     isSolarDark
                       ? 'bg-gradient-to-b from-[#FFB900] to-[#FF8A00]'
-                      : 'bg-gradient-to-b from-[#F3D18B] to-[#34D399]'
+                      : isEvFooter
+                        ? 'bg-gradient-to-b from-[#76C822] via-[#00A651] to-[#14B8A6]'
+                        : section === 'portal'
+                          ? 'bg-gradient-to-b from-[#9BC155] via-[#2E8E57] to-[#63C5EE]'
+                          : 'bg-gradient-to-b from-[#F3D18B] to-[#34D399]'
                   }`}
                 />
                 <span>Contact Information</span>
@@ -721,7 +741,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       ? 'text-white/95'
                       : isCoolLight
                         ? 'text-[#284762]'
-                        : 'text-[#E3F1FB]/95'
+                        : isEvFooter
+                          ? 'text-[#E3F8EA]/95'
+                          : 'text-[#E3F1FB]/95'
                 }`}
               >
                 <div className="flex items-start gap-2.5">
@@ -733,7 +755,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-[#FFB900]'
                           : isCoolLight
                             ? 'text-[#176EAD]'
-                            : 'text-[#FDE68A]'
+                            : isEvFooter
+                              ? 'text-[#86EFAC]'
+                              : 'text-[#FDE68A]'
                     }`}
                   >
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -746,7 +770,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-white/90'
                           : isCoolLight
                             ? 'text-[#34546E]'
-                            : 'text-[#E0EFFA]/90'
+                            : isEvFooter
+                              ? 'text-[#D8F3E2]/92'
+                              : 'text-[#E0EFFA]/90'
                     }`}
                   >
                     {COMPANY_INFO.addressLines.map((line, idx) => (
@@ -767,7 +793,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-white/95 hover:text-[#FFB900]'
                           : isCoolLight
                             ? 'text-[#284762] hover:text-[#0F5793]'
-                            : 'text-[#E3F1FB] hover:text-[#FFF7E0]'
+                            : isEvFooter
+                              ? 'text-[#ECFDF3] hover:text-[#BEF264]'
+                              : 'text-[#E3F1FB] hover:text-[#FFF7E0]'
                     }`}
                   >
                     <span
@@ -776,7 +804,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-[#176EAD] group-hover:border-[#38BDF8] group-hover:bg-white'
                           : isSolarDark
                             ? 'text-[#7DD3FC] group-hover:border-[#F3D18B]/75 group-hover:bg-[#354F63]'
-                            : 'text-[#7DD3FC] group-hover:border-[#7DD3FC]/60 group-hover:bg-white/[0.14]'
+                            : isEvFooter
+                              ? 'text-[#76C822] group-hover:border-[#76C822]/65 group-hover:bg-white/[0.14]'
+                              : 'text-[#7DD3FC] group-hover:border-[#7DD3FC]/60 group-hover:bg-white/[0.14]'
                       }`}
                     >
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -788,7 +818,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                             ? 'text-[#176EAD]'
                             : isSolarDark
                               ? 'text-[#F3D18B]'
-                              : 'text-[#9BD9F9]'
+                              : isEvFooter
+                                ? 'text-[#86EFAC]'
+                                : 'text-[#9BD9F9]'
                         }`}
                       >
                         EV
@@ -806,7 +838,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-white/95 hover:text-[#F3D18B]'
                           : isCoolLight
                             ? 'text-[#284762] hover:text-[#8F641D]'
-                            : 'text-[#E3F1FB] hover:text-[#FFF7E0]'
+                            : isEvFooter
+                              ? 'text-[#ECFDF3] hover:text-[#5EEAD4]'
+                              : 'text-[#E3F1FB] hover:text-[#FFF7E0]'
                     }`}
                   >
                     <span
@@ -815,7 +849,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-[#B8862D] group-hover:border-[#D9A441] group-hover:bg-white'
                           : isSolarDark
                             ? 'text-[#F3D18B] group-hover:border-[#F3D18B] group-hover:bg-[#354F63]'
-                            : 'text-[#E5B84B] group-hover:border-[#E5B84B]/70 group-hover:bg-white/[0.14]'
+                            : isEvFooter
+                              ? 'text-[#5EEAD4] group-hover:border-[#5EEAD4]/70 group-hover:bg-white/[0.14]'
+                              : 'text-[#E5B84B] group-hover:border-[#E5B84B]/70 group-hover:bg-white/[0.14]'
                       }`}
                     >
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -827,7 +863,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                             ? 'text-[#9A6814]'
                             : isSolarDark
                               ? 'text-[#F3D18B]'
-                              : 'text-[#E5B84B]'
+                              : isEvFooter
+                                ? 'text-[#5EEAD4]'
+                                : 'text-[#E5B84B]'
                         }`}
                       >
                         Solar
@@ -845,7 +883,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-white/95 hover:text-[#F3D18B]'
                           : isCoolLight
                             ? 'text-[#284762] hover:text-[#007A40]'
-                            : 'text-[#E3F1FB] hover:text-[#FFF7E0]'
+                            : isEvFooter
+                              ? 'text-[#ECFDF3] hover:text-[#A3E635]'
+                              : 'text-[#E3F1FB] hover:text-[#FFF7E0]'
                     }`}
                   >
                     <span
@@ -888,7 +928,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-white/95 hover:text-[#F3D18B]'
                           : isCoolLight
                             ? 'text-[#284762] hover:text-[#0F5793]'
-                            : 'text-[#E3F1FB] hover:text-[#FFF7E0]'
+                            : isEvFooter
+                              ? 'text-[#ECFDF3] hover:text-[#BEF264]'
+                              : 'text-[#E3F1FB] hover:text-[#FFF7E0]'
                     }`}
                   >
                     <span
@@ -899,7 +941,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                             ? 'text-[#F3D18B] group-hover:border-[#F3D18B] group-hover:bg-[#354F63]'
                             : isCoolLight
                               ? 'text-[#176EAD] group-hover:border-[#38BDF8] group-hover:bg-white'
-                              : 'text-[#FDE68A] group-hover:border-[#FDE68A]/60 group-hover:bg-white/[0.14]'
+                              : isEvFooter
+                                ? 'text-[#86EFAC] group-hover:border-[#76C822]/65 group-hover:bg-white/[0.14]'
+                                : 'text-[#FDE68A] group-hover:border-[#FDE68A]/60 group-hover:bg-white/[0.14]'
                       }`}
                     >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
@@ -911,7 +955,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 rounded-full bg-gradient-to-r ${
                           isSolarDark
                             ? 'from-[#FFB900] via-[#FF8A00] to-[#FFD15C]'
-                            : 'from-[#38BDF8] via-[#34D399] to-[#F3D18B]'
+                            : isEvFooter
+                              ? 'from-[#76C822] via-[#00A651] to-[#14B8A6]'
+                              : 'from-[#38BDF8] via-[#34D399] to-[#F3D18B]'
                         } transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100`}
                       />
                     </span>
@@ -925,7 +971,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           ? 'text-white/90'
                           : isCoolLight
                             ? 'text-[#4B6880]'
-                            : 'text-[#D8ECF8]/85'
+                            : isEvFooter
+                              ? 'text-[#D8F3E2]/88'
+                              : 'text-[#D8ECF8]/85'
                     }`}
                   >
                     <span
@@ -957,7 +1005,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   ? 'border-[#FFB900]/28 text-white/90'
                   : isCoolLight
                     ? 'border-[#CBE3F7] text-[#45647D]'
-                    : 'border-white/15 text-[#D9ECF9]/85'
+                    : isEvFooter
+                      ? 'border-[#76C822]/22 text-[#D5F2DF]/88'
+                      : 'border-white/15 text-[#D9ECF9]/85'
             }`}
           >
             <p className="text-center sm:text-left">
@@ -976,7 +1026,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       ? 'text-[#FFB900] hover:text-white'
                       : isCoolLight
                         ? 'text-[#0F5793] hover:text-[#176EAD]'
-                        : 'text-[#FDE68A] hover:text-[#FFF7E0]'
+                        : isEvFooter
+                          ? 'text-[#BEF264] hover:text-white'
+                          : 'text-[#FDE68A] hover:text-[#FFF7E0]'
                 }`}
               >
                 <span>TechnoAdviser</span>
@@ -985,7 +1037,9 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 rounded-full bg-gradient-to-r ${
                     isSolarDark
                       ? 'from-[#FFB900] via-[#FF8A00] to-[#FFD15C]'
-                      : 'from-[#38BDF8] via-[#34D399] to-[#F3D18B]'
+                      : isEvFooter
+                        ? 'from-[#76C822] via-[#00A651] to-[#14B8A6]'
+                        : 'from-[#38BDF8] via-[#34D399] to-[#F3D18B]'
                   } transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100`}
                 />
               </a>

@@ -58,10 +58,10 @@ export function SolarCareer() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: VIYA_EASE }}
           >
-            <p className="text-sm font-semibold text-[#B8862D] dark:text-[#E8C77A]">
+            <div className="inline-flex items-center rounded-full border border-[#D9A441]/35 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/80 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#B8862D] dark:text-[#E8C77A] backdrop-blur-md shadow-xs">
               Viya Solar Solutions · Opportunities
-            </p>
-            <h1 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold text-[#34352F] dark:text-[#FFF8E8]">
+            </div>
+            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold text-[#34352F] dark:text-[#FFF8E8]">
               Career @ Viya Solar Solutions
             </h1>
             <p className="mt-3 max-w-2xl text-lg text-[#34352F]/90 dark:text-[#FFF3D9]/90">
@@ -96,7 +96,7 @@ export function SolarCareer() {
             </div>
           </div>
 
-          <div className="divide-y divide-[#E9DFC9] dark:divide-[#637487]">
+          <div className="mt-8 space-y-5">
             {vacancies.map((vacancy, idx) => (
               <motion.article
                 key={vacancy.id}
@@ -104,44 +104,43 @@ export function SolarCareer() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: VIYA_EASE }}
-                className="group py-8 sm:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+                className="group relative overflow-hidden rounded-2xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/75 dark:from-[#304B62]/90 dark:via-[#2B4358]/90 dark:to-[#263B50]/90 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[0_14px_34px_-16px_rgba(184,134,45,0.16)] dark:shadow-[0_18px_38px_-16px_rgba(14,26,38,0.62)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#D9A441] dark:hover:border-[#E8C77A] hover:shadow-[0_22px_46px_-16px_rgba(184,134,45,0.24)]"
               >
-                <div className="flex items-start gap-3.5 sm:gap-7 min-w-0 flex-1">
-                  <span className="font-mono-tech text-2xl sm:text-3xl font-extrabold text-[#B8862D]/40 dark:text-[#E8C77A]/45 transition-colors group-hover:text-[#87976A] dark:group-hover:text-[#F3D18B] shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#D9A441] via-[#E8C77A] to-[#87976A] opacity-85 transition-opacity group-hover:opacity-100"
+                />
+                <div className="min-w-0 flex-1 pl-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                    <span className="inline-flex items-center rounded-full border border-[#D9A441]/25 dark:border-[#E8C77A]/30 bg-[#FFF3D9] dark:bg-[#263B50]/80 px-3 py-0.5 text-[#9A6814] dark:text-[#F3D18B]">
+                      {vacancy.department}
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-[#87976A]/25 dark:border-[#A8B89A]/30 bg-[#F4F6EE] dark:bg-[#243B34]/75 px-3 py-0.5 text-[#6F8254] dark:text-[#A8B89A]">
+                      {vacancy.employmentType}
+                    </span>
+                  </div>
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold viya-primary-text">
-                      <span>{vacancy.department}</span>
-                      <span aria-hidden="true" className="opacity-45">
-                        ·
-                      </span>
-                      <span className="viya-muted font-medium">{vacancy.employmentType}</span>
-                    </div>
+                  <h3 className="mt-2.5 font-display text-2xl font-extrabold viya-heading tracking-tight group-hover:text-[var(--viya-primary)] transition-colors">
+                    {vacancy.title}
+                  </h3>
 
-                    <h3 className="mt-1.5 font-display text-2xl font-extrabold viya-heading tracking-tight group-hover:text-[var(--viya-primary)] transition-colors">
-                      {vacancy.title}
-                    </h3>
+                  <p className="mt-2 max-w-3xl text-sm sm:text-base leading-relaxed viya-body">
+                    {vacancy.description}
+                  </p>
 
-                    <p className="mt-2 max-w-3xl text-sm sm:text-base leading-relaxed viya-body">
-                      {vacancy.description}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs viya-muted">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 viya-primary-text shrink-0" />
-                        <span>Exp: {vacancy.experience}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 viya-primary-text shrink-0" />
-                        <span>{vacancy.location}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 viya-primary-text shrink-0" />
-                        <span>Posted: {vacancy.datePosted}</span>
-                      </span>
-                    </div>
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs viya-body">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DFC9] dark:border-[#637487] bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3 py-1">
+                      <Clock className="h-3.5 w-3.5 viya-primary-text shrink-0" />
+                      <span>Exp: {vacancy.experience}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DFC9] dark:border-[#637487] bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3 py-1">
+                      <MapPin className="h-3.5 w-3.5 viya-primary-text shrink-0" />
+                      <span>{vacancy.location}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DFC9] dark:border-[#637487] bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3 py-1">
+                      <Calendar className="h-3.5 w-3.5 viya-primary-text shrink-0" />
+                      <span>Posted: {vacancy.datePosted}</span>
+                    </span>
                   </div>
                 </div>
 

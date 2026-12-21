@@ -53,7 +53,6 @@ export const SOLAR_NAV_ITEMS: NavItem[] = [
 
 export interface HeroSlide {
   id: string;
-  slideNumber: string;
   badge: string;
   badgeIcon: 'sparkles' | 'zap' | 'sun';
   accent: 'dual' | 'ev' | 'solar';
@@ -71,7 +70,6 @@ export interface HeroSlide {
 export const PORTAL_HERO_SLIDES: HeroSlide[] = [
   {
     id: 'clean-mobility-hub',
-    slideNumber: '01',
     badge: 'Viya Group · Integrated Clean Energy',
     badgeIcon: 'sparkles',
     accent: 'dual',
@@ -89,7 +87,6 @@ export const PORTAL_HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'ev-charging-network',
-    slideNumber: '02',
     badge: 'Viya EV Solutions · Electric Mobility',
     badgeIcon: 'zap',
     accent: 'ev',
@@ -107,7 +104,6 @@ export const PORTAL_HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'solar-power-plants',
-    slideNumber: '03',
     badge: 'Viya Solar Solutions · Renewable Power',
     badgeIcon: 'sun',
     accent: 'solar',

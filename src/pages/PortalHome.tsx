@@ -58,20 +58,17 @@ function PortalMorningSunrays({
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden dark:hidden"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Subtle left-side morning sky halo behind hero text — keeps right-side hero subjects crisp */}
         <motion.div
-          animate={prefersReduced ? undefined : { opacity: [0.35, 0.55, 0.35], scale: [1, 1.03, 1] }}
+          animate={prefersReduced ? undefined : { opacity: [0.38, 0.58, 0.38], scale: [1, 1.03, 1] }}
           transition={prefersReduced ? undefined : { duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(255,255,255,0.68)_0%,rgba(221,245,255,0.28)_34%,rgba(234,247,255,0)_62%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(255,255,255,0.76)_0%,rgba(214,243,252,0.34)_34%,rgba(239,246,234,0.12)_58%,transparent_72%)]"
         />
-
-        {/* Delicate angled daylight shafts blended softly without washing out photography */}
         <motion.div
           animate={prefersReduced ? undefined : { opacity: [0.22, 0.38, 0.22] }}
           transition={prefersReduced ? undefined : { duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-0 bg-[conic-gradient(from_145deg_at_14%_6%,transparent_0deg,rgba(255,255,255,0.28)_12deg,rgba(221,245,255,0.16)_22deg,transparent_36deg,transparent_48deg,rgba(255,255,255,0.22)_58deg,transparent_74deg)]"
+          className="absolute inset-0 bg-[conic-gradient(from_145deg_at_14%_6%,transparent_0deg,rgba(255,255,255,0.3)_12deg,rgba(122,155,67,0.1)_22deg,transparent_36deg,transparent_48deg,rgba(99,197,238,0.16)_58deg,transparent_74deg)]"
         />
       </div>
     );
@@ -81,13 +78,13 @@ function PortalMorningSunrays({
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden dark:hidden"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_14%,rgba(234,247,255,0.92)_0%,rgba(243,250,255,0.45)_42%,transparent_72%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_14%_16%,rgba(239,246,234,0.92)_0%,rgba(237,246,251,0.52)_42%,transparent_72%)]" />
         <motion.div
           animate={prefersReduced ? undefined : { opacity: [0.45, 0.7, 0.45] }}
           transition={prefersReduced ? undefined : { duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-0 bg-[conic-gradient(from_130deg_at_14%_6%,transparent_0deg,rgba(221,245,255,0.5)_14deg,rgba(255,255,255,0.45)_26deg,transparent_42deg,transparent_54deg,rgba(234,247,255,0.42)_66deg,transparent_82deg)]"
+          className="absolute inset-0 bg-[conic-gradient(from_130deg_at_14%_6%,transparent_0deg,rgba(122,155,67,0.14)_14deg,rgba(255,255,255,0.5)_26deg,transparent_42deg,transparent_54deg,rgba(99,197,238,0.18)_66deg,transparent_82deg)]"
         />
       </div>
     );
@@ -96,27 +93,23 @@ function PortalMorningSunrays({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden dark:hidden"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.88)_0%,rgba(221,245,255,0.48)_44%,transparent_75%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.88)_0%,rgba(237,246,251,0.55)_44%,transparent_75%)]" />
       <motion.div
         animate={prefersReduced ? undefined : { opacity: [0.38, 0.62, 0.38] }}
         transition={prefersReduced ? undefined : { duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute inset-0 bg-[conic-gradient(from_165deg_at_50%_-8%,transparent_0deg,rgba(255,255,255,0.48)_12deg,rgba(221,245,255,0.3)_24deg,transparent_40deg)]"
+        className="absolute inset-0 bg-[conic-gradient(from_165deg_at_50%_-8%,transparent_0deg,rgba(122,155,67,0.12)_12deg,rgba(99,197,238,0.18)_24deg,transparent_40deg)]"
       />
     </div>
   );
 }
 
-/**
- * Light-mode subtle curved section transition bridge (`dark:hidden`) so adjacent
- * white and sky/ice-blue bands blend softly without flat harsh seams.
- */
 function PortalLightSectionCurve({ fill }: { fill: string }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-7 sm:h-10 w-full overflow-hidden dark:hidden"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-7 sm:h-10 w-full overflow-hidden"
     >
       <svg
         viewBox="0 0 1440 48"
@@ -161,16 +154,15 @@ function HeroSlideHeadline({
 
   const highlightClass =
     accent === 'solar'
-      ? 'bg-gradient-to-r from-[#B8862D] via-[#D9A441] to-[#E8C77A] dark:from-[#FFF3D9] dark:via-[#F3D18B] dark:to-[#E8C77A] bg-clip-text text-transparent'
+      ? 'bg-gradient-to-r from-[#5D7A2F] via-[#7A9B43] to-[#2E8E57] bg-clip-text text-transparent'
       : accent === 'ev'
-        ? 'bg-gradient-to-r from-[#0F5793] via-[#176EAD] to-[#00A859] dark:from-[#5CC8FF] dark:via-[#3BA3E8] dark:to-[#1FD17A] bg-clip-text text-transparent'
-        : 'bg-gradient-to-r from-[#0F5793] via-[#00A859] to-[#D9A441] dark:from-[#5CC8FF] dark:via-[#1FD17A] dark:to-[#E8C77A] bg-clip-text text-transparent';
+        ? 'bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#2E8E57] bg-clip-text text-transparent'
+        : 'bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#7A9B43] bg-clip-text text-transparent';
 
   return (
-              
     <h1
       key={slideId}
-      className="text-[1.75rem] min-[375px]:text-3xl sm:text-[2.65rem] lg:text-[3.35rem] xl:text-[3.65rem] font-extrabold leading-[1.15] tracking-tight text-[#103253] dark:text-white max-w-xl lg:max-w-2xl"
+      className="text-[1.75rem] min-[375px]:text-3xl sm:text-[2.65rem] lg:text-[3.35rem] xl:text-[3.65rem] font-extrabold leading-[1.15] tracking-tight text-[#182D46] max-w-xl lg:max-w-2xl"
     >
       {words.map((item, idx) => (
         <span
@@ -186,7 +178,7 @@ function HeroSlideHeadline({
               delay: prefersReducedMotion ? 0 : 0.06 + idx * 0.045,
               ease: VIYA_EASE,
             }}
-            className={`inline-block pb-[0.04em] ${item.isHighlight ? highlightClass : 'text-[#103253] dark:text-white'
+            className={`inline-block pb-[0.04em] ${item.isHighlight ? highlightClass : 'text-[#182D46]'
               }`}
           >
             {item.word}
@@ -224,9 +216,9 @@ function HeroActionButton({
 
   const cls = `inline-flex items-center justify-center gap-2 rounded-lg px-5 sm:px-6 py-3 sm:py-3.5 text-sm font-semibold transition-all duration-200 whitespace-nowrap hover:-translate-y-0.5 active:translate-y-0 ${variant === 'primary'
       ? accent === 'solar'
-        ? 'bg-gradient-to-r from-[#E8C77A] to-[#D9AD59] hover:brightness-105 text-[#292A26] shadow-[0_12px_28px_-8px_rgba(217,164,65,0.45)]'
-        : 'bg-gradient-to-r from-[#0F5793] via-[#176EAD] to-[#00A859] hover:brightness-105 text-white shadow-[0_12px_28px_-8px_rgba(15,87,147,0.45)]'
-      : 'border border-[#B7D7F2] dark:border-white/25 bg-white/85 dark:bg-white/10 text-[#103253] dark:text-white hover:border-[#1677C8] dark:hover:border-[#55B5F2] hover:bg-white dark:hover:bg-white/15 backdrop-blur-md'
+        ? 'bg-gradient-to-r from-[#5D7A2F] via-[#7A9B43] to-[#1B314B] hover:brightness-105 text-white shadow-[0_12px_28px_-8px_rgba(93,122,47,0.42)]'
+        : 'bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#7A9B43] hover:brightness-105 text-white shadow-[0_12px_28px_-8px_rgba(27,49,75,0.42)]'
+      : 'border border-[#7A9B43]/55 bg-white/94 text-[#182D46] hover:border-[#1B314B] hover:bg-[#EFF6EA] backdrop-blur-md'
     }`;
 
   return isAnchor ? (
@@ -306,10 +298,10 @@ function PortalHeroCarousel({
   const slide = PORTAL_HERO_SLIDES[activeIndex];
   const badgeClasses =
     slide.accent === 'solar'
-      ? 'border-[#E8C77A]/60 bg-[#FFF8EC]/92 text-[#8F641D] dark:border-[#E8C77A]/40 dark:bg-[#2E4E6E]/85 dark:text-[#FFF3D9]'
+      ? 'border-[#7A9B43]/45 bg-[#EFF6EA]/95 text-[#4E6925]'
       : slide.accent === 'ev'
-        ? 'border-[#00A859]/35 bg-[#ECF8F3]/92 text-[#007A40] dark:border-[#1FD17A]/35 dark:bg-[#24405D]/85 dark:text-[#A7F3D0]'
-        : 'border-[#38A9E8]/40 bg-white/92 text-[#0F375C] dark:border-[#E8C77A]/35 dark:bg-[#24405D]/85 dark:text-[#FFF3D9]';
+        ? 'border-[#0D69AD]/35 bg-[#EDF6FB]/95 text-[#0D69AD]'
+        : 'border-[#7A9B43]/45 bg-white/95 text-[#182D46]';
 
   return (
     <section
@@ -321,7 +313,7 @@ function PortalHeroCarousel({
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative min-h-[84svh] sm:min-h-[88svh] lg:min-h-[92svh] w-full overflow-hidden bg-[#FFFFFF] dark:bg-[#1D354E] flex flex-col justify-between pt-20 sm:pt-24 focus:outline-none"
+      className="relative min-h-[84svh] sm:min-h-[88svh] lg:min-h-[92svh] w-full overflow-hidden bg-[#FFFFFF] flex flex-col justify-between pt-20 sm:pt-24 focus:outline-none"
     >
       <div className="absolute inset-0">
         {PORTAL_HERO_SLIDES.map((s, idx) => {
@@ -347,51 +339,26 @@ function PortalHeroCarousel({
                 sizes="100vw"
                 alt={s.imageAlt}
                 priority={idx === 0}
-                className="h-full w-full object-cover object-center sm:object-[62%_center] brightness-[1.03] contrast-[1.08] saturate-[1.14] dark:object-center dark:brightness-100 dark:contrast-100 dark:saturate-100"
+                className="h-full w-full object-cover object-center sm:object-[62%_center] brightness-[1.03] contrast-[1.07] saturate-[1.1]"
               />
             </motion.div>
           );
         })}
 
-        {/* Light Theme: directional text-area daylight scrim leaving hero subjects vibrant and clear */}
         <div
           aria-hidden="true"
-          className="dark:hidden absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.96)_0%,rgba(245,250,255,0.92)_56%,rgba(236,247,255,0.78)_76%,rgba(221,245,255,0.34)_92%,rgba(221,245,255,0.14)_100%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.94)_0%,rgba(245,250,255,0.86)_36%,rgba(238,247,255,0.64)_50%,rgba(226,244,255,0.20)_66%,transparent_80%)] transition-opacity duration-300"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.96)_0%,rgba(247,251,248,0.92)_56%,rgba(237,246,251,0.78)_76%,rgba(214,243,252,0.34)_92%,rgba(214,243,252,0.14)_100%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.95)_0%,rgba(247,251,248,0.88)_36%,rgba(237,246,251,0.64)_50%,rgba(214,243,252,0.20)_66%,transparent_80%)]"
         />
         <div
           aria-hidden="true"
-          className="dark:hidden absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FFFFFF]/70 via-[#F3FAFF]/25 to-transparent pointer-events-none"
+          className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FFFFFF]/72 via-[#F7FBF8]/28 to-transparent pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="dark:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#EAF7FF]/75 via-[#EAF7FF]/22 to-transparent pointer-events-none"
-        />
-
-        {/* Dark Theme: preserve existing approved overlays */}
-        <div
-          aria-hidden="true"
-          className="hidden dark:block absolute inset-0 bg-gradient-to-r from-[#1D354E]/93 via-[#24405D]/78 to-[#1D354E]/40 transition-colors duration-300"
-        />
-        <div
-          aria-hidden="true"
-          className="hidden dark:block absolute inset-0 bg-gradient-to-t from-[#1D354E]/90 via-transparent to-[#1D354E]/42 transition-colors duration-300"
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#EDF6FB]/78 via-[#EDF6FB]/24 to-transparent pointer-events-none"
         />
 
         <PortalMorningSunrays variant="hero" />
-
-        <div
-          aria-hidden="true"
-          className={`hidden dark:block absolute -left-24 top-1/3 h-80 w-80 sm:h-96 sm:w-96 rounded-full blur-[110px] pointer-events-none transition-colors duration-700 ${slide.accent === 'solar'
-              ? 'dark:bg-[#E8C77A]/18'
-              : slide.accent === 'ev'
-                ? 'dark:bg-[#1FD17A]/16'
-                : 'dark:bg-[#3BA3E8]/20'
-            }`}
-        />
-        <div
-          aria-hidden="true"
-          className="hidden dark:block absolute -right-20 top-1/4 h-72 w-72 sm:h-88 sm:w-88 rounded-full dark:bg-[#E8C77A]/12 blur-[110px] pointer-events-none"
-        />
       </div>
 
       <div className="relative z-10 viya-container flex-1 flex items-center py-6 sm:py-12 lg:py-14">
@@ -428,7 +395,7 @@ function PortalHeroCarousel({
                   delay: prefersReduced ? 0 : 0.22,
                   ease: VIYA_EASE,
                 }}
-                className="mt-4 sm:mt-5 text-base sm:text-lg lg:text-xl font-medium text-[#29445F] dark:text-sky-100/95 max-w-2xl leading-relaxed"
+                className="mt-4 sm:mt-5 text-base sm:text-lg lg:text-xl font-medium text-[#2C455D] max-w-2xl leading-relaxed"
               >
                 {slide.summary}
               </motion.p>
@@ -465,7 +432,7 @@ function PortalHeroCarousel({
 
       <div className="relative z-20 viya-container pb-9 sm:pb-12 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div
-          className="inline-flex items-center gap-2 rounded-full border border-[#CBE0F3] dark:border-white/18 bg-white/85 dark:bg-[#081524]/60 px-3 py-2 backdrop-blur-md shadow-md"
+          className="inline-flex items-center gap-2 rounded-full border border-[#C5DECF] bg-white/92 px-3 py-2 backdrop-blur-md shadow-md"
           role="tablist"
           aria-label="Select hero slide"
         >
@@ -480,8 +447,8 @@ function PortalHeroCarousel({
                 aria-label={`Go to slide ${idx + 1}: ${s.titleHighlight}`}
                 onClick={() => setActiveIndex(idx)}
                 className={`relative h-2.5 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${selected
-                    ? 'w-10 sm:w-12 bg-[#D5E8F7] dark:bg-white/25'
-                    : 'w-2.5 bg-[#B8D4EC] hover:bg-[#1677C8]/60 dark:bg-white/35 dark:hover:bg-white/60'
+                    ? 'w-10 sm:w-12 bg-[#DCEBD2]'
+                    : 'w-2.5 bg-[#C5DECF] hover:bg-[#7A9B43]/70'
                   }`}
               >
                 {selected && (
@@ -494,23 +461,20 @@ function PortalHeroCarousel({
                       ease: 'linear',
                     }}
                     style={{ transformOrigin: 'left center' }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#1677C8] to-[#38A9E8] dark:from-[#55B5F2] dark:to-[#7DD3FC]"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#7A9B43]"
                   />
                 )}
               </button>
             );
           })}
-          <span className="ml-1.5 text-[11px] font-bold tabular-nums text-[#103253] dark:text-sky-100/90">
-            {slide.slideNumber} / 0{PORTAL_HERO_SLIDES.length}
-          </span>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#CBE0F3] dark:border-white/18 bg-white/85 dark:bg-[#081524]/60 p-1.5 backdrop-blur-md shadow-md">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#C5DECF] bg-white/92 p-1.5 backdrop-blur-md shadow-md">
           <button
             type="button"
             onClick={prevSlide}
             aria-label="Previous slide"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D5E8F7] dark:border-white/15 bg-[#F4FAFF] dark:bg-white/10 hover:bg-[#1677C8] hover:border-[#1677C8] dark:hover:bg-[#176EAD] dark:hover:border-[#55B5F2]/60 text-[#103253] hover:text-white dark:text-white/90 transition-all cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C5DECF] bg-[#F7FBF8] hover:bg-[#1B314B] hover:border-[#1B314B] text-[#182D46] hover:text-white transition-all cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -518,14 +482,14 @@ function PortalHeroCarousel({
             type="button"
             onClick={nextSlide}
             aria-label="Next slide"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D5E8F7] dark:border-white/15 bg-[#F4FAFF] dark:bg-white/10 hover:bg-[#1677C8] hover:border-[#1677C8] dark:hover:bg-[#176EAD] dark:hover:border-[#55B5F2]/60 text-[#103253] hover:text-white dark:text-white/90 transition-all cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C5DECF] bg-[#F7FBF8] hover:bg-[#1B314B] hover:border-[#1B314B] text-[#182D46] hover:text-white transition-all cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      <PortalLightSectionCurve fill="#EAF7FF" />
+      <PortalLightSectionCurve fill="#EDF6FB" />
     </section>
   );
 }
@@ -538,8 +502,8 @@ const PORTAL_PILLAR_ITEMS = [
     imageSrc: pillarMissionImg,
     imageSrcSet: `${pillarMissionSmImg} 768w, ${pillarMissionImg} 1376w`,
     imageAlt: 'Viya Electric solar energy landscape supporting our mission',
-    accentBar: 'from-[#D9A441] via-[#3199D5] to-[#7DD3FC]',
-    ringBorder: 'border-[#E8C77A]/60 dark:border-[#E8C77A]/35',
+    accentBar: 'from-[#1B314B] via-[#5D7A2F] to-[#7A9B43]',
+    ringBorder: 'border-[#CFE0B6]',
   },
   {
     id: 'charging',
@@ -548,8 +512,8 @@ const PORTAL_PILLAR_ITEMS = [
     imageSrc: pillarChargingImg,
     imageSrcSet: `${pillarChargingSmImg} 768w, ${pillarChargingImg} 1376w`,
     imageAlt: 'Viya EV fast charging station powering sustainable mobility',
-    accentBar: 'from-[#00A859] via-[#176EAD] to-[#55B5F2]',
-    ringBorder: 'border-[#00A859]/45 dark:border-[#1FD17A]/35',
+    accentBar: 'from-[#0D69AD] via-[#2E8E57] to-[#63C5EE]',
+    ringBorder: 'border-[#B6DBEC]',
   },
   {
     id: 'aim',
@@ -558,19 +522,19 @@ const PORTAL_PILLAR_ITEMS = [
     imageSrc: pillarAimImg,
     imageSrcSet: `${pillarAimSmImg} 768w, ${pillarAimImg} 1376w`,
     imageAlt: 'Integrated solar canopy and EV fast-charging hub representing Viya Electric AIM',
-    accentBar: 'from-[#D9A441] via-[#176EAD] to-[#00A859]',
-    ringBorder: 'border-[#3199D5]/45 dark:border-[#55B5F2]/35',
+    accentBar: 'from-[#7A9B43] via-[#0D69AD] to-[#1B314B]',
+    ringBorder: 'border-[#C5DECF]',
   },
 ];
 
 function OverviewPillarsShowcase({ prefersReduced }: { prefersReduced: boolean }) {
   return (
-    <div className="mt-14 lg:mt-18 pt-12 lg:pt-14 border-t viya-border">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 items-start">
+    <div className="mt-14 lg:mt-18 pt-12 lg:pt-14 border-t border-[#C5DECF]">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
         {PORTAL_PILLAR_ITEMS.map((item, idx) => (
           <motion.article
             key={item.id}
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{
@@ -578,29 +542,37 @@ function OverviewPillarsShowcase({ prefersReduced }: { prefersReduced: boolean }
               delay: prefersReduced ? 0 : idx * 0.1,
               ease: VIYA_EASE,
             }}
-            className="group flex flex-col items-center text-center pt-2"
+            className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#C5DECF] bg-gradient-to-b from-white via-[#F9FCF9] to-[#EFF6EA] p-5 sm:p-6 text-center shadow-[0_16px_38px_-18px_rgba(27,49,75,0.14)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#7A9B43] hover:shadow-[0_24px_48px_-16px_rgba(122,155,67,0.22)]"
           >
             <div
-              className={`w-40 sm:w-48 md:w-40 lg:w-48 xl:w-56 aspect-[4/3] mx-auto overflow-hidden rounded-2xl border ${item.ringBorder} bg-[#0F243A] shadow-md`}
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${item.accentBar} opacity-80 transition-opacity duration-300 group-hover:opacity-100`}
+            />
+            <div
+              className={`relative w-full aspect-[16/10] overflow-hidden rounded-xl border ${item.ringBorder} bg-[#0F243A] shadow-sm`}
             >
               <SafeImage
                 src={item.imageSrc}
                 srcSet={item.imageSrcSet}
-                sizes="(max-width: 767px) 192px, 224px"
+                sizes="(max-width: 767px) 90vw, 380px"
                 alt={item.imageAlt}
-                className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D253E]/35 via-transparent to-transparent"
               />
             </div>
 
-            <h3 className="mt-5 md:min-h-[3.25rem] flex items-center justify-center font-display text-lg sm:text-xl font-extrabold leading-snug tracking-tight viya-heading text-balance transition-colors duration-200 group-hover:text-[var(--viya-primary)]">
+            <h3 className="mt-5 md:min-h-[3rem] flex items-center justify-center font-display text-lg sm:text-xl font-extrabold leading-snug tracking-tight viya-heading text-balance transition-colors duration-200 group-hover:text-[var(--viya-primary)]">
               {item.heading}
             </h3>
 
             <div
-              className={`mx-auto mt-3.5 h-[2.5px] w-14 rounded-full bg-gradient-to-r ${item.accentBar} transition-all duration-500 group-hover:w-24`}
+              className={`mx-auto mt-3 h-[2.5px] w-14 rounded-full bg-gradient-to-r ${item.accentBar} transition-all duration-500 group-hover:w-24`}
             />
 
-            <p className="mt-4 text-sm sm:text-[15px] leading-[1.78] viya-body max-w-[36ch] md:max-w-[40ch] xl:max-w-[44ch] mx-auto text-pretty">
+            <p className="mt-4 text-sm sm:text-[15px] leading-[1.78] viya-body mx-auto text-pretty">
               {item.text}
             </p>
           </motion.article>
@@ -619,7 +591,7 @@ function CompanyOverviewSection() {
     <section
       id="company-overview"
       aria-labelledby="viya-company-overview-heading"
-      className="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-b from-[#FFFFFF] via-[#FFFFFF] to-[#F3FAFF]/90 dark:bg-none dark:viya-surface"
+      className="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-b from-[#FFFFFF] via-[#FAFDFB] to-[#EFF6EA]"
     >
       <AmbientDivisionField variant="portal" />
       <PortalMorningSunrays variant="overview" />
@@ -636,28 +608,28 @@ function CompanyOverviewSection() {
             className="flex flex-col justify-center gap-4 text-left"
           >
             <div className="inline-flex items-center gap-3">
-              <span className="h-[2px] w-8 rounded-full bg-gradient-to-r from-[#176EAD] to-[#55B5F2]" />
-              <p className="text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase viya-primary-text">
+              <span className="h-[2.5px] w-8 rounded-full bg-gradient-to-r from-[#7A9B43] to-[#0D69AD]" />
+              <p className="text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#5D7A2F]">
                 {COMPANY_INFO.tagline}
               </p>
             </div>
             <div>
               <h2
                 id="viya-company-overview-heading"
-                className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-[1.14] tracking-tight viya-heading"
+                className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-[1.14] tracking-tight text-[#182D46]"
               >
                 Viya Electric:{' '}
-                <span className="bg-gradient-to-r from-[#176EAD] to-[#3199D5] dark:from-[#55B5F2] dark:to-[#8BD3FA] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#0D69AD] via-[#2E8E57] to-[#7A9B43] bg-clip-text text-transparent">
                   Driving Sustainable Mobility
                 </span>
               </h2>
-              <div className="mt-3 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#176EAD] to-[#55B5F2]" />
+              <div className="mt-3 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#7A9B43]" />
             </div>
-            <div className="max-w-[520px] space-y-4 text-[15px] sm:text-base leading-relaxed viya-body">
+            <div className="max-w-[520px] space-y-4 text-[15px] sm:text-base leading-relaxed text-[#2C455D]">
               {COMPANY_OVERVIEW.paragraphs.map((p, idx) => (
                 <p
                   key={idx}
-                  className={idx === 0 ? 'text-[#1E3D5A] dark:text-[#E6F1FA] font-medium' : 'viya-body'}
+                  className={idx === 0 ? 'text-[#182D46] font-medium' : 'text-[#2C455D]'}
                 >
                   {p}
                 </p>
@@ -666,7 +638,7 @@ function CompanyOverviewSection() {
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 to="/ev/about-us/"
-                className="group inline-flex items-center gap-2 rounded-lg viya-btn-primary px-5 py-3 text-sm font-semibold whitespace-nowrap shadow-[0_10px_24px_-10px_rgba(23,110,173,0.55)]"
+                className="group inline-flex items-center gap-2 rounded-lg viya-btn-primary px-5 py-3 text-sm font-semibold whitespace-nowrap"
               >
                 <span>About Viya EV</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -692,7 +664,7 @@ function CompanyOverviewSection() {
             className="w-full min-[992px]:max-w-[560px] min-[992px]:justify-self-end flex flex-col"
           >
             <TiltSurface intensity={4.5} className="w-full min-[992px]:flex-1 min-[992px]:h-full">
-              <ImageMaskReveal className="group relative aspect-[16/10] min-[992px]:aspect-auto min-[992px]:h-full min-[992px]:min-h-[450px] w-full overflow-hidden rounded-3xl border border-[#CFE2F4] dark:border-[#36597B] bg-[#12263C] shadow-[0_22px_50px_-18px_rgba(21,58,89,0.24)] dark:shadow-[0_24px_54px_-18px_rgba(5,14,26,0.72)] transition-[border-color,box-shadow] duration-500 hover:border-[#3199D5]/75 dark:hover:border-[#55B5F2]/75">
+              <ImageMaskReveal className="group relative aspect-[16/10] min-[992px]:aspect-auto min-[992px]:h-full min-[992px]:min-h-[450px] w-full overflow-hidden rounded-3xl border border-[#C5DECF] bg-[#182D46] shadow-[0_22px_50px_-18px_rgba(27,49,75,0.24)] transition-[border-color,box-shadow] duration-500 hover:border-[#7A9B43]">
                 <ParallaxFrame offset={16} className="h-full w-full">
                   <SafeImage
                     src="/assets/viya/viya-office-ahmedabad.webp"
@@ -706,16 +678,16 @@ function CompanyOverviewSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#176EAD] via-[#3199D5] to-[#00A859] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#7A9B43] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081728]/90 via-[#0C2138]/25 to-transparent" />
-                <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 rounded-2xl border border-white/20 bg-[#0A1D32]/78 backdrop-blur-md p-3 sm:p-4 shadow-lg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#132338]/92 via-[#1B314B]/28 to-transparent" />
+                <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 rounded-2xl border border-white/20 bg-[#182D46]/84 backdrop-blur-md p-3 sm:p-4 shadow-lg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
                   <div className="flex items-start gap-2.5 sm:gap-3">
-                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3199D5]/25 border border-sky-300/35 text-sky-300 transition-transform duration-300 group-hover:scale-105">
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7A9B43]/30 border border-[#9BC155]/45 text-[#B4D873] transition-transform duration-300 group-hover:scale-105">
                       <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[10.5px] font-bold tracking-[0.15em] uppercase text-sky-300">
+                      <p className="text-[10.5px] font-bold tracking-[0.15em] uppercase text-[#6CC9EE]">
                         Corporate Headquarters
                       </p>
                       <p className="mt-1 text-xs sm:text-[13px] leading-snug text-white/95">
@@ -735,7 +707,7 @@ function CompanyOverviewSection() {
         <OverviewPillarsShowcase prefersReduced={prefersReduced} />
       </div>
 
-      <PortalLightSectionCurve fill="#EAF7FF" />
+      <PortalLightSectionCurve fill="#EDF6FB" />
     </section>
   );
 }
@@ -855,22 +827,21 @@ function DivisionShowcaseCard({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         aria-label={`${card.title} — ${card.ctaLabel}`}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-white dark:bg-[#1C3652]/95 transition-all duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#152B43] ${isEv
-            ? 'border-[#BCE4FA] dark:border-[#2C5D58] hover:border-[#00A859]/80 dark:hover:border-[#1FD17A]/80 shadow-[0_16px_40px_-14px_rgba(14,116,194,0.16)] dark:shadow-[0_18px_44px_-16px_rgba(4,16,30,0.62)] hover:shadow-[0_24px_54px_-14px_rgba(14,165,233,0.24)] dark:hover:shadow-[0_24px_54px_-16px_rgba(31,209,122,0.24)] focus-visible:ring-[#00A859] dark:focus-visible:ring-[#1FD17A]'
-            : 'border-[#CDE7FB] dark:border-[#5D523A] hover:border-[#38BDF8] dark:hover:border-[#E8C77A]/85 shadow-[0_16px_40px_-14px_rgba(14,116,194,0.14)] dark:shadow-[0_18px_44px_-16px_rgba(4,16,30,0.62)] hover:shadow-[0_24px_54px_-14px_rgba(56,189,248,0.24)] dark:hover:shadow-[0_24px_54px_-16px_rgba(232,199,122,0.25)] focus-visible:ring-[#D9A441] dark:focus-visible:ring-[#E8C77A]'
+        className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-white transition-all duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${isEv
+            ? 'border-[#B8DCEF] hover:border-[#0D69AD] shadow-[0_16px_40px_-14px_rgba(13,105,173,0.16)] hover:shadow-[0_24px_54px_-14px_rgba(13,105,173,0.24)] focus-visible:ring-[#0D69AD]'
+            : 'border-[#CFE0B6] hover:border-[#7A9B43] shadow-[0_16px_40px_-14px_rgba(122,155,67,0.16)] hover:shadow-[0_24px_54px_-14px_rgba(122,155,67,0.24)] focus-visible:ring-[#7A9B43]'
           }`}
       >
         <div
           aria-hidden="true"
           className={`h-[3px] w-full ${isEv
-              ? 'bg-gradient-to-r from-[#0F5793] via-[#176EAD] to-[#00A859]'
-              : 'bg-gradient-to-r from-[#C88E2B] via-[#E8C77A] to-[#F3D18B]'
+              ? 'bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#2E8E57]'
+              : 'bg-gradient-to-r from-[#5D7A2F] via-[#7A9B43] to-[#0D69AD]'
             }`}
         />
 
-        {/* Compact, framed rectangular visual container keeping text & image evenly balanced */}
         <div className="px-4 pt-4 sm:px-6 sm:pt-6">
-          <div className="relative h-44 sm:h-48 lg:h-[210px] xl:h-[222px] w-full overflow-hidden rounded-xl border border-[#DCEBF7] dark:border-[#2C4E70] bg-[#DCEBF7] dark:bg-[#152B43] shadow-sm">
+          <div className="relative h-44 sm:h-48 lg:h-[210px] xl:h-[222px] w-full overflow-hidden rounded-xl border border-[#C5DECF] bg-[#182D46] shadow-sm">
             <motion.div
               initial={
                 prefersReduced
@@ -907,18 +878,16 @@ function DivisionShowcaseCard({
               </motion.div>
             </motion.div>
 
-            {/* Soft atmospheric scrim along bottom for brand lockup legibility */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2B48]/70 via-[#12395D]/12 to-transparent dark:from-[#0A1D32]/78 dark:via-[#0F2A46]/18"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#182D46]/72 via-[#1B314B]/14 to-transparent"
             />
 
-            {/* Subtle luminous light gradient on hover */}
             <div
               aria-hidden="true"
               className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${isEv
-                  ? 'bg-gradient-to-tr from-[#0F5793]/20 via-transparent to-[#00A859]/16'
-                  : 'bg-gradient-to-tr from-[#D9A441]/20 via-transparent to-[#FFF3D6]/18'
+                  ? 'bg-gradient-to-tr from-[#0D69AD]/22 via-transparent to-[#2E8E57]/18'
+                  : 'bg-gradient-to-tr from-[#7A9B43]/22 via-transparent to-[#63C5EE]/18'
                 }`}
             />
 
@@ -958,21 +927,21 @@ function DivisionShowcaseCard({
           >
             <p
               className={`text-xs font-bold tracking-[0.14em] uppercase ${isEv
-                  ? 'text-[#0F5793] dark:text-[#55B5F2]'
-                  : 'text-[#9E6E19] dark:text-[#E8C77A]'
+                  ? 'text-[#0D69AD]'
+                  : 'text-[#5D7A2F]'
                 }`}
             >
               {card.kicker}
             </p>
             <h3
-              className={`mt-1.5 text-xl sm:text-2xl lg:text-[1.55rem] font-extrabold tracking-tight viya-heading transition-colors duration-200 ${isEv
-                  ? 'group-hover:text-[#0F5793] dark:group-hover:text-[#55B5F2]'
-                  : 'group-hover:text-[#9E6E19] dark:group-hover:text-[#E8C77A]'
+              className={`mt-1.5 text-xl sm:text-2xl lg:text-[1.55rem] font-extrabold tracking-tight text-[#182D46] transition-colors duration-200 ${isEv
+                  ? 'group-hover:text-[#0D69AD]'
+                  : 'group-hover:text-[#5D7A2F]'
                 }`}
             >
               {card.title}
             </h3>
-            <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed viya-body">
+            <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#2C455D]">
               {card.description}
             </p>
           </motion.div>
@@ -985,9 +954,9 @@ function DivisionShowcaseCard({
               delay: prefersReduced ? 0 : card.delay + 0.4,
               ease: VIYA_EASE,
             }}
-            className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-[#E1EEF8] dark:border-[#2E5073] flex flex-wrap items-center justify-between gap-3 sm:gap-4"
+            className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-[#D9E9DD] flex flex-wrap items-center justify-between gap-3 sm:gap-4"
           >
-            <span className="text-xs font-medium viya-muted">{card.capabilities}</span>
+            <span className="text-xs font-medium text-[#567084]">{card.capabilities}</span>
             <motion.span
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
               animate={
@@ -1003,8 +972,8 @@ function DivisionShowcaseCard({
               whileTap={prefersReduced ? undefined : { scale: 0.96, y: 0 }}
               transition={{ duration: 0.28, ease: VIYA_EASE }}
               className={`group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg px-5 py-2.5 text-sm font-bold whitespace-nowrap shrink-0 transition-[background-image,box-shadow,filter] duration-300 ${isEv
-                  ? 'bg-gradient-to-r from-[#0F5793] via-[#1374AD] to-[#00A859] group-hover:from-[#1265AA] group-hover:via-[#1685BF] group-hover:to-[#07BE68] text-white shadow-[0_8px_20px_-6px_rgba(0,168,89,0.42)] group-hover:shadow-[0_14px_28px_-6px_rgba(0,168,89,0.58)]'
-                  : 'bg-gradient-to-r from-[#C68A24] via-[#D89D36] to-[#E3B252] group-hover:from-[#B57B1A] group-hover:via-[#D1932C] group-hover:to-[#ECC065] dark:from-[#E8C77A] dark:to-[#D9AD59] dark:group-hover:from-[#F2D590] dark:group-hover:to-[#E2B968] text-white dark:text-[#1A222C] shadow-[0_8px_20px_-6px_rgba(217,164,65,0.42)] group-hover:shadow-[0_14px_28px_-6px_rgba(217,164,65,0.58)]'
+                  ? 'bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#2E8E57] text-white shadow-[0_8px_20px_-6px_rgba(13,105,173,0.42)] group-hover:shadow-[0_14px_28px_-6px_rgba(13,105,173,0.55)]'
+                  : 'bg-gradient-to-r from-[#5D7A2F] via-[#7A9B43] to-[#1B314B] text-white shadow-[0_8px_20px_-6px_rgba(93,122,47,0.42)] group-hover:shadow-[0_14px_28px_-6px_rgba(93,122,47,0.55)]'
                 }`}
             >
               <span
@@ -1038,7 +1007,7 @@ function CleanEnergyDivisionsSection({
       id="divisions"
       ref={sectionRef}
       aria-labelledby="viya-divisions-heading"
-      className="relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#EAF7FF] via-[#F3FAFF] to-[#DDF5FF]/65 dark:bg-none dark:viya-surface-secondary border-b border-[#CBE7FA] dark:border-[var(--viya-border)]"
+      className="relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#EDF6FB] via-[#F4F9F3] to-[#EAF5FA] border-b border-[#C5DECF]"
     >
       <PortalMorningSunrays variant="soft" />
       <div className="relative z-10 viya-container">
@@ -1048,16 +1017,16 @@ function CleanEnergyDivisionsSection({
           transition={{ duration: prefersReduced ? 0.25 : 0.68, ease: VIYA_EASE }}
           className="text-center max-w-3xl mx-auto"
         >
-          <p className="text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase viya-primary-text">
+          <p className="text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#5D7A2F]">
             {COMPANY_INFO.legalName}
           </p>
           <h2
             id="viya-divisions-heading"
-            className="mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.15] viya-heading text-balance"
+            className="mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.15] text-[#182D46] text-balance"
           >
             Choose Your Clean Energy Division
           </h2>
-          <p className="mt-4 text-base sm:text-[17px] viya-body leading-relaxed">
+          <p className="mt-4 text-base sm:text-[17px] text-[#2C455D] leading-relaxed">
             Select either division to enter its dedicated website, explore our flagship charging
             products and solar installations, and switch directly between EV Solutions and Solar
             Solutions at any time.
@@ -1070,7 +1039,7 @@ function CleanEnergyDivisionsSection({
               delay: prefersReduced ? 0 : 0.14,
               ease: VIYA_EASE,
             }}
-            className="mx-auto mt-5 h-[3px] w-24 origin-center rounded-full bg-gradient-to-r from-[#00A859] via-[#176EAD] to-[#D9A441]"
+            className="mx-auto mt-5 h-[3px] w-24 origin-center rounded-full bg-gradient-to-r from-[#7A9B43] via-[#0D69AD] to-[#1B314B]"
           />
         </motion.div>
 
@@ -1113,24 +1082,26 @@ export function PortalHome({
       <section
         id="enquiry"
         aria-labelledby="portal-enquiry-heading"
-        className="relative overflow-hidden py-14 lg:py-20 bg-gradient-to-b from-[#FFFFFF] via-[#F3FAFF] to-[#EAF7FF] dark:bg-none dark:viya-surface border-t border-[#CBE7FA] dark:border-[var(--viya-border)]"
+        className="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-[#FFFFFF] via-[#F4F9F3] to-[#EDF6FB] border-t border-[#C5DECF]"
       >
         <AmbientDivisionField variant="portal" />
         <PortalMorningSunrays variant="soft" />
         <div className="relative z-10 viya-container">
-          <ClipReveal className="text-center max-w-2xl mx-auto mb-8">
-            <p className="text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase viya-primary-text">
+          <ClipReveal className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-[#5D7A2F]">
               {COMPANY_INFO.legalName}
             </p>
             <h2
               id="portal-enquiry-heading"
-              className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight viya-heading"
+              className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#182D46]"
             >
               Make an Enquiry
             </h2>
-            <div className="mx-auto mt-3.5 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#00A859] via-[#176EAD] to-[#E8C77A]" />
+            <div className="mx-auto mt-3.5 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#7A9B43] via-[#0D69AD] to-[#1B314B]" />
           </ClipReveal>
-          <InquiryForm division="portal" heading="Send Your Enquiry" hideContactInfo />
+          <div className="mx-auto max-w-5xl rounded-3xl border border-[#C5DECF] bg-white/94 backdrop-blur-md shadow-[0_24px_64px_-24px_rgba(27,49,75,0.16)] p-2 sm:p-4">
+            <InquiryForm division="portal" heading="Send Your Enquiry" hideContactInfo />
+          </div>
         </div>
       </section>
     </div>

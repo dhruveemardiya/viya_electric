@@ -34,8 +34,12 @@ function EvLeaderEditorialProfile({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.65, delay: 0.06, ease: VIYA_EASE }}
-      className="group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
+      className="group relative overflow-hidden rounded-3xl border border-[#BFE5CC] bg-gradient-to-br from-white via-[#F6FCF8] to-[#EBF8EF] p-6 sm:p-9 lg:p-11 shadow-[0_22px_54px_-22px_rgba(4,120,59,0.16)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822] opacity-90"
+      />
       {/* Portrait Column */}
       <div
         className={`lg:col-span-5 flex justify-center ${
@@ -44,7 +48,11 @@ function EvLeaderEditorialProfile({
       >
         <div className="relative w-[236px] min-[375px]:w-64 sm:w-72 lg:w-[310px] xl:w-[340px] h-[290px] min-[375px]:h-[310px] sm:h-[340px] lg:h-[370px] xl:h-[400px]">
           <div
-            className={`h-full w-full overflow-hidden ${frameShapeClass} border border-[#CBE0F3]/80 dark:border-[#34567A] bg-gradient-to-b from-[#EAF4FD] via-[#ECF8F3] to-[#C7E3DE] dark:from-[#335A7C] dark:via-[#274A69] dark:to-[#1B344D] shadow-md`}
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-3 rounded-2xl bg-gradient-to-br from-[#76C822]/22 via-transparent to-[#00A651]/22 blur-xl opacity-75 transition-opacity duration-500 group-hover:opacity-100"
+          />
+          <div
+            className={`relative h-full w-full overflow-hidden ${frameShapeClass} border border-[#BFE5CC] bg-gradient-to-b from-[#EFFBF3] via-[#E5F6EB] to-[#CDECD8] shadow-lg`}
           >
             <SafeImage
               src={leader.evPhoto}
@@ -62,18 +70,18 @@ function EvLeaderEditorialProfile({
         }`}
       >
         <div className="text-center lg:text-left">
-          <span className="font-mono-tech text-xs font-bold tracking-[0.2em] uppercase text-[#00A859] dark:text-[#1FD17A]">
-            0{index + 1} · Board of Directors
+          <span className="inline-flex items-center rounded-full border border-[#00A651]/25 bg-[#EBF8EF] px-3 py-1 font-mono-tech text-[11px] font-bold tracking-[0.18em] uppercase text-[#04783B]">
+            Board of Directors
           </span>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#153A59] dark:text-[#F2F7FC]">
+          <h2 className="mt-2.5 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B3B24]">
             {leader.name}
           </h2>
-          <p className="mt-1.5 text-sm sm:text-base font-bold text-[#176EAD] dark:text-[#55B5F2]">
+          <p className="mt-1.5 text-sm sm:text-base font-bold text-[#009E4D]">
             ({leader.role})
           </p>
           <div
             aria-hidden="true"
-            className="mx-auto lg:mx-0 mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#00B557] via-[#3199D5] to-[#7DD3FC]"
+            className="mx-auto lg:mx-0 mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822]"
           />
         </div>
 
@@ -81,47 +89,47 @@ function EvLeaderEditorialProfile({
           <div
             role="tablist"
             aria-label={`${leader.name} profile sections`}
-            className="inline-flex items-center gap-5 min-[375px]:gap-7 border-b border-[#CEE1F2] dark:border-[#365B80]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE5CC] bg-[#ECF8F0] p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'about'}
               onClick={() => setActiveTab('about')}
-              className={`relative inline-flex min-h-[42px] items-center gap-2 px-1 pb-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'about'
-                  ? 'text-[#176EAD] dark:text-[#55B5F2]'
-                  : 'text-[#405B73] dark:text-[#C5D8EB] hover:text-[#153A59] dark:hover:text-white'
+                  ? 'text-white'
+                  : 'text-[#315D45] hover:text-[#0B3B24]'
               }`}
             >
-              <UserCheck className="h-4 w-4" />
-              <span>More about him</span>
               {activeTab === 'about' && (
                 <motion.span
                   layoutId={`leader-tab-line-${leader.id}`}
-                  className="absolute inset-x-0 -bottom-[1px] h-[2.5px] rounded-full bg-gradient-to-r from-[#176EAD] to-[#00A859]"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822] shadow-sm"
                 />
               )}
+              <UserCheck className="relative z-10 h-4 w-4" />
+              <span className="relative z-10">More about him</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'career'}
               onClick={() => setActiveTab('career')}
-              className={`relative inline-flex min-h-[42px] items-center gap-2 px-1 pb-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'career'
-                  ? 'text-[#176EAD] dark:text-[#55B5F2]'
-                  : 'text-[#405B73] dark:text-[#C5D8EB] hover:text-[#153A59] dark:hover:text-white'
+                  ? 'text-white'
+                  : 'text-[#315D45] hover:text-[#0B3B24]'
               }`}
             >
-              <Briefcase className="h-4 w-4" />
-              <span>Career</span>
               {activeTab === 'career' && (
                 <motion.span
                   layoutId={`leader-tab-line-${leader.id}`}
-                  className="absolute inset-x-0 -bottom-[1px] h-[2.5px] rounded-full bg-gradient-to-r from-[#176EAD] to-[#00A859]"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822] shadow-sm"
                 />
               )}
+              <Briefcase className="relative z-10 h-4 w-4" />
+              <span className="relative z-10">Career</span>
             </button>
           </div>
         </div>
@@ -135,7 +143,7 @@ function EvLeaderEditorialProfile({
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.25, ease: VIYA_EASE }}
-                className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#35526B] dark:text-[#D9E7F5]"
+                className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#214633]"
               >
                 {leader.aboutParagraphs.map((para, pIdx) => (
                   <p key={pIdx}>{para}</p>
@@ -148,7 +156,7 @@ function EvLeaderEditorialProfile({
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.25, ease: VIYA_EASE }}
-                className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#35526B] dark:text-[#D9E7F5]"
+                className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#214633]"
               >
                 {leader.careerParagraph && <p>{leader.careerParagraph}</p>}
                 {leader.careerItems && (
@@ -156,10 +164,13 @@ function EvLeaderEditorialProfile({
                     {leader.careerItems.map((milestone, mIdx) => (
                       <li
                         key={mIdx}
-                        className="flex items-start gap-3.5 pb-3.5 border-b last:border-b-0 last:pb-0 border-[#DCEBF8] dark:border-[#2E5073]"
+                        className="flex items-start gap-3.5 pb-3.5 border-b last:border-b-0 last:pb-0 border-[#D8EFE0]"
                       >
-                        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF4FD] dark:bg-[#234568] font-mono-tech text-[11px] font-bold text-[#176EAD] dark:text-[#66C0F4]">
-                          {String(mIdx + 1).padStart(2, '0')}
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8F7EE]"
+                        >
+                          <span className="h-2 w-2 rounded-full bg-[#00A651]" />
                         </span>
                         <span>{milestone}</span>
                       </li>
@@ -180,18 +191,18 @@ export function EvLeadership() {
 
   return (
     <div className="viya-surface pt-[76px] sm:pt-[84px]">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#F4FAFF] via-[#ECF8F3] to-[#E3F3FD] dark:from-[#1B344D] dark:via-[#22415E] dark:to-[#18334D] py-16 sm:py-20 lg:py-24 border-b viya-border">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#F4FBF6] via-[#EBF8EF] to-[#E1F4E7] py-16 sm:py-20 lg:py-24 border-b border-[#BFE5CC]">
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 260"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-45 dark:opacity-35"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-50"
         >
           <defs>
             <linearGradient id="evLeadershipHeaderArc" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#176EAD" stopOpacity="0" />
-              <stop offset="50%" stopColor="#00A859" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#3BA3E8" stopOpacity="0" />
+              <stop offset="0%" stopColor="#04783B" stopOpacity="0" />
+              <stop offset="50%" stopColor="#00A651" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#76C822" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path
@@ -210,19 +221,19 @@ export function EvLeadership() {
         </svg>
 
         <div className="relative z-10 viya-container">
-          <motion.p
+          <motion.div
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: VIYA_EASE }}
-            className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#00A859] dark:text-[#1FD17A]"
+            className="inline-flex items-center rounded-full border border-[#00A651]/25 bg-white/85 px-3.5 py-1 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#04783B] shadow-xs"
           >
             Viya EV Solutions · Executive Board
-          </motion.p>
+          </motion.div>
           <motion.h1
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.06, ease: VIYA_EASE }}
-            className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F375C] dark:text-[#F4FAFF]"
+            className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0B3B24]"
           >
             Leadership
           </motion.h1>
@@ -231,27 +242,20 @@ export function EvLeadership() {
             initial={reducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.72, delay: 0.14, ease: VIYA_EASE }}
-            className="mt-5 h-[3px] w-20 origin-left rounded-full bg-gradient-to-r from-[#00B557] via-[#3199D5] to-[#7DD3FC]"
+            className="mt-5 h-[3px] w-20 origin-left rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822]"
           />
         </div>
       </section>
 
       <section className="relative overflow-hidden py-16 lg:py-24 viya-surface">
-        <div className="relative z-10 viya-container space-y-16 lg:space-y-24">
+        <div className="relative z-10 viya-container space-y-10 lg:space-y-14">
           {LEADERSHIP_TEAM.map((leader, idx) => (
-            <React.Fragment key={leader.id}>
-              {idx > 0 && (
-                <div
-                  aria-hidden="true"
-                  className="h-px w-full bg-gradient-to-r from-transparent via-[#CBE0F3] dark:via-[#34567A] to-transparent"
-                />
-              )}
-              <EvLeaderEditorialProfile
-                leader={leader}
-                index={idx}
-                reducedMotion={reducedMotion}
-              />
-            </React.Fragment>
+            <EvLeaderEditorialProfile
+              key={leader.id}
+              leader={leader}
+              index={idx}
+              reducedMotion={reducedMotion}
+            />
           ))}
         </div>
       </section>
