@@ -49,21 +49,21 @@ export function InquiryForm({
 
   const accentBeamGradient =
     division === 'solar'
-      ? 'from-[#D9A441] via-[#E8C77A] to-[#87976A]'
+      ? 'from-[#184E8A] via-[#739A32] to-[#E3A02B]'
       : division === 'ev'
         ? 'from-[#04783B] via-[#00A651] to-[#76C822]'
         : 'from-[#1B314B] via-[#0D69AD] to-[#7A9B43]';
 
   const openSurfaceTint =
     division === 'solar'
-      ? 'bg-gradient-to-br from-[#FFF9EE]/75 via-[#FFFAF0]/50 to-transparent dark:from-[#304B62]/55 dark:via-[#263B50]/35 dark:to-transparent'
+      ? 'bg-gradient-to-br from-[#FFFDF8] via-[#F4F8FC] to-[#FFFFFF]'
       : division === 'ev'
         ? 'bg-gradient-to-br from-[#F4FBF6] via-[#EBF8EF] to-[#FFFFFF]'
         : 'bg-gradient-to-br from-[#F6FAF4] via-[#EFF7FC] to-[#FFFFFF]';
 
   const spotlightTint =
     division === 'solar'
-      ? 'rgba(232, 199, 122, 0.14)'
+      ? 'rgba(24, 78, 138, 0.12)'
       : division === 'portal'
         ? 'rgba(122, 155, 67, 0.13)'
         : 'rgba(0, 166, 81, 0.13)';
@@ -137,17 +137,23 @@ export function InquiryForm({
 
   const focusRingClass =
     division === 'solar'
-      ? 'focus:border-[#B8862D] dark:focus:border-[#E8C77A] focus:bg-[#FFF9EE]/90 dark:focus:bg-[#354F63]/75'
+      ? 'focus:border-[#184E8A] focus:bg-white'
       : division === 'ev'
         ? 'focus:border-[#00A651] focus:bg-white'
         : 'focus:border-[#7A9B43] focus:bg-white';
 
-  const inputBaseClass =
+  const baseFieldGeometry =
+    'w-full rounded-t-2xl border-0 border-b-2 px-4 py-3 text-sm sm:text-[15px] leading-5 viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none';
+
+  const inputSurfaceClass =
     division === 'portal'
-      ? 'w-full rounded-t-2xl border-0 border-b-2 bg-[#F5F9F6] px-4 py-3.5 text-sm sm:text-[15px] viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none'
+      ? 'bg-[#F5F9F6]'
       : division === 'ev'
-        ? 'w-full rounded-t-2xl border-0 border-b-2 bg-[#ECF8F0] px-4 py-3.5 text-sm sm:text-[15px] viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none'
-        : 'w-full rounded-t-2xl border-0 border-b-2 bg-[var(--viya-bg-secondary)]/60 dark:bg-white/[0.04] px-4 py-3.5 text-sm sm:text-[15px] viya-heading placeholder:text-[var(--viya-muted)] transition-all duration-200 focus:outline-none';
+        ? 'bg-[#ECF8F0]'
+        : 'bg-[#F2F7FC]';
+
+  const inputBaseClass = `${baseFieldGeometry} h-[50px] ${inputSurfaceClass}`;
+  const textareaBaseClass = `${baseFieldGeometry} h-[108px] min-h-[108px] ${inputSurfaceClass}`;
 
   return (
     <div
@@ -185,11 +191,11 @@ export function InquiryForm({
 
           <div className="relative z-10">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight viya-heading">
+              <div className="w-full">
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight leading-snug viya-heading">
                   {heading}
                 </h3>
-                <p className="mt-1.5 text-sm viya-muted max-w-2xl">
+                <p className="mt-1.5 text-sm leading-[1.6] viya-muted max-w-2xl sm:min-h-[45px]">
                   {division === 'solar'
                     ? 'We are eager to assist you at any time. Share your project or solar rooftop requirements below.'
                     : division === 'portal'
@@ -278,9 +284,9 @@ export function InquiryForm({
                   >
                     <label
                       htmlFor={`first-name-${division}`}
-                      className="block text-xs font-semibold viya-heading mb-1.5"
+                      className="block text-xs leading-4 font-semibold viya-heading mb-1.5"
                     >
-                      First Name <span className="text-rose-500 dark:text-rose-400">*</span>
+                      First Name <span className="leading-none text-rose-500">*</span>
                     </label>
                     <input
                       id={`first-name-${division}`}
@@ -294,7 +300,7 @@ export function InquiryForm({
                       placeholder="Enter first name"
                       className={`${inputBaseClass} ${
                         errors.firstName
-                          ? 'border-rose-500/80 dark:border-rose-400/75'
+                          ? 'border-rose-500/80'
                           : 'viya-border'
                       } ${focusRingClass}`}
                     />
@@ -305,7 +311,7 @@ export function InquiryForm({
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
                           transition={{ duration: 0.2 }}
-                          className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-300"
+                          className="mt-1.5 text-xs font-medium text-rose-600"
                         >
                           {errors.firstName}
                         </motion.p>
@@ -321,7 +327,7 @@ export function InquiryForm({
                   >
                     <label
                       htmlFor={`last-name-${division}`}
-                      className="block text-xs font-semibold viya-heading mb-1.5"
+                      className="block text-xs leading-4 font-semibold viya-heading mb-1.5"
                     >
                       Last Name
                     </label>
@@ -343,9 +349,9 @@ export function InquiryForm({
                   >
                     <label
                       htmlFor={`email-${division}`}
-                      className="block text-xs font-semibold viya-heading mb-1.5"
+                      className="block text-xs leading-4 font-semibold viya-heading mb-1.5"
                     >
-                      Email Address <span className="text-rose-500 dark:text-rose-400">*</span>
+                      Email Address <span className="leading-none text-rose-500">*</span>
                     </label>
                     <input
                       id={`email-${division}`}
@@ -359,7 +365,7 @@ export function InquiryForm({
                       placeholder="name@company.com"
                       className={`${inputBaseClass} ${
                         errors.email
-                          ? 'border-rose-500/80 dark:border-rose-400/75'
+                          ? 'border-rose-500/80'
                           : 'viya-border'
                       } ${focusRingClass}`}
                     />
@@ -370,7 +376,7 @@ export function InquiryForm({
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
                           transition={{ duration: 0.2 }}
-                          className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-300"
+                          className="mt-1.5 text-xs font-medium text-rose-600"
                         >
                           {errors.email}
                         </motion.p>
@@ -386,7 +392,7 @@ export function InquiryForm({
                   >
                     <label
                       htmlFor={`phone-${division}`}
-                      className="block text-xs font-semibold viya-heading mb-1.5"
+                      className="block text-xs leading-4 font-semibold viya-heading mb-1.5"
                     >
                       {division === 'solar' ? 'Phone Number' : 'Phone'}
                     </label>
@@ -401,7 +407,7 @@ export function InquiryForm({
                       placeholder="+91 98200 00000"
                       className={`${inputBaseClass} ${
                         errors.phone
-                          ? 'border-rose-500/80 dark:border-rose-400/75'
+                          ? 'border-rose-500/80'
                           : 'viya-border'
                       } ${focusRingClass}`}
                     />
@@ -412,7 +418,7 @@ export function InquiryForm({
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
                           transition={{ duration: 0.2 }}
-                          className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-300"
+                          className="mt-1.5 text-xs font-medium text-rose-600"
                         >
                           {errors.phone}
                         </motion.p>
@@ -427,22 +433,22 @@ export function InquiryForm({
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.42, delay: 0.2, ease: VIYA_EASE }}
                 >
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center justify-between mb-1.5 min-h-[16px]">
                     <label
                       htmlFor={`message-${division}`}
-                      className="block text-xs font-semibold viya-heading"
+                      className="block text-xs leading-4 font-semibold viya-heading"
                     >
-                      Message <span className="text-rose-500 dark:text-rose-400">*</span>
+                      Message <span className="leading-none text-rose-500">*</span>
                     </label>
                     {division === 'solar' && (
-                      <span className="font-mono-tech text-xs viya-muted">
+                      <span className="font-mono-tech text-xs leading-4 viya-muted">
                         {message.length} / {maxMessageLen}
                       </span>
                     )}
                   </div>
                   <textarea
                     id={`message-${division}`}
-                    rows={showSolarSideCard ? 4 : 3}
+                    rows={3}
                     maxLength={maxMessageLen}
                     required
                     value={message}
@@ -451,9 +457,9 @@ export function InquiryForm({
                       if (errors.message) setErrors((p) => ({ ...p, message: undefined }));
                     }}
                     placeholder="Write your enquiry regarding EV chargers, solar projects, or partnership..."
-                    className={`${inputBaseClass} resize-y ${
+                    className={`${textareaBaseClass} resize-y ${
                       errors.message
-                        ? 'border-rose-500/80 dark:border-rose-400/75'
+                        ? 'border-rose-500/80'
                         : 'viya-border'
                     } ${focusRingClass}`}
                   />
@@ -464,7 +470,7 @@ export function InquiryForm({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.2 }}
-                        className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-300"
+                        className="mt-1.5 text-xs font-medium text-rose-600"
                       >
                         {errors.message}
                       </motion.p>
@@ -475,9 +481,7 @@ export function InquiryForm({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4">
                   <button
                     type="submit"
-                    className={`group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full viya-btn-primary px-8 py-3.5 text-sm font-bold cursor-pointer whitespace-nowrap self-start ${
-                      division === 'solar' ? 'min-h-[46px]' : ''
-                    }`}
+                    className="group/btn relative inline-flex h-[48px] min-h-[48px] sm:min-w-[220px] items-center justify-center gap-2.5 overflow-hidden rounded-full viya-btn-primary px-8 py-3 text-sm font-bold leading-none cursor-pointer whitespace-nowrap self-start"
                   >
                     {division !== 'solar' && (
                       <span
@@ -490,13 +494,13 @@ export function InquiryForm({
                   </button>
 
                   {!showSolarSideCard && (
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm viya-muted">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm leading-5 viya-muted">
                       <a
                         href={`mailto:${COMPANY_INFO.email}`}
                         className={
                           division === 'solar'
-                            ? 'group/link viya-solar-link inline-flex items-center gap-1.5 font-semibold text-[#7A5212] dark:text-[#F3D18B] hover:text-[#242119] dark:hover:text-[#FFF8E8] break-all sm:break-normal'
-                            : 'inline-flex items-center gap-1.5 font-medium transition-colors duration-200 hover:text-[var(--viya-primary)] break-all sm:break-normal'
+                            ? 'group/link viya-solar-link inline-flex items-center gap-1.5 font-semibold text-[#184E8A] hover:text-[#739A32] break-all sm:break-normal'
+                            : 'group/link inline-flex items-center gap-1.5 font-semibold transition-colors duration-200 hover:text-[var(--viya-primary)] break-all sm:break-normal'
                         }
                       >
                         <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--viya-primary)] transition-transform duration-200 group-hover/link:scale-110" aria-hidden="true" />
@@ -509,8 +513,8 @@ export function InquiryForm({
                         href={`tel:${COMPANY_INFO.solarOfficePhone.replace(/\s+/g, '')}`}
                         className={
                           division === 'solar'
-                            ? 'group/link viya-solar-link inline-flex items-center gap-1.5 font-semibold text-[#7A5212] dark:text-[#F3D18B] hover:text-[#242119] dark:hover:text-[#FFF8E8]'
-                            : 'inline-flex items-center gap-1.5 font-medium transition-colors duration-200 hover:text-[var(--viya-primary)]'
+                            ? 'group/link viya-solar-link inline-flex items-center gap-1.5 font-semibold text-[#184E8A] hover:text-[#739A32]'
+                            : 'group/link inline-flex items-center gap-1.5 font-semibold transition-colors duration-200 hover:text-[var(--viya-primary)]'
                         }
                       >
                         <Phone className="h-3.5 w-3.5 shrink-0 text-[var(--viya-primary)] transition-transform duration-200 group-hover/link:scale-110" aria-hidden="true" />
@@ -534,7 +538,7 @@ export function InquiryForm({
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.75, delay: 0.1, ease: VIYA_EASE }}
-              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#F3D18B]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#628626] via-[#789D37] to-[#97C24B]"
             />
             <div>
               <h3 className="font-display text-2xl font-extrabold viya-heading">
@@ -559,7 +563,7 @@ export function InquiryForm({
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="mt-0.5 viya-solar-link text-sm font-semibold viya-heading hover:text-[#8F641D] dark:hover:text-[#F3D18B] break-words"
+                            className="mt-0.5 viya-solar-link text-sm font-semibold viya-heading hover:text-[#739A32] break-words"
                           >
                             <span>{item.value}</span>
                           </a>

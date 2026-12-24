@@ -20,7 +20,6 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { VIYA_EASE } from './MotionPrimitives';
-import { useTheme } from '../context/ThemeContext';
 
 export type CareerDivision = 'ev' | 'solar';
 
@@ -69,7 +68,7 @@ export function ViewVacancyButton({
       className={`group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
         isEv
           ? 'min-h-[42px] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822] text-white shadow-[0_10px_24px_-8px_rgba(0,166,81,0.48)] hover:shadow-[0_16px_32px_-8px_rgba(0,166,81,0.6)] focus-visible:ring-[#00A651]'
-          : 'min-h-[44px] viya-btn-primary focus-visible:ring-[#D9A441]'
+          : 'min-h-[44px] viya-btn-primary focus-visible:ring-[#739A32]'
       }`}
     >
       {isEv && (
@@ -123,7 +122,7 @@ export function VacancyOpeningCard({
         className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r transition-opacity duration-300 ${
           isEv
             ? 'from-[#04783B] via-[#00A651] to-[#76C822]'
-            : 'from-[#B8862D] via-[#D9A441] to-[#E8C77A]'
+            : 'from-[#184E8A] via-[#739A32] to-[#E3A02B]'
         } ${isSelected ? 'opacity-100' : 'opacity-45 group-hover:opacity-100'}`}
       />
 
@@ -184,7 +183,6 @@ interface VacancyDialogProps {
 
 export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps) {
   const reducedMotion = !!useReducedMotion();
-  const { isNight } = useTheme();
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const bodyScrollRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -317,7 +315,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
               onClose();
             }
           }}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#071320]/65 dark:bg-[#030A13]/78 backdrop-blur-md p-2.5 sm:p-6"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#071320]/65 backdrop-blur-md p-2.5 sm:p-6"
           data-viya-division={division}
         >
           <motion.div
@@ -330,12 +328,10 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
             transition={{ duration: reducedMotion ? 0 : 0.34, ease: VIYA_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative flex max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] w-full max-w-3xl flex-col overflow-hidden rounded-xl border shadow-[0_28px_80px_-16px_rgba(7,20,36,0.48)] ${
+            className={`relative flex max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] w-full max-w-3xl flex-col overflow-hidden rounded-xl border shadow-[0_28px_80px_-16px_rgba(14,41,75,0.42)] ${
               isEv
                 ? 'border-[#BFE5CC] bg-[#FFFFFF]'
-                : isNight
-                  ? 'border-[#4A637B] bg-[#1E3145]'
-                  : 'border-[#E6D3AA] bg-[#FFFDF8]'
+                : 'border-[#D5E1EC] bg-[#FFFFFF]'
             }`}
           >
             <div
@@ -343,7 +339,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
               className={`h-1 w-full shrink-0 bg-gradient-to-r ${
                 isEv
                   ? 'from-[#04783B] via-[#00A651] to-[#76C822]'
-                  : 'from-[#B8862D] via-[#E8C77A] to-[#87976A]'
+                  : 'from-[#184E8A] via-[#739A32] to-[#E3A02B]'
               }`}
             />
 
@@ -351,19 +347,13 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
               className={`relative shrink-0 overflow-hidden px-5 py-5 sm:px-8 sm:py-6 ${
                 isEv
                   ? 'border-b border-[#BFE5CC] bg-gradient-to-br from-[#FFFFFF] via-[#F4FBF6] to-[#E8F7EE] text-[#0B3B24]'
-                  : isNight
-                    ? 'border-b border-[#3D5770] bg-gradient-to-br from-[#233242] via-[#2D3E4F] to-[#3A4A59] text-white'
-                    : 'border-b border-[#E9DFC9] bg-gradient-to-br from-[#FFFDF7] via-[#FFF7E4] to-[#FCEFD2] text-[#2F2A1F]'
+                  : 'border-b border-[#D5E1EC] bg-gradient-to-br from-[#FFFFFF] via-[#F2F7FC] to-[#FCFBF4] text-[#0E294B]'
               }`}
             >
               <div
                 aria-hidden="true"
                 className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-3xl ${
-                  isEv
-                    ? 'bg-[#76C822]/22'
-                    : isNight
-                      ? 'bg-[#E8C77A]/22'
-                      : 'bg-[#E8C77A]/35'
+                  isEv ? 'bg-[#76C822]/22' : 'bg-[#F3C852]/28'
                 }`}
               />
 
@@ -371,11 +361,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                 <div className="min-w-0">
                   <p
                     className={`text-xs font-semibold tracking-wide ${
-                      isEv
-                        ? 'text-[#009E4D]'
-                        : isNight
-                          ? 'text-[#F3D18B]'
-                          : 'text-[#9A6814]'
+                      isEv ? 'text-[#009E4D]' : 'text-[#184E8A]'
                     }`}
                   >
                     {vacancy.organization} · {vacancy.department}
@@ -383,11 +369,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   <h2
                     id="vacancy-dialog-title"
                     className={`mt-1.5 font-display text-xl sm:text-2xl lg:text-[1.75rem] font-extrabold leading-snug tracking-tight text-balance ${
-                      isEv
-                        ? 'text-[#0B3B24]'
-                        : isNight
-                          ? 'text-white'
-                          : 'text-[#2B271E]'
+                      isEv ? 'text-[#0B3B24]' : 'text-[#0E294B]'
                     }`}
                   >
                     {vacancy.title}
@@ -402,9 +384,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   className={
                     isEv
                       ? 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#BFE5CC] bg-white text-[#0B3B24] shadow-xs transition-colors duration-200 hover:border-[#00A651] hover:bg-[#EBF8EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A651] cursor-pointer'
-                      : isNight
-                        ? 'group/close viya-solar-icon-btn inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white hover:border-[#F3D18B]/75 hover:bg-[#F3D18B]/20 hover:text-[#FFF8E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D18B] cursor-pointer'
-                        : 'group/close viya-solar-icon-btn inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E2CFA3] bg-white text-[#2F2A1F] shadow-xs hover:border-[#B8862D] hover:bg-[#FFF3D9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8862D] cursor-pointer'
+                      : 'group/close viya-solar-icon-btn inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D5E1EC] bg-white text-[#0E294B] shadow-xs hover:border-[#184E8A] hover:bg-[#F2F7FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#184E8A] cursor-pointer'
                   }
                 >
                   <X
@@ -420,18 +400,12 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   className={`rounded-xl border px-3 py-2.5 backdrop-blur-sm ${
                     isEv
                       ? 'border-[#BFE5CC] bg-white/95'
-                      : isNight
-                        ? 'border-white/15 bg-white/10'
-                        : 'border-[#E6D3AA] bg-white/90 shadow-xs'
+                      : 'border-[#D5E1EC] bg-white/95'
                   }`}
                 >
                   <p
                     className={`flex items-center gap-1.5 ${
-                      isEv
-                        ? 'text-[#4B6E5B]'
-                        : isNight
-                          ? 'text-white/75'
-                          : 'text-[#6E5C3E]'
+                      isEv ? 'text-[#4B6E5B]' : 'text-[#184E8A]'
                     }`}
                   >
                     <MapPin className="h-3.5 w-3.5 shrink-0" />
@@ -439,11 +413,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   </p>
                   <p
                     className={`mt-1 font-semibold leading-snug ${
-                      isEv
-                        ? 'text-[#0B3B24]'
-                        : isNight
-                          ? 'text-white'
-                          : 'text-[#2B271E]'
+                      isEv ? 'text-[#0B3B24]' : 'text-[#0E294B]'
                     }`}
                   >
                     {vacancy.location}
@@ -454,18 +424,12 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   className={`rounded-xl border px-3 py-2.5 backdrop-blur-sm ${
                     isEv
                       ? 'border-[#BFE5CC] bg-white/95'
-                      : isNight
-                        ? 'border-white/15 bg-white/10'
-                        : 'border-[#E6D3AA] bg-white/90 shadow-xs'
+                      : 'border-[#D5E1EC] bg-white/95'
                   }`}
                 >
                   <p
                     className={`flex items-center gap-1.5 ${
-                      isEv
-                        ? 'text-[#4B6E5B]'
-                        : isNight
-                          ? 'text-white/75'
-                          : 'text-[#6E5C3E]'
+                      isEv ? 'text-[#4B6E5B]' : 'text-[#739A32]'
                     }`}
                   >
                     <Briefcase className="h-3.5 w-3.5 shrink-0" />
@@ -473,11 +437,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   </p>
                   <p
                     className={`mt-1 font-semibold leading-snug ${
-                      isEv
-                        ? 'text-[#0B3B24]'
-                        : isNight
-                          ? 'text-white'
-                          : 'text-[#2B271E]'
+                      isEv ? 'text-[#0B3B24]' : 'text-[#0E294B]'
                     }`}
                   >
                     {vacancy.employmentType}
@@ -488,18 +448,12 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   className={`rounded-xl border px-3 py-2.5 backdrop-blur-sm ${
                     isEv
                       ? 'border-[#BFE5CC] bg-white/95'
-                      : isNight
-                        ? 'border-white/15 bg-white/10'
-                        : 'border-[#E6D3AA] bg-white/90 shadow-xs'
+                      : 'border-[#D5E1EC] bg-white/95'
                   }`}
                 >
                   <p
                     className={`flex items-center gap-1.5 ${
-                      isEv
-                        ? 'text-[#4B6E5B]'
-                        : isNight
-                          ? 'text-white/75'
-                          : 'text-[#6E5C3E]'
+                      isEv ? 'text-[#4B6E5B]' : 'text-[#184E8A]'
                     }`}
                   >
                     <Clock className="h-3.5 w-3.5 shrink-0" />
@@ -507,11 +461,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   </p>
                   <p
                     className={`mt-1 font-semibold leading-snug ${
-                      isEv
-                        ? 'text-[#0B3B24]'
-                        : isNight
-                          ? 'text-white'
-                          : 'text-[#2B271E]'
+                      isEv ? 'text-[#0B3B24]' : 'text-[#0E294B]'
                     }`}
                   >
                     {vacancy.experience}
@@ -522,18 +472,12 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   className={`rounded-xl border px-3 py-2.5 backdrop-blur-sm ${
                     isEv
                       ? 'border-[#BFE5CC] bg-white/95'
-                      : isNight
-                        ? 'border-white/15 bg-white/10'
-                        : 'border-[#E6D3AA] bg-white/90 shadow-xs'
+                      : 'border-[#D5E1EC] bg-white/95'
                   }`}
                 >
                   <p
                     className={`flex items-center gap-1.5 ${
-                      isEv
-                        ? 'text-[#4B6E5B]'
-                        : isNight
-                          ? 'text-white/75'
-                          : 'text-[#6E5C3E]'
+                      isEv ? 'text-[#4B6E5B]' : 'text-[#739A32]'
                     }`}
                   >
                     {vacancy.qualifications ? (
@@ -545,11 +489,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   </p>
                   <p
                     className={`mt-1 font-semibold leading-snug ${
-                      isEv
-                        ? 'text-[#0B3B24]'
-                        : isNight
-                          ? 'text-white'
-                          : 'text-[#2B271E]'
+                      isEv ? 'text-[#0B3B24]' : 'text-[#0E294B]'
                     }`}
                   >
                     {vacancy.qualifications || vacancy.datePosted}
@@ -561,11 +501,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
             <div
               ref={bodyScrollRef}
               className={`flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-8 sm:py-7 ${
-                isEv
-                  ? 'bg-[#FFFFFF]'
-                  : isNight
-                    ? 'bg-[#1E3145]'
-                    : 'bg-[#FFFDF8]'
+                isEv ? 'bg-[#FFFFFF]' : 'bg-[#FCFBF6]'
               }`}
             >
               <AnimatePresence mode="wait">
@@ -706,9 +642,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                         className={`flex h-10 w-10 items-center justify-center rounded-xl border shrink-0 ${
                           isEv
                             ? 'border-[#BFE5CC] bg-[#EBF8EF] text-[#00A651]'
-                            : isNight
-                              ? 'border-[#4A637B] bg-[#263B50] text-[#F3D18B]'
-                              : 'border-[#E6D3AA] bg-[#FFF4DA] text-[#B8862D]'
+                            : 'border-[#D5CEBA] bg-[#EFECE0] text-[#739A32]'
                         }`}
                       >
                         <Briefcase className="h-4 w-4" />
@@ -716,22 +650,14 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                       <div>
                         <h3
                           className={`font-display text-base sm:text-lg font-extrabold ${
-                            isEv
-                              ? 'text-[#0B3B24]'
-                              : isNight
-                                ? 'text-[#FFF8E8]'
-                                : 'text-[#2B271E]'
+                            isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                           }`}
                         >
                           Apply for {vacancy.title}
                         </h3>
                         <p
                           className={`text-xs ${
-                            isEv
-                              ? 'text-[#4B6E5B]'
-                              : isNight
-                                ? 'text-[#D6DFE8]'
-                                : 'text-[#6A5D46]'
+                            isEv ? 'text-[#4B6E5B]' : 'text-[#4D5D61]'
                           }`}
                         >
                           Complete your details below to prepare a direct application to HR.
@@ -744,9 +670,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                         className={`mt-6 rounded-2xl border p-6 space-y-4 ${
                           isEv
                             ? 'border-[#BFE5CC] bg-[#F4FBF6]'
-                            : isNight
-                              ? 'border-[#4A637B] bg-[#263B50]'
-                              : 'border-[#E6D3AA] bg-[#FFF9EE]'
+                            : 'border-[#DCD6C4] bg-white'
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -758,22 +682,14 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                           <div>
                             <h4
                               className={`font-display text-base font-bold ${
-                                isEv
-                                  ? 'text-[#0B3B24]'
-                                  : isNight
-                                    ? 'text-[#FFF8E8]'
-                                    : 'text-[#2B271E]'
+                                isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                               }`}
                             >
                               Application Ready to Send
                             </h4>
                             <p
                               className={`mt-1.5 text-sm leading-relaxed ${
-                                isEv
-                                  ? 'text-[#214633]'
-                                  : isNight
-                                    ? 'text-[#DCE3EA]'
-                                    : 'text-[#4A4234]'
+                                isEv ? 'text-[#214633]' : 'text-[#3D4D51]'
                               }`}
                             >
                               Your details for <span className="font-semibold">{vacancy.title}</span>{' '}
@@ -824,14 +740,10 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                           <label
                             htmlFor="vacancy-app-name"
                             className={`block text-xs font-semibold mb-1.5 ${
-                              isEv
-                                ? 'text-[#0B3B24]'
-                                : isNight
-                                  ? 'text-[#FFF8E8]'
-                                  : 'text-[#2B271E]'
+                              isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                             }`}
                           >
-                            Name <span className="text-rose-600 dark:text-rose-400">*</span>
+                            Name <span className="text-rose-600">*</span>
                           </label>
                           <input
                             id="vacancy-app-name"
@@ -843,13 +755,11 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                             className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus:outline-none ${
                               isEv
                                 ? 'border-[#BFE5CC] bg-white text-[#0B3B24] placeholder:text-[#668B76] hover:border-[#00A651]/70 focus:border-[#00A651] focus:ring-2 focus:ring-[#00A651]/20'
-                                : isNight
-                                  ? 'border-[#4A637B] bg-[#263B50] text-[#FFF8E8] placeholder:text-[#AFC0D0] focus:border-[#E8C77A] focus:ring-2 focus:ring-[#E8C77A]/20'
-                                  : 'border-[#DFC896] bg-white text-[#2B271E] placeholder:text-[#7A6F5A] hover:border-[#C9A44E] focus:border-[#B8862D] focus:ring-2 focus:ring-[#D9A441]/25'
+                                : 'border-[#DCD6C4] bg-white text-[#182B31] placeholder:text-[#627276] hover:border-[#739A32]/70 focus:border-[#739A32] focus:ring-2 focus:ring-[#739A32]/20'
                             }`}
                           />
                           {errors.name && (
-                            <p className="mt-1 text-xs text-rose-600 dark:text-rose-300">
+                            <p className="mt-1 text-xs text-rose-600">
                               {errors.name}
                             </p>
                           )}
@@ -860,14 +770,10 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                             <label
                               htmlFor="vacancy-app-email"
                               className={`block text-xs font-semibold mb-1.5 ${
-                                isEv
-                                  ? 'text-[#0B3B24]'
-                                  : isNight
-                                    ? 'text-[#FFF8E8]'
-                                    : 'text-[#2B271E]'
+                                isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                               }`}
                             >
-                              E-Mail <span className="text-rose-600 dark:text-rose-400">*</span>
+                              E-Mail <span className="text-rose-600">*</span>
                             </label>
                             <input
                               id="vacancy-app-email"
@@ -879,13 +785,11 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                               className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus:outline-none ${
                                 isEv
                                   ? 'border-[#BFE5CC] bg-white text-[#0B3B24] placeholder:text-[#668B76] hover:border-[#00A651]/70 focus:border-[#00A651] focus:ring-2 focus:ring-[#00A651]/20'
-                                  : isNight
-                                    ? 'border-[#4A637B] bg-[#263B50] text-[#FFF8E8] placeholder:text-[#AFC0D0] focus:border-[#E8C77A] focus:ring-2 focus:ring-[#E8C77A]/20'
-                                    : 'border-[#DFC896] bg-white text-[#2B271E] placeholder:text-[#7A6F5A] hover:border-[#C9A44E] focus:border-[#B8862D] focus:ring-2 focus:ring-[#D9A441]/25'
+                                  : 'border-[#DCD6C4] bg-white text-[#182B31] placeholder:text-[#627276] hover:border-[#739A32]/70 focus:border-[#739A32] focus:ring-2 focus:ring-[#739A32]/20'
                               }`}
                             />
                             {errors.email && (
-                              <p className="mt-1 text-xs text-rose-600 dark:text-rose-300">
+                              <p className="mt-1 text-xs text-rose-600">
                                 {errors.email}
                               </p>
                             )}
@@ -895,15 +799,11 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                             <label
                               htmlFor="vacancy-app-phone"
                               className={`block text-xs font-semibold mb-1.5 ${
-                                isEv
-                                  ? 'text-[#0B3B24]'
-                                  : isNight
-                                    ? 'text-[#FFF8E8]'
-                                    : 'text-[#2B271E]'
+                                isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                               }`}
                             >
                               {vacancy.includeCtcFields ? 'Phone/Mobile No.' : 'Phone'}{' '}
-                              <span className="text-rose-600 dark:text-rose-400">*</span>
+                              <span className="text-rose-600">*</span>
                             </label>
                             <input
                               id="vacancy-app-phone"
@@ -915,13 +815,11 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                               className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus:outline-none ${
                                 isEv
                                   ? 'border-[#BFE5CC] bg-white text-[#0B3B24] placeholder:text-[#668B76] hover:border-[#00A651]/70 focus:border-[#00A651] focus:ring-2 focus:ring-[#00A651]/20'
-                                  : isNight
-                                    ? 'border-[#4A637B] bg-[#263B50] text-[#FFF8E8] placeholder:text-[#AFC0D0] focus:border-[#E8C77A] focus:ring-2 focus:ring-[#E8C77A]/20'
-                                    : 'border-[#DFC896] bg-white text-[#2B271E] placeholder:text-[#7A6F5A] hover:border-[#C9A44E] focus:border-[#B8862D] focus:ring-2 focus:ring-[#D9A441]/25'
+                                  : 'border-[#DCD6C4] bg-white text-[#182B31] placeholder:text-[#627276] hover:border-[#739A32]/70 focus:border-[#739A32] focus:ring-2 focus:ring-[#739A32]/20'
                               }`}
                             />
                             {errors.phone && (
-                              <p className="mt-1 text-xs text-rose-600 dark:text-rose-300">
+                              <p className="mt-1 text-xs text-rose-600">
                                 {errors.phone}
                               </p>
                             )}
@@ -934,11 +832,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                               <label
                                 htmlFor="vacancy-app-current-ctc"
                                 className={`block text-xs font-semibold mb-1.5 ${
-                                  isEv
-                                    ? 'text-[#0B3B24]'
-                                    : isNight
-                                      ? 'text-[#FFF8E8]'
-                                      : 'text-[#2B271E]'
+                                  isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                                 }`}
                               >
                                 Current CTC
@@ -952,9 +846,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                                 className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus:outline-none ${
                                   isEv
                                     ? 'border-[#BFE5CC] bg-white text-[#0B3B24] placeholder:text-[#668B76] focus:border-[#00A651] focus:ring-2 focus:ring-[#00A651]/20'
-                                    : isNight
-                                      ? 'border-[#4A637B] bg-[#263B50] text-[#FFF8E8] placeholder:text-[#AFC0D0] focus:border-[#E8C77A] focus:ring-2 focus:ring-[#E8C77A]/20'
-                                      : 'border-[#DFC896] bg-white text-[#2B271E] placeholder:text-[#7A6F5A] hover:border-[#C9A44E] focus:border-[#B8862D] focus:ring-2 focus:ring-[#D9A441]/25'
+                                    : 'border-[#DCD6C4] bg-white text-[#182B31] placeholder:text-[#627276] hover:border-[#739A32]/70 focus:border-[#739A32] focus:ring-2 focus:ring-[#739A32]/20'
                                 }`}
                               />
                             </div>
@@ -962,11 +854,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                               <label
                                 htmlFor="vacancy-app-expected-ctc"
                                 className={`block text-xs font-semibold mb-1.5 ${
-                                  isEv
-                                    ? 'text-[#0B3B24]'
-                                    : isNight
-                                      ? 'text-[#FFF8E8]'
-                                      : 'text-[#2B271E]'
+                                  isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                                 }`}
                               >
                                 Expected CTC
@@ -980,9 +868,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                                 className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus:outline-none ${
                                   isEv
                                     ? 'border-[#BFE5CC] bg-white text-[#0B3B24] placeholder:text-[#668B76] focus:border-[#00A651] focus:ring-2 focus:ring-[#00A651]/20'
-                                    : isNight
-                                      ? 'border-[#4A637B] bg-[#263B50] text-[#FFF8E8] placeholder:text-[#AFC0D0] focus:border-[#E8C77A] focus:ring-2 focus:ring-[#E8C77A]/20'
-                                      : 'border-[#DFC896] bg-white text-[#2B271E] placeholder:text-[#7A6F5A] hover:border-[#C9A44E] focus:border-[#B8862D] focus:ring-2 focus:ring-[#D9A441]/25'
+                                    : 'border-[#DCD6C4] bg-white text-[#182B31] placeholder:text-[#627276] hover:border-[#739A32]/70 focus:border-[#739A32] focus:ring-2 focus:ring-[#739A32]/20'
                                 }`}
                               />
                             </div>
@@ -993,11 +879,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                           <label
                             htmlFor="vacancy-app-letter"
                             className={`block text-xs font-semibold mb-1.5 ${
-                              isEv
-                                ? 'text-[#0B3B24]'
-                                : isNight
-                                  ? 'text-[#FFF8E8]'
-                                  : 'text-[#2B271E]'
+                              isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                             }`}
                           >
                             {vacancy.includeCtcFields
@@ -1013,9 +895,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                             className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus:outline-none resize-y ${
                               isEv
                                 ? 'border-[#BFE5CC] bg-white text-[#0B3B24] placeholder:text-[#668B76] hover:border-[#00A651]/70 focus:border-[#00A651] focus:ring-2 focus:ring-[#00A651]/20'
-                                : isNight
-                                  ? 'border-[#4A637B] bg-[#263B50] text-[#FFF8E8] placeholder:text-[#AFC0D0] focus:border-[#E8C77A] focus:ring-2 focus:ring-[#E8C77A]/20'
-                                  : 'border-[#DFC896] bg-white text-[#2B271E] placeholder:text-[#7A6F5A] hover:border-[#C9A44E] focus:border-[#B8862D] focus:ring-2 focus:ring-[#D9A441]/25'
+                                : 'border-[#DCD6C4] bg-white text-[#182B31] placeholder:text-[#627276] hover:border-[#739A32]/70 focus:border-[#739A32] focus:ring-2 focus:ring-[#739A32]/20'
                             }`}
                           />
                         </div>
@@ -1024,11 +904,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                           <label
                             htmlFor="vacancy-app-cv"
                             className={`block text-xs font-semibold mb-1.5 ${
-                              isEv
-                                ? 'text-[#0B3B24]'
-                                : isNight
-                                  ? 'text-[#FFF8E8]'
-                                  : 'text-[#2B271E]'
+                              isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                             }`}
                           >
                             Add CV &amp; Documents
@@ -1038,18 +914,12 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                             className={
                               isEv
                                 ? 'flex items-center justify-between gap-3 rounded-xl border border-dashed border-[#9BD7AE] bg-[#F4FBF6] px-4 py-3 text-sm cursor-pointer hover:border-[#00A651] hover:bg-[#EBF8EF] transition-colors'
-                                : isNight
-                                  ? 'group/cv flex min-h-[46px] items-center justify-between gap-3 rounded-xl border border-dashed border-[#4A637B] bg-[#263B50] px-4 py-3 text-sm cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#E8C77A] hover:bg-[#2F4860] active:scale-[0.99]'
-                                  : 'group/cv flex min-h-[46px] items-center justify-between gap-3 rounded-xl border border-dashed border-[#D8BF84] bg-[#FFF8E8] px-4 py-3 text-sm cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#B8862D] hover:bg-[#FFF2D4] active:scale-[0.99]'
+                                : 'group/cv flex min-h-[46px] items-center justify-between gap-3 rounded-xl border border-dashed border-[#BFB8A4] bg-white px-4 py-3 text-sm cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#739A32] hover:bg-[#F3F8EB] active:scale-[0.99]'
                             }
                           >
                             <span
                               className={`flex items-center gap-2.5 min-w-0 truncate ${
-                                isEv
-                                  ? 'text-[#214633]'
-                                  : isNight
-                                    ? 'text-[#DCE3EA]'
-                                    : 'text-[#4A4234]'
+                                isEv ? 'text-[#214633]' : 'text-[#3D4D51]'
                               }`}
                             >
                               {cvFile ? (
@@ -1057,11 +927,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                                   <FileCheck2 className="h-4 w-4 text-[#00A651] shrink-0" />
                                   <span
                                     className={`truncate font-medium ${
-                                      isEv
-                                        ? 'text-[#0B3B24]'
-                                        : isNight
-                                          ? 'text-white'
-                                          : 'text-[#2B271E]'
+                                      isEv ? 'text-[#0B3B24]' : 'text-[#182B31]'
                                     }`}
                                   >
                                     {cvFile}
@@ -1071,9 +937,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                                 <>
                                   <Upload
                                     className={`h-4 w-4 shrink-0 transition-transform duration-300 group-hover/cv:-translate-y-0.5 ${
-                                      isEv
-                                        ? 'text-[#00A651]'
-                                        : 'text-[#B8862D] dark:text-[#E8C77A]'
+                                      isEv ? 'text-[#00A651]' : 'text-[#739A32]'
                                     }`}
                                   />
                                   <span>Select CV / Resume (PDF, DOC, DOCX)</span>
@@ -1084,9 +948,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                               className={`text-xs font-semibold shrink-0 ${
                                 isEv
                                   ? 'rounded-lg border border-[#BFE5CC] bg-white px-3 py-1 text-[#04783B]'
-                                  : isNight
-                                    ? 'rounded-lg border border-[#637487] bg-[#1E3145] px-3 py-1 text-[#F3D18B] transition-colors duration-200 group-hover/cv:border-[#E8C77A] group-hover/cv:bg-[#354F63]'
-                                    : 'rounded-lg border border-[#DFC896] bg-white px-3 py-1 text-[#7A5212] transition-colors duration-200 group-hover/cv:border-[#B8862D] group-hover/cv:bg-[#FCE8BC]'
+                                  : 'rounded-lg border border-[#DCD6C4] bg-[#FAF7EE] px-3 py-1 text-[#5E8225] transition-colors duration-200 group-hover/cv:border-[#739A32] group-hover/cv:bg-[#EFF5E4]'
                               }`}
                             >
                               Browse
@@ -1111,9 +973,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
               className={`shrink-0 border-t px-5 py-3.5 sm:px-8 sm:py-4 ${
                 isEv
                   ? 'border-[#BFE5CC] bg-[#F4FBF6]'
-                  : isNight
-                    ? 'border-[#3D5770] bg-[#233548]'
-                    : 'border-[#E9DFC9] bg-[#FFF8E8]'
+                  : 'border-[#D5E1EC] bg-[#F2F7FC]'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1121,11 +981,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                   <>
                     <p
                       className={`hidden sm:block text-xs ${
-                        isEv
-                          ? 'text-[#4B6E5B]'
-                          : isNight
-                            ? 'text-[#C8D4E0]'
-                            : 'text-[#6A5D46]'
+                        isEv ? 'text-[#4B6E5B]' : 'text-[#4D5D61]'
                       }`}
                     >
                       Direct recruitment · {COMPANY_INFO.email}
@@ -1164,7 +1020,7 @@ export function VacancyDialog({ vacancy, division, onClose }: VacancyDialogProps
                       className={
                         isEv
                           ? 'inline-flex min-h-[40px] items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#04783B] hover:underline cursor-pointer whitespace-nowrap'
-                          : 'group/back viya-solar-link inline-flex min-h-[40px] items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#8F641D] dark:text-[#F3D18B] hover:text-[#6D490F] dark:hover:text-[#FFF3D9] cursor-pointer whitespace-nowrap'
+                          : 'group/back viya-solar-link inline-flex min-h-[40px] items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#184E8A] hover:text-[#739A32] cursor-pointer whitespace-nowrap'
                       }
                     >
                       <ArrowLeft

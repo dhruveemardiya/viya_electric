@@ -1,16 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
-  animate,
   AnimatePresence,
   motion,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from 'framer-motion';
-import { Briefcase, UserCheck } from 'lucide-react';
+import { ArrowRight, Briefcase, UserCheck } from 'lucide-react';
 import { LEADERSHIP_TEAM } from '../../data/siteData';
 import { SOLAR_LEADERSHIP_INTRO } from '../../data/solarData';
 import { SafeImage } from '../../components/SafeImage';
+import { LeadershipPortraitFrame } from '../../components/LeadershipPortraitFrame';
 import { VIYA_EASE } from '../../components/MotionPrimitives';
 
 interface SolarLeaderProfile {
@@ -31,8 +29,8 @@ const SOLAR_LEADER_PROFILES: SolarLeaderProfile[] = LEADERSHIP_TEAM.map((leader,
   photo: leader.solarPhoto,
   photoClassName:
     idx === 0
-      ? 'h-full w-full object-cover object-[50%_12%]'
-      : 'h-full w-full pt-2 object-cover object-[56%_0%] scale-[1.42] origin-[56%_0%]',
+      ? 'h-full w-full object-cover object-[50%_12%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/portrait:scale-[1.035]'
+      : 'h-full w-full pt-2 object-cover object-[56%_0%] scale-[1.42] origin-[56%_0%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/portrait:scale-[1.46]',
   moreAboutParagraphs: leader.aboutParagraphs,
   careerParagraph: leader.careerParagraph,
   careerMilestones: leader.careerItems,
@@ -49,62 +47,49 @@ function SolarLeaderEditorialProfile({
 }) {
   const [activeTab, setActiveTab] = useState<'about' | 'career'>('about');
   const isReversed = index % 2 === 1;
-  const mediaRef = useRef<HTMLDivElement>(null);
-  const zoomCleanupRef = useRef<ReturnType<typeof animate> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      zoomCleanupRef.current?.stop();
-    };
-  }, []);
-
-  const handleImageTrigger = () => {
-    if (reducedMotion || !mediaRef.current) return;
-    zoomCleanupRef.current?.stop();
-    zoomCleanupRef.current = animate(
-      mediaRef.current,
-      { scale: [1.08, 1] },
-      { duration: 0.72, ease: VIYA_EASE }
-    );
-  };
 
   return (
-    <article className="group relative overflow-hidden rounded-3xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/80 dark:from-[#304B62]/92 dark:via-[#2B4358]/92 dark:to-[#263B50]/92 p-6 sm:p-9 lg:p-11 shadow-[0_22px_54px_-22px_rgba(184,134,45,0.18)] dark:shadow-[0_24px_58px_-22px_rgba(14,26,38,0.68)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-      <div
+    <motion.article
+      initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.65, delay: 0.06, ease: VIYA_EASE }}
+      className="group relative overflow-hidden rounded-3xl border border-[#D5E1EC] bg-white p-6 sm:p-9 lg:p-11 shadow-[0_20px_52px_-22px_rgba(14,41,75,0.14)] grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center"
+    >
+      {/* Subtle diagonal geometric corner accent in Solar Blue / Olive / Gold */}
+      <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A] opacity-85"
-      />
-      {/* Portrait Column */}
+        viewBox="0 0 220 260"
+        preserveAspectRatio="none"
+        className={`pointer-events-none absolute top-0 bottom-0 h-full w-36 sm:w-52 opacity-60 ${
+          isReversed ? 'left-0 -scale-x-100' : 'right-0'
+        }`}
+      >
+        <defs>
+          <linearGradient id={`solarCardCorner-${leader.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#EFF6FC" stopOpacity="0" />
+            <stop offset="55%" stopColor="#BFD6EC" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#F3C852" stopOpacity="0.22" />
+          </linearGradient>
+        </defs>
+        <polygon points="105,0 220,0 220,175 155,115" fill={`url(#solarCardCorner-${leader.id})`} />
+        <polygon points="150,95 220,30 220,245 85,245" fill="#FCFBF6" fillOpacity="0.7" />
+      </svg>
+
+      {/* Portrait Column — Common Signature Cinematic Reveal */}
       <div
-        className={`lg:col-span-5 flex justify-center ${
+        className={`relative z-10 lg:col-span-5 flex justify-center ${
           isReversed ? 'lg:order-2' : 'lg:order-1'
         }`}
       >
-        <div className="relative w-[236px] min-[375px]:w-64 sm:w-72 lg:w-[310px] xl:w-[340px] h-[290px] min-[375px]:h-[310px] sm:h-[340px] lg:h-[370px] xl:h-[400px]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-3 rounded-2xl bg-gradient-to-br from-[#E8C77A]/25 via-transparent to-[#87976A]/20 blur-xl opacity-75 transition-opacity duration-500 group-hover:opacity-100"
-          />
-          <button
-            type="button"
-            onClick={handleImageTrigger}
-            aria-label={`Zoom out portrait of ${leader.name}`}
-            className="relative block h-full w-full overflow-hidden rounded-xl border border-[#E9DFC9] dark:border-[#637487] bg-gradient-to-b from-[#FFF9EE] via-[#FFF3D9] to-[#E9DFC9] dark:from-[#435D70] dark:via-[#3B5569] dark:to-[#263B50] shadow-lg cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-[#D9A441] focus-visible:outline-offset-4"
-          >
-            <motion.div
-              ref={mediaRef}
-              initial={reducedMotion ? { scale: 1 } : { scale: 1.08 }}
-              className="h-full w-full origin-center will-change-transform"
-            >
-              <SafeImage
-                src={leader.photo}
-                alt={`${leader.name} — ${leader.role}`}
-                loading="eager"
-                className={leader.photoClassName}
-              />
-            </motion.div>
-          </button>
-        </div>
+        <LeadershipPortraitFrame
+          src={leader.photo}
+          alt={`${leader.name} — ${leader.role}`}
+          photoClassName={leader.photoClassName}
+          accent="solar"
+          index={index}
+          reducedMotion={reducedMotion}
+        />
       </div>
 
       {/* Editorial Biography Column */}
@@ -113,73 +98,67 @@ function SolarLeaderEditorialProfile({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.6, delay: 0.06, ease: VIYA_EASE }}
-        className={`lg:col-span-7 flex flex-col ${
+        className={`relative z-10 lg:col-span-7 flex flex-col ${
           isReversed ? 'lg:order-1' : 'lg:order-2'
         }`}
       >
         <div className="text-center lg:text-left">
-          <span className="inline-flex items-center rounded-full border border-[#87976A]/30 dark:border-[#A8B89A]/35 bg-[#F4F6EE] dark:bg-[#243B34]/75 px-3 py-1 font-mono-tech text-[11px] font-bold tracking-[0.18em] uppercase text-[#6F8254] dark:text-[#A8B89A]">
+          <span className="inline-flex items-center rounded-full border border-[#184E8A]/30 bg-[#F4F8FC] px-3.5 py-1 font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase text-[#184E8A]">
             Board of Directors
           </span>
-          <h2 className="mt-2.5 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#34352F] dark:text-[#FFF8E8]">
+          <h2 className="mt-3 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0E294B]">
             {leader.name}
           </h2>
-          <p className="mt-1.5 text-sm sm:text-base font-bold text-[#B8862D] dark:text-[#E8C77A]">
+          <p className="mt-1 text-sm sm:text-base font-bold text-[#739A32]">
             ({leader.role})
           </p>
-          <div
-            aria-hidden="true"
-            className="mx-auto lg:mx-0 mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A]"
-          />
         </div>
 
-        <div className="mt-7 flex justify-center lg:justify-start">
-          <div
-            role="tablist"
-            aria-label={`${leader.name} profile sections`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E9DFC9] dark:border-[#637487] bg-[#FFF3D9]/75 dark:bg-[#263B50]/80 p-1"
+        {/* Standalone Pill Buttons matching mockup in Solar Logo Theme */}
+        <div
+          role="tablist"
+          aria-label={`${leader.name} profile sections`}
+          className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'about'}
+            onClick={() => setActiveTab('about')}
+            className={`group/btn inline-flex min-h-[40px] items-center gap-2 rounded-full px-5 py-2 text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer whitespace-nowrap ${
+              activeTab === 'about'
+                ? 'bg-gradient-to-r from-[#0E294B] via-[#184E8A] to-[#739A32] text-white shadow-[0_10px_24px_-8px_rgba(24,78,138,0.45)]'
+                : 'border border-[#D5E1EC] bg-white text-[#0E294B] hover:border-[#184E8A]/50 hover:bg-[#F5F9FD]'
+            }`}
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'about'}
-              onClick={() => setActiveTab('about')}
-              className={`relative inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+            <UserCheck className="h-4 w-4 shrink-0" />
+            <span>More about him</span>
+            <ArrowRight
+              className={`h-3.5 w-3.5 transition-transform duration-300 ${
                 activeTab === 'about'
-                  ? 'text-[#292A26]'
-                  : 'text-[#777365] dark:text-[#E1D9C8] hover:text-[#34352F] dark:hover:text-[#FFF8E8]'
+                  ? 'opacity-95 group-hover/btn:translate-x-0.5'
+                  : 'opacity-45 group-hover/btn:translate-x-0.5'
               }`}
-            >
-              {activeTab === 'about' && (
-                <motion.span
-                  layoutId={`solar-leader-tab-line-${leader.id}`}
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E8C77A] via-[#F3D18B] to-[#D9A441] shadow-sm"
-                />
-              )}
-              <UserCheck className="relative z-10 h-4 w-4" />
-              <span className="relative z-10">More about him</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'career'}
-              onClick={() => setActiveTab('career')}
-              className={`relative inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                activeTab === 'career'
-                  ? 'text-[#292A26]'
-                  : 'text-[#777365] dark:text-[#E1D9C8] hover:text-[#34352F] dark:hover:text-[#FFF8E8]'
-              }`}
-            >
-              {activeTab === 'career' && (
-                <motion.span
-                  layoutId={`solar-leader-tab-line-${leader.id}`}
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E8C77A] via-[#F3D18B] to-[#D9A441] shadow-sm"
-                />
-              )}
-              <Briefcase className="relative z-10 h-4 w-4" />
-              <span className="relative z-10">Career</span>
-            </button>
-          </div>
+            />
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'career'}
+            onClick={() => setActiveTab('career')}
+            className={`group/btn inline-flex min-h-[40px] items-center gap-2 rounded-full px-5 py-2 text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer whitespace-nowrap ${
+              activeTab === 'career'
+                ? 'bg-gradient-to-r from-[#0E294B] via-[#184E8A] to-[#739A32] text-white shadow-[0_10px_24px_-8px_rgba(24,78,138,0.45)]'
+                : 'border border-[#D5E1EC] bg-white text-[#0E294B] hover:border-[#184E8A]/50 hover:bg-[#F5F9FD]'
+            }`}
+          >
+            <Briefcase className="h-4 w-4 shrink-0" />
+            <span>Career</span>
+            {activeTab === 'career' && (
+              <ArrowRight className="h-3.5 w-3.5 opacity-95 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+            )}
+          </button>
         </div>
 
         <div className="mt-6">
@@ -191,7 +170,7 @@ function SolarLeaderEditorialProfile({
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.25, ease: VIYA_EASE }}
-                className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#34352F]/90 dark:text-[#FFF3D9]/90"
+                className="space-y-4 text-sm sm:text-[15px] leading-[1.78] viya-body"
               >
                 {leader.moreAboutParagraphs.map((para, pIdx) => (
                   <p key={pIdx}>{para}</p>
@@ -204,7 +183,7 @@ function SolarLeaderEditorialProfile({
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.25, ease: VIYA_EASE }}
-                className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#34352F]/90 dark:text-[#FFF3D9]/90"
+                className="space-y-4 text-sm sm:text-[15px] leading-[1.78] viya-body"
               >
                 {leader.careerParagraph && <p>{leader.careerParagraph}</p>}
                 {leader.careerMilestones && (
@@ -212,13 +191,13 @@ function SolarLeaderEditorialProfile({
                     {leader.careerMilestones.map((milestone, mIdx) => (
                       <li
                         key={mIdx}
-                        className="flex items-start gap-3.5 pb-3.5 border-b last:border-b-0 last:pb-0 border-[#E9DFC9] dark:border-[#637487]"
+                        className="flex items-start gap-3.5 pb-3.5 border-b last:border-b-0 last:pb-0 border-[#D5E1EC]"
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF3D9] dark:bg-[#304B62]"
+                          className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EFF6FC]"
                         >
-                          <span className="h-2 w-2 rounded-full bg-[#B8862D] dark:bg-[#E8C77A]" />
+                          <span className="h-2 w-2 rounded-full bg-[#184E8A]" />
                         </span>
                         <span>{milestone}</span>
                       </li>
@@ -230,46 +209,34 @@ function SolarLeaderEditorialProfile({
           </AnimatePresence>
         </div>
       </motion.div>
-    </article>
+    </motion.article>
   );
 }
 
 export function SolarLeadership() {
   const reducedMotion = !!useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
 
   return (
-    <div className="viya-surface pt-[76px] sm:pt-[84px]">
-      <section
-        ref={heroRef}
-        className="relative overflow-hidden bg-[#FFF9EE] dark:bg-[#263B50] py-16 sm:py-20 lg:py-24 border-b viya-border"
-      >
-        <motion.div
-          style={reducedMotion ? undefined : { y: heroY }}
-          className="pointer-events-none absolute -inset-y-8 inset-x-0 will-change-transform"
-        >
+    <div className="bg-[#FCFBF6] pt-[76px] sm:pt-[84px]">
+      {/* Airy Hero with Right Solar Landscape & Sweeping Multi-Layer Solar Wave */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FCFBF6] via-[#FFFFFF] to-[#EEF5FC] pt-12 sm:pt-14 lg:pt-16 pb-20 sm:pb-24 lg:pb-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <SafeImage
-            src="/assets/solar/solar-hero-ground-mount.webp"
-            srcSet="/assets/solar/solar-hero-ground-mount-sm.webp 760w, /assets/solar/solar-hero-ground-mount.webp 1440w"
-            sizes="100vw"
-            alt="Viya Solar Solutions Leadership"
+            src="/assets/solar/solar-panels-banner.webp"
+            alt=""
             priority
-            className="h-full w-full object-cover object-center opacity-28 dark:opacity-35"
+            className="h-full w-full object-cover object-right opacity-80 sm:opacity-90"
           />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/95 via-[#FFFAF0]/86 to-[#FFF3D9]/55 dark:from-[#263B50]/92 dark:via-[#304B62]/82 dark:to-[#263B50]/62" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFFFF] via-[#FCFBF6]/92 via-42% to-[#EEF5FC]/15" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/65 via-transparent to-[#0E294B]/10" />
+        </div>
+
         <div className="relative z-10 viya-container">
           <motion.div
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: VIYA_EASE }}
-            className="inline-flex items-center rounded-full border border-[#D9A441]/35 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3.5 py-1 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#B8862D] dark:text-[#E8C77A] shadow-xs"
+            className="inline-flex items-center rounded-full border border-[#184E8A]/35 bg-white/95 px-3.5 py-1 text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#184E8A] shadow-xs"
           >
             Viya Solar Solutions · Executive Board
           </motion.div>
@@ -277,7 +244,7 @@ export function SolarLeadership() {
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.06, ease: VIYA_EASE }}
-            className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#34352F] dark:text-[#FFF8E8]"
+            className="mt-3 font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#0E294B]"
           >
             {SOLAR_LEADERSHIP_INTRO.heading}
           </motion.h1>
@@ -285,7 +252,7 @@ export function SolarLeadership() {
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: VIYA_EASE }}
-            className="mt-4 max-w-2xl text-base text-[#34352F]/90 dark:text-[#FFF3D9]/90 leading-relaxed"
+            className="mt-3 max-w-lg text-base sm:text-[17px] leading-relaxed font-medium text-[#2D4560]"
           >
             {SOLAR_LEADERSHIP_INTRO.body}
           </motion.p>
@@ -293,14 +260,44 @@ export function SolarLeadership() {
             aria-hidden="true"
             initial={reducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 0.72, delay: 0.16, ease: VIYA_EASE }}
-            className="mt-5 h-[3px] w-20 origin-left rounded-full bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A]"
+            transition={{ duration: 0.72, delay: 0.15, ease: VIYA_EASE }}
+            className="mt-4 h-[3px] w-16 origin-left rounded-full bg-gradient-to-r from-[#184E8A] via-[#739A32] to-[#E3A02B]"
           />
         </div>
+
+        {/* Multi-layered sweeping S-wave transition in Solar Logo colours */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 128"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[60px] sm:h-[88px] lg:h-[112px] w-full"
+        >
+          <defs>
+            <linearGradient id="solarHeroWaveRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#0E294B" />
+              <stop offset="48%" stopColor="#184E8A" />
+              <stop offset="80%" stopColor="#739A32" />
+              <stop offset="100%" stopColor="#E3A02B" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,72 C340,122 860,36 1440,6 L1440,128 L0,128 Z"
+            fill="#F3C852"
+            fillOpacity="0.48"
+          />
+          <path
+            d="M0,80 C360,126 900,44 1440,16 L1440,128 L0,128 Z"
+            fill="url(#solarHeroWaveRibbon)"
+          />
+          <path
+            d="M0,98 C390,128 960,56 1440,44 L1440,128 L0,128 Z"
+            fill="#FCFBF6"
+          />
+        </svg>
       </section>
 
-      <section className="relative overflow-hidden py-16 lg:py-24 viya-surface">
-        <div className="relative z-10 viya-container space-y-10 lg:space-y-14">
+      <section className="relative overflow-hidden py-10 sm:py-14 lg:py-20 bg-gradient-to-b from-[#FCFBF6] via-[#FFFFFF] to-[#FCFBF6]">
+        <div className="relative z-10 viya-container space-y-10 lg:space-y-12">
           {SOLAR_LEADER_PROFILES.map((leader, idx) => (
             <SolarLeaderEditorialProfile
               key={leader.id}

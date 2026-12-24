@@ -12,31 +12,16 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [isNight, setIsNight] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    try {
-      return localStorage.getItem('viya-theme') === 'night';
-    } catch {
-      return false;
-    }
-  });
+  const isNight = false;
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (isNight) {
-      root.classList.add('dark');
-      try {
-        localStorage.setItem('viya-theme', 'night');
-      } catch {}
-    } else {
-      root.classList.remove('dark');
-      try {
-        localStorage.setItem('viya-theme', 'sun');
-      } catch {}
-    }
-  }, [isNight]);
+    document.documentElement.classList.remove('dark');
+    try {
+      localStorage.setItem('viya-theme', 'sun');
+    } catch {}
+  }, []);
 
-  const toggleTheme = () => setIsNight((prev) => !prev);
+  const toggleTheme = () => {};
 
   return (
     <ThemeContext.Provider value={{ isNight, toggleTheme }}>

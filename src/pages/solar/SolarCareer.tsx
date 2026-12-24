@@ -1,6 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Briefcase, Calendar, Clock, MapPin } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  Calendar,
+  Clock,
+  MapPin,
+  Sun,
+} from 'lucide-react';
 import { SOLAR_CAREER_JOBS, SolarCareerJob } from '../../data/solarData';
 import { SafeImage } from '../../components/SafeImage';
 import { ClipReveal, VIYA_EASE } from '../../components/MotionPrimitives';
@@ -42,29 +49,31 @@ export function SolarCareer() {
 
   return (
     <div className="viya-surface pt-[76px] sm:pt-[84px]">
-      <section className="relative overflow-hidden bg-[#FFF9EE] dark:bg-[#263B50] py-16 lg:py-24 border-b viya-border">
+      {/* Atmospheric Hero Banner (EV Career Reference + Solar Sunlight Palette) */}
+      <section className="relative overflow-hidden bg-[#FCFBF6] py-16 lg:py-24 border-b border-[#D5E1EC]">
         <SafeImage
           src="/assets/solar/solar-hero-ground-mount.webp"
           srcSet="/assets/solar/solar-hero-ground-mount-sm.webp 760w, /assets/solar/solar-hero-ground-mount.webp 1440w"
           sizes="100vw"
           alt="Career at Viya Solar Solutions"
           priority
-          className="absolute inset-0 h-full w-full object-cover opacity-28 dark:opacity-35"
+          className="absolute inset-0 h-full w-full object-cover opacity-36 brightness-[1.14] contrast-[1.05] saturate-[1.08]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/95 via-[#FFFAF0]/86 to-[#FFF3D9]/50 dark:from-[#263B50]/92 dark:via-[#304B62]/82 dark:to-[#263B50]/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FCFBF6]/96 via-[#FFFFFF]/88 to-[#EEF5FC]/54" />
         <div className="relative z-10 viya-container">
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: VIYA_EASE }}
+            transition={{ duration: 0.5, ease: VIYA_EASE }}
           >
-            <div className="inline-flex items-center rounded-full border border-[#D9A441]/35 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/80 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#B8862D] dark:text-[#E8C77A] backdrop-blur-md shadow-xs">
-              Viya Solar Solutions · Opportunities
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#184E8A]/25 bg-white/92 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#184E8A] backdrop-blur-md shadow-xs">
+              <Sun className="h-3.5 w-3.5 text-[#E3A02B]" aria-hidden="true" />
+              <span>Viya Solar Solutions · Opportunities</span>
             </div>
-            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold text-[#34352F] dark:text-[#FFF8E8]">
+            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold text-[#0E294B] tracking-tight">
               Career @ Viya Solar Solutions
             </h1>
-            <p className="mt-3 max-w-2xl text-lg text-[#34352F]/90 dark:text-[#FFF3D9]/90">
+            <p className="mt-3 max-w-2xl text-lg text-[#2D4560]">
               Join our engineering and site execution teams delivering utility-scale ground mount
               and rooftop solar projects across India.
             </p>
@@ -72,6 +81,7 @@ export function SolarCareer() {
         </div>
       </section>
 
+      {/* Current Openings (Matching EvCareer Composition + Solar Brand Palette) */}
       <section className="py-16 lg:py-24 viya-surface">
         <div className="viya-container">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b viya-border">
@@ -104,18 +114,18 @@ export function SolarCareer() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: VIYA_EASE }}
-                className="group relative overflow-hidden rounded-2xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/75 dark:from-[#304B62]/90 dark:via-[#2B4358]/90 dark:to-[#263B50]/90 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[0_14px_34px_-16px_rgba(184,134,45,0.16)] dark:shadow-[0_18px_38px_-16px_rgba(14,26,38,0.62)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#D9A441] dark:hover:border-[#E8C77A] hover:shadow-[0_22px_46px_-16px_rgba(184,134,45,0.24)]"
+                className="group relative overflow-hidden rounded-2xl border border-[#D5E1EC] bg-gradient-to-br from-white via-[#FCFBF6] to-[#F2F7FC] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[0_14px_34px_-16px_rgba(14,41,75,0.12)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#184E8A] hover:shadow-[0_22px_46px_-16px_rgba(24,78,138,0.2)]"
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#D9A441] via-[#E8C77A] to-[#87976A] opacity-85 transition-opacity group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#184E8A] via-[#739A32] to-[#E3A02B] opacity-85 transition-opacity group-hover:opacity-100"
                 />
                 <div className="min-w-0 flex-1 pl-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                    <span className="inline-flex items-center rounded-full border border-[#D9A441]/25 dark:border-[#E8C77A]/30 bg-[#FFF3D9] dark:bg-[#263B50]/80 px-3 py-0.5 text-[#9A6814] dark:text-[#F3D18B]">
+                    <span className="inline-flex items-center rounded-full border border-[#D5E1EC] bg-[#EFF6FC] px-3 py-0.5 text-[#184E8A]">
                       {vacancy.department}
                     </span>
-                    <span className="inline-flex items-center rounded-full border border-[#87976A]/25 dark:border-[#A8B89A]/30 bg-[#F4F6EE] dark:bg-[#243B34]/75 px-3 py-0.5 text-[#6F8254] dark:text-[#A8B89A]">
+                    <span className="inline-flex items-center rounded-full border border-[#CDE0AE] bg-[#EFF5E4] px-3 py-0.5 text-[#5E8225]">
                       {vacancy.employmentType}
                     </span>
                   </div>
@@ -129,15 +139,15 @@ export function SolarCareer() {
                   </p>
 
                   <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs viya-body">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DFC9] dark:border-[#637487] bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3 py-1">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5E1EC] bg-white px-3 py-1">
                       <Clock className="h-3.5 w-3.5 viya-primary-text shrink-0" />
                       <span>Exp: {vacancy.experience}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DFC9] dark:border-[#637487] bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3 py-1">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5E1EC] bg-white px-3 py-1">
                       <MapPin className="h-3.5 w-3.5 viya-primary-text shrink-0" />
                       <span>{vacancy.location}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DFC9] dark:border-[#637487] bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3 py-1">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5E1EC] bg-white px-3 py-1">
                       <Calendar className="h-3.5 w-3.5 viya-primary-text shrink-0" />
                       <span>Posted: {vacancy.datePosted}</span>
                     </span>
@@ -159,6 +169,8 @@ export function SolarCareer() {
               </motion.article>
             ))}
           </div>
+
+
         </div>
       </section>
 

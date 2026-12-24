@@ -152,11 +152,11 @@ export function SolarContact() {
     : `mailto:${COMPANY_INFO.email}`;
 
   const underlineFieldClass =
-    'w-full border-0 border-b-2 border-[#E9DFC9] dark:border-[#637487] bg-transparent px-1 py-3 text-sm sm:text-base viya-heading placeholder:text-[var(--viya-muted)] transition-colors duration-200 focus:border-[#B8862D] dark:focus:border-[#E8C77A] focus:outline-none';
+    'w-full border-0 border-b-2 border-[#D5E1EC] bg-transparent px-1 py-3 text-sm sm:text-base viya-heading placeholder:text-[var(--viya-muted)] transition-colors duration-200 focus:border-[#184E8A] focus:outline-none';
 
   return (
     <div className="viya-surface pt-[76px] sm:pt-[84px] overflow-x-clip">
-      <section className="relative pt-14 sm:pt-16 lg:pt-20 pb-12 sm:pb-14 lg:pb-16 bg-gradient-to-b from-[#FFF3D9] via-[var(--viya-bg)] to-[var(--viya-bg)] dark:from-[#304B62] dark:via-[#263B50] dark:to-[#263B50] border-b viya-border">
+      <section className="relative pt-14 sm:pt-16 lg:pt-20 pb-12 sm:pb-14 lg:pb-16 bg-gradient-to-b from-[#EAF3FC] via-[#FCFBF6] to-[#FFFFFF] border-b border-[#D5E1EC]">
         <div className="relative z-10 viya-container">
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 14 }}
@@ -164,7 +164,7 @@ export function SolarContact() {
             transition={{ duration: prefersReduced ? 0 : 0.45, ease: VIYA_EASE }}
             className="mx-auto max-w-3xl text-center"
           >
-            <div className="inline-flex items-center rounded-full border border-[#D9A441]/35 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/75 px-3.5 py-1 text-xs sm:text-sm font-semibold viya-primary-text shadow-xs">
+            <div className="inline-flex items-center rounded-full border border-[#184E8A]/25 bg-white/95 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#184E8A] shadow-xs">
               Viya Solar Solutions · Ahmedabad Headquarters
             </div>
             <h1 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-tight viya-heading">
@@ -179,17 +179,23 @@ export function SolarContact() {
           <div className="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-5">
             {contactItems.map((card, idx) => {
               const IconComp = card.icon;
+              const badgeGradient =
+                idx % 3 === 0
+                  ? 'from-[#0E294B] via-[#184E8A] to-[#4BB2E8]'
+                  : idx % 3 === 1
+                    ? 'from-[#5E8225] via-[#739A32] to-[#97C24B]'
+                    : 'from-[#D48D15] via-[#E3A02B] to-[#F3C852]';
               const content = (
-                <div className="group flex h-full w-full flex-col items-center text-center rounded-2xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-[#FFFDF7]/92 dark:bg-[#304B62]/88 px-4 py-6 shadow-[0_14px_34px_-18px_rgba(184,134,45,0.18)] dark:shadow-[0_18px_40px_-18px_rgba(14,26,38,0.62)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#D9A441] dark:hover:border-[#E8C77A] hover:shadow-[0_22px_46px_-16px_rgba(184,134,45,0.26)]">
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#D9A441] via-[#E8C77A] to-[#87976A] text-[#292A26] shadow-[0_10px_22px_-8px_rgba(217,164,65,0.45)] transition-transform duration-300 group-hover:scale-108">
+                <div className="group flex h-full w-full flex-col items-center text-center rounded-2xl border border-[#D5E1EC] bg-white/95 px-4 py-6 shadow-[0_14px_34px_-18px_rgba(14,41,75,0.14)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#184E8A] hover:shadow-[0_22px_46px_-16px_rgba(24,78,138,0.22)]">
+                  <div className={`mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br ${badgeGradient} text-white shadow-[0_10px_22px_-8px_rgba(24,78,138,0.42)] transition-transform duration-300 group-hover:scale-108`}>
                     <IconComp className="h-6 w-6 stroke-[2]" />
                   </div>
                   <h2 className="text-base font-bold viya-heading">{card.title}</h2>
-                  <p className="mt-1.5 text-xs sm:text-[13px] font-semibold viya-primary-text break-words leading-snug">
+                  <p className="mt-1.5 text-xs sm:text-[13px] font-semibold text-[#184E8A] break-words leading-snug">
                     {card.value}
                   </p>
                   <p className="mt-1 text-xs viya-muted leading-relaxed">{card.detail}</p>
-                  <span className="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold viya-heading group-hover:text-[var(--viya-primary)] transition-colors whitespace-nowrap">
+                  <span className="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#739A32] group-hover:text-[#184E8A] transition-colors whitespace-nowrap">
                     <span>{card.actionLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
@@ -240,21 +246,21 @@ export function SolarContact() {
       <section
         id="solar-enquiry-form"
         ref={formSectionRef}
-        className="py-16 sm:py-20 lg:py-24 viya-surface scroll-mt-24"
+        className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#FFFFFF] via-[#FCFBF6] to-[#EEF5FC] scroll-mt-24"
       >
         <div className="viya-container">
-          <div className="rounded-3xl border border-[#E9DFC9]/95 dark:border-[#637487] bg-gradient-to-br from-[#FFFDF7] via-[#FFF9EE] to-[#FFF4DC]/80 dark:from-[#304B62]/92 dark:via-[#2B4358]/92 dark:to-[#263B50]/92 p-6 sm:p-10 lg:p-12 shadow-[0_24px_60px_-24px_rgba(184,134,45,0.18)] dark:shadow-[0_26px_64px_-22px_rgba(14,26,38,0.68)]">
+          <div className="rounded-3xl border border-[#D5E1EC] bg-gradient-to-br from-white via-[#FCFBF6] to-[#F2F7FC] p-6 sm:p-10 lg:p-12 shadow-[0_24px_60px_-24px_rgba(14,41,75,0.14)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
               <div className="lg:col-span-4">
-                <p className="text-xs font-semibold tracking-wider uppercase viya-primary-text">
+                <p className="text-xs font-semibold tracking-wider uppercase text-[#184E8A]">
                   Direct Solar Enquiry · {COMPANY_INFO.email}
                 </p>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight viya-heading">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0E294B]">
                   Send a Message
                 </h2>
                 <div
                   aria-hidden="true"
-                  className="mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A]"
+                  className="mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#184E8A] via-[#739A32] to-[#E3A02B]"
                 />
                 <p className="mt-4 text-sm sm:text-base leading-relaxed viya-body">
                   Connect with Viya Solar Solutions for residential rooftop solar under PM Surya Ghar,
@@ -263,7 +269,7 @@ export function SolarContact() {
                 <p className="mt-5 text-xs font-medium viya-muted">{COMPANY_INFO.openHours}</p>
               </div>
 
-            <div className="lg:col-span-8">
+              <div className="lg:col-span-8">
               <AnimatePresence mode="wait">
                 {submittedData ? (
                   <motion.div
@@ -272,10 +278,10 @@ export function SolarContact() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3, ease: VIYA_EASE }}
-                    className="border-t-2 border-[#D9A441] pt-6 space-y-5"
+                    className="border-t-2 border-[#184E8A] pt-6 space-y-5"
                   >
                     <div className="flex items-start gap-3.5">
-                      <CheckCircle2 className="h-6 w-6 text-[#B8862D] dark:text-[#E8C77A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-6 w-6 text-[#739A32] shrink-0 mt-0.5" />
                       <div>
                         <h3 className="text-lg font-bold viya-heading">
                           Enquiry Ready for Viya Solar Solutions
@@ -289,7 +295,7 @@ export function SolarContact() {
                         </p>
                       </div>
                     </div>
-                    <div className="border-l-2 border-[#D9A441] pl-4 py-1 text-sm space-y-1.5 viya-body">
+                    <div className="border-l-2 border-[#739A32] pl-4 py-1 text-sm space-y-1.5 viya-body">
                       <p>
                         <strong className="viya-heading">Email:</strong> {submittedData.email}
                       </p>

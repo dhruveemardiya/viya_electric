@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { CinematicEntranceProps } from './EvCinematicEntrance';
-import { useTheme } from '../../context/ThemeContext';
 
 const SOLAR_DURATION_MS = 3750;
 const SOLAR_NAVIGATE_AT_MS = 3380;
@@ -414,7 +413,6 @@ export default function SolarCinematicEntrance({
   onNavigateReady,
   onComplete,
 }: CinematicEntranceProps) {
-  const { isNight } = useTheme();
   const prefersReduced = !!useReducedMotion();
 
   const onNavigateReadyRef = useRef(onNavigateReady);
@@ -572,9 +570,7 @@ export default function SolarCinematicEntrance({
         x: { duration: revealExit ? 0.36 : 0.3, ease: [0.16, 1, 0.3, 1] },
         opacity: { duration: skipping ? 0.2 : 0.14 },
       }}
-      className={`fixed inset-0 z-[100] w-full min-h-[100svh] h-[100svh] pointer-events-auto overflow-hidden select-none will-change-transform ${
-        isNight ? 'bg-[#1D2D3D]' : 'bg-[#FFF8E8]'
-      }`}
+      className="fixed inset-0 z-[100] w-full min-h-[100svh] h-[100svh] pointer-events-auto overflow-hidden select-none will-change-transform bg-[#FFF8E8]"
     >
       {/* Right-to-Left Camera Tracking Rig */}
       <motion.div
@@ -583,14 +579,10 @@ export default function SolarCinematicEntrance({
         transition={{ duration: 3.35, ease: [0.22, 1, 0.36, 1] }}
         className="relative h-full w-full will-change-transform"
       >
-        {/* Warm Morning Cream & Golden Sunlight Sky Dome */}
+        {/* Warm Morning Cream, Ocean Sky & Golden Sunlight Sky Dome */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 ${
-            isNight
-              ? 'bg-[linear-gradient(180deg,#1B3146_0%,#2C485C_22%,#6E5F42_42%,#A88246_58%,#D9B46B_71%,#394433_73%,#273123_100%)]'
-              : 'bg-[linear-gradient(180deg,#8DB6C8_0%,#DFC88E_24%,#F5DB9A_44%,#FFF1C9_60%,#FFF8E8_72%,#687856_73%,#4B5B40_100%)]'
-          }`}
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#6BA5D4_0%,#D9C796_24%,#F5DB9A_44%,#FFF1C9_60%,#FFF8E8_72%,#687856_73%,#4B5B40_100%)]"
         />
 
         {/* Smooth Multi-Stop Sunrise Radial Glow on Upper-Right Horizon (Zero Blur) */}
@@ -611,13 +603,13 @@ export default function SolarCinematicEntrance({
         >
           <defs>
             <linearGradient id="solar-far-ridge" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor={isNight ? '#9D7D4B' : '#D9BC7A'} stopOpacity="0.65" />
-              <stop offset="100%" stopColor={isNight ? '#3B4942' : '#6A7A5E'} stopOpacity="0.88" />
+              <stop offset="0%" stopColor="#D9BC7A" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#5D745C" stopOpacity="0.88" />
             </linearGradient>
             <linearGradient id="solar-mid-plain" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor={isNight ? '#6D6143' : '#8C8558'} />
-              <stop offset="55%" stopColor={isNight ? '#424736' : '#5C6848'} />
-              <stop offset="100%" stopColor={isNight ? '#2B3529' : '#435138'} />
+              <stop offset="0%" stopColor="#8C8558" />
+              <stop offset="55%" stopColor="#5C6848" />
+              <stop offset="100%" stopColor="#435138" />
             </linearGradient>
           </defs>
           <path
@@ -633,11 +625,7 @@ export default function SolarCinematicEntrance({
         {/* Continuous Open Earth Ground */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-[52%] bottom-0 ${
-            isNight
-              ? 'bg-[linear-gradient(180deg,#394030_0%,#2B3326_42%,#20281F_100%)]'
-              : 'bg-[linear-gradient(180deg,#5A6949_0%,#46553B_42%,#36442E_100%)]'
-          }`}
+          className="pointer-events-none absolute inset-x-0 top-[52%] bottom-0 bg-[linear-gradient(180deg,#5A6949_0%,#46553B_42%,#36442E_100%)]"
         />
 
         {/* Crisp Golden Sunlight Motes Traveling Right -> Left (Zero Blur) */}

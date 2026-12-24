@@ -5,7 +5,6 @@ import { ArrowUpRight, Clock, Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO, DivisionType } from '../data/siteData';
 import { SafeImage } from './SafeImage';
 import { VIYA_EASE } from './MotionPrimitives';
-import { useTheme } from '../context/ThemeContext';
 
 interface FooterProps {
   section: DivisionType;
@@ -33,7 +32,7 @@ interface FooterVisualTheme {
   isLightSurface: boolean;
 }
 
-function getFooterVisualTheme(section: DivisionType, isNight: boolean): FooterVisualTheme {
+function getFooterVisualTheme(section: DivisionType): FooterVisualTheme {
   if (section === 'ev') {
     return {
       bodyGradient: ['#062E1B', '#0A4428', '#0A4D3C'],
@@ -52,34 +51,18 @@ function getFooterVisualTheme(section: DivisionType, isNight: boolean): FooterVi
   }
 
   if (section === 'solar') {
-    if (!isNight) {
-      return {
-        bodyGradient: ['#FFFDF6', '#FFF6DF', '#FDECC6'],
-        waveBackGradient: ['#F8DE9C', '#E6E7C8', '#ECC060'],
-        waveMidGradient: ['#FBEBC0', '#F5E7B8', '#F4CF7B'],
-        crestGradient: ['#E5B84B', '#D9A441', '#87976A'],
-        waveBackOpacity: 0.62,
-        waveMidOpacity: 0.78,
-        crestOpacity: 0.7,
-        rightCurve1: 'rgba(247, 224, 170, 0.74)',
-        rightCurve2: 'rgba(218, 226, 188, 0.56)',
-        glowStyle:
-          'radial-gradient(620px circle at 10% 34%, rgba(229, 184, 75, 0.14), transparent 70%), radial-gradient(560px circle at 92% 86%, rgba(135, 151, 106, 0.14), transparent 68%)',
-        isLightSurface: true,
-      };
-    }
     return {
-      bodyGradient: ['#263B50', '#2D455C', '#304B62'],
-      waveBackGradient: ['#304B62', '#354F63', '#D9A441'],
-      waveMidGradient: ['#263B50', '#2D455C', '#354F63'],
-      crestGradient: ['#E8C77A', '#FFB900', '#F3D18B'],
-      waveBackOpacity: 0.62,
-      waveMidOpacity: 0.9,
-      crestOpacity: 0.85,
-      rightCurve1: 'rgba(53, 79, 99, 0.56)',
-      rightCurve2: 'rgba(232, 199, 122, 0.14)',
+      bodyGradient: ['#0D2F59', '#14447D', '#16524E'],
+      waveBackGradient: ['#739A32', '#1D67B2', '#F3C852'],
+      waveMidGradient: ['#103766', '#174B85', '#1C5B4D'],
+      crestGradient: ['#739A32', '#4BB2E8', '#F3C852'],
+      waveBackOpacity: 0.66,
+      waveMidOpacity: 0.86,
+      crestOpacity: 0.86,
+      rightCurve1: 'rgba(115, 154, 50, 0.2)',
+      rightCurve2: 'rgba(75, 178, 232, 0.16)',
       glowStyle:
-        'radial-gradient(620px circle at 14% 28%, rgba(48, 75, 98, 0.35), transparent 70%), radial-gradient(540px circle at 90% 64%, rgba(232, 199, 122, 0.16), transparent 68%)',
+        'radial-gradient(620px circle at 14% 28%, rgba(75, 178, 232, 0.16), transparent 70%), radial-gradient(540px circle at 90% 64%, rgba(243, 200, 82, 0.16), transparent 68%)',
       isLightSurface: false,
     };
   }
@@ -117,8 +100,8 @@ function FooterLinkRow({
   onSwitchDivision?: (target: DivisionType) => void;
 }) {
   const underlineClass =
-    section === 'solar' && !isLightSurface
-      ? 'from-[#FFB900] via-[#FF8A00] to-[#FFD15C]'
+    section === 'solar'
+      ? 'from-[#739A32] via-[#97C24B] to-[#C6E394]'
       : section === 'ev'
         ? 'from-[#76C822] via-[#00A651] to-[#14B8A6]'
         : section === 'portal'
@@ -138,28 +121,24 @@ function FooterLinkRow({
         ? isLightSurface
           ? 'bg-[#176EAD] group-hover:bg-[#00A859]'
           : section === 'solar'
-            ? 'bg-[#38BDF8] group-hover:bg-[#FFB900]'
+            ? 'bg-[#97C24B] group-hover:bg-[#C6E394]'
             : 'bg-[#34D399] group-hover:bg-[#7DD3FC]'
         : accent === 'solar'
           ? isLightSurface
-            ? section === 'solar'
-              ? 'bg-[#B8862D] group-hover:bg-[#6F8254]'
-              : 'bg-[#B8862D] group-hover:bg-[#176EAD]'
-            : 'bg-[#FFB900] group-hover:bg-[#FF8A00]'
-          : isLightSurface
-            ? section === 'solar'
-              ? 'bg-[#8F641D] group-hover:bg-[#6F8254]'
-              : 'bg-[#176EAD] group-hover:bg-[#00A859]'
+            ? 'bg-[#B8862D] group-hover:bg-[#176EAD]'
             : section === 'solar'
-              ? 'bg-[#FFB900] group-hover:bg-[#FF8A00]'
+              ? 'bg-[#97C24B] group-hover:bg-[#F3D18B]'
+              : 'bg-[#FFB900] group-hover:bg-[#FF8A00]'
+          : isLightSurface
+            ? 'bg-[#176EAD] group-hover:bg-[#00A859]'
+            : section === 'solar'
+              ? 'bg-[#97C24B] group-hover:bg-[#C6E394]'
               : 'bg-[#86EFAC] group-hover:bg-[#FDE68A]';
 
   const linkTextClasses = isLightSurface
-    ? section === 'solar'
-      ? 'text-[#3F3626] hover:text-[#9A6814]'
-      : 'text-[#284762] hover:text-[#0F5793]'
+    ? 'text-[#284762] hover:text-[#0F5793]'
     : section === 'solar'
-      ? 'text-white/95 hover:text-[#FFB900]'
+      ? 'text-[#E3ECEE]/92 hover:text-[#C6E394]'
       : section === 'ev'
         ? 'text-[#E3F8EA]/95 hover:text-[#BEF264]'
         : 'text-[#E3F1FB]/90 hover:text-[#FFF7E0]';
@@ -204,15 +183,14 @@ function FooterLinkRow({
 
 export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterProps) {
   const prefersReduced = useReducedMotion();
-  const { isNight } = useTheme();
   const primaryPhone =
     section === 'solar' ? COMPANY_INFO.solarMobilePhone : COMPANY_INFO.evPhone;
 
-  const theme = getFooterVisualTheme(section, isNight);
+  const theme = getFooterVisualTheme(section);
   const isLight = theme.isLightSurface;
   const isEvFooter = section === 'ev';
-  const isSolarLight = section === 'solar' && isLight;
-  const isSolarDark = section === 'solar' && !isLight;
+  const isSolarLight = false;
+  const isSolarDark = section === 'solar';
   const isCoolLight = section !== 'solar' && isLight;
 
   const quickLinks: FooterNavItem[] = [
@@ -261,7 +239,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
   const iconChipClasses = isSolarLight
     ? 'border-[#DFC58D] bg-white/80'
     : isSolarDark
-      ? 'border-[#E8C77A]/35 bg-[#304B62]/80 backdrop-blur-sm'
+      ? 'border-white/15 bg-white/[0.08] backdrop-blur-sm'
       : isCoolLight
         ? 'border-[#BEE0F7] bg-white/85 shadow-[0_4px_12px_-6px_rgba(14,116,194,0.2)]'
         : isEvFooter
@@ -369,7 +347,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(38, 59, 80, 0.90) 0%, rgba(45, 69, 92, 0.78) 48%, rgba(48, 75, 98, 0.56) 80%, rgba(53, 79, 99, 0.42) 100%), linear-gradient(180deg, rgba(38, 59, 80, 0.88) 0%, rgba(48, 75, 98, 0.46) 44%, rgba(38, 59, 80, 0.68) 100%)',
+                  'linear-gradient(90deg, rgba(13, 47, 89, 0.92) 0%, rgba(20, 68, 125, 0.82) 52%, rgba(22, 82, 78, 0.72) 84%, rgba(13, 47, 89, 0.66) 100%), linear-gradient(180deg, rgba(13, 47, 89, 0.9) 0%, rgba(20, 68, 125, 0.64) 48%, rgba(13, 47, 89, 0.84) 100%)',
               }}
             />
           </>
@@ -427,7 +405,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                     isSolarLight
                       ? 'bg-[#FFFDF7] border-[#E0C78E] shadow-[0_10px_24px_-10px_rgba(180,140,68,0.22)] group-hover:border-[#B8862D]'
                       : isSolarDark
-                        ? 'bg-[#FFFDF7] border-[#FFB900]/80 shadow-[0_10px_24px_-10px_rgba(3,26,56,0.65)] group-hover:border-[#FFB900]'
+                        ? 'bg-white border-[#97C24B]/70 shadow-[0_10px_24px_-10px_rgba(13,47,89,0.55)] group-hover:border-[#F3C852]'
                         : isCoolLight
                           ? 'bg-white border-[#C4E2F9] shadow-[0_10px_24px_-10px_rgba(14,116,194,0.18)] group-hover:border-[#38BDF8]'
                           : isEvFooter
@@ -435,11 +413,23 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                             : 'bg-[#FFFDF7] border-[#F3D18B]/75 shadow-[0_10px_24px_-10px_rgba(7,26,44,0.45)] group-hover:border-[#FFF3D1] group-hover:shadow-[0_14px_28px_-10px_rgba(243,209,139,0.4)]'
                   }`}
                 >
-                  <SafeImage
-                    src="/assets/viya/viya-logo-white-bg.png"
-                    alt="Viya Electric Private Limited Logo"
-                    className="h-11 sm:h-12 w-auto object-contain"
-                  />
+                  <div className="flex items-center gap-2.5">
+                    <SafeImage
+                      src="/assets/viya/viya-logo-white-bg.png"
+                      alt="Viya Electric Private Limited Logo"
+                      className="h-10 sm:h-11 w-auto object-contain"
+                    />
+                    {section === 'solar' && (
+                      <>
+                        <span aria-hidden="true" className="h-7 w-px bg-[#D5E1EC]" />
+                        <SafeImage
+                          src="/assets/solar/viya-solar-logo.webp"
+                          alt="Viya Solar Solution Logo"
+                          className="h-4.5 sm:h-5 w-auto object-contain"
+                        />
+                      </>
+                    )}
+                  </div>
                 </div>
               </Link>
 
@@ -449,7 +439,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                     isSolarLight
                       ? 'text-[#241E14]'
                       : isSolarDark
-                        ? 'text-[#FFB900]'
+                        ? 'text-[#9BC155]'
                         : isCoolLight
                           ? 'text-[#0F375C]'
                           : isEvFooter
@@ -490,7 +480,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                     isSolarLight
                       ? 'border-[#DEC388] bg-white/85 text-[#5B3E0E] hover:border-[#B8862D] hover:bg-white'
                       : isSolarDark
-                        ? 'border-[#E8C77A]/38 bg-[#304B62]/80 text-[#FFF8E8] hover:border-[#F3D18B] hover:bg-[#354F63] hover:text-[#F3D18B]'
+                        ? 'border-white/18 bg-white/[0.08] text-[#F1F5EE] hover:border-[#97C24B]/75 hover:bg-white/[0.14] hover:text-white'
                         : isCoolLight
                           ? 'border-[#BDE0F7] bg-white/85 text-[#0F375C] shadow-[0_4px_12px_-6px_rgba(14,116,194,0.16)] hover:border-[#38BDF8] hover:bg-white'
                           : isEvFooter
@@ -503,7 +493,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       isSolarLight
                         ? 'text-[#B8862D] group-hover:text-[#8F641D]'
                         : isSolarDark
-                          ? 'text-[#F3D18B] group-hover:text-[#FFB900]'
+                          ? 'text-[#97C24B] group-hover:text-[#C6E394]'
                           : isCoolLight
                             ? 'text-[#176EAD] group-hover:text-[#0EA5E9]'
                             : isEvFooter
@@ -522,7 +512,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                     isSolarLight
                       ? 'border-[#DEC388] bg-white/85 text-[#7A5312] hover:border-[#B8862D] hover:bg-white'
                       : isSolarDark
-                        ? 'border-[#E8C77A]/38 bg-[#304B62]/80 text-[#F3D18B] hover:border-[#F3D18B] hover:bg-[#354F63] hover:text-white'
+                        ? 'border-white/18 bg-white/[0.08] text-[#97C24B] hover:border-[#97C24B]/75 hover:bg-white/[0.14] hover:text-white'
                         : isCoolLight
                           ? 'border-[#BDE0F7] bg-white/85 text-[#0F5793] shadow-[0_4px_12px_-6px_rgba(14,116,194,0.16)] hover:border-[#38BDF8] hover:bg-white'
                           : isEvFooter
@@ -535,7 +525,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       isSolarLight
                         ? 'text-[#B8862D]'
                         : isSolarDark
-                          ? 'text-[#F3D18B]'
+                          ? 'text-[#97C24B]'
                           : isCoolLight
                             ? 'text-[#176EAD]'
                             : isEvFooter
@@ -552,7 +542,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                     isSolarLight
                       ? 'border-[#DEC388] bg-white/85 text-[#4F6B36] hover:border-[#6F8254] hover:bg-white'
                       : isSolarDark
-                        ? 'border-[#E8C77A]/38 bg-[#304B62]/80 text-[#F3D18B] hover:border-[#F3D18B] hover:bg-[#354F63] hover:text-white'
+                        ? 'border-white/18 bg-white/[0.08] text-[#B5D86A] hover:border-[#97C24B]/75 hover:bg-white/[0.14] hover:text-white'
                         : isCoolLight
                           ? 'border-[#BDE0F7] bg-white/85 text-[#007A40] shadow-[0_4px_12px_-6px_rgba(14,116,194,0.16)] hover:border-[#00A859] hover:bg-white'
                           : isEvFooter
@@ -565,7 +555,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       isSolarLight
                         ? 'text-[#5A7542]'
                         : isSolarDark
-                          ? 'text-[#FFB900]'
+                          ? 'text-[#B5D86A]'
                           : isCoolLight
                             ? 'text-[#008A48]'
                             : isEvFooter
@@ -584,7 +574,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   isSolarLight
                     ? 'text-[#7A5312]'
                     : isSolarDark
-                      ? 'text-[#FFB900]'
+                      ? 'text-[#C6E394]'
                       : isCoolLight
                         ? 'text-[#0F375C]'
                         : isEvFooter
@@ -596,7 +586,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   aria-hidden="true"
                   className={`h-3 w-1 rounded-full ${
                     section === 'solar'
-                      ? 'bg-gradient-to-b from-[#FFB900] to-[#FF8A00]'
+                      ? 'bg-gradient-to-b from-[#739A32] via-[#97C24B] to-[#C6E394]'
                       : section === 'ev'
                         ? 'bg-gradient-to-b from-[#76C822] via-[#00A651] to-[#14B8A6]'
                         : section === 'portal'
@@ -628,7 +618,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   isSolarLight
                     ? 'text-[#135688]'
                     : isSolarDark
-                      ? 'text-[#FFB900]'
+                      ? 'text-[#C6E394]'
                       : isCoolLight
                         ? 'text-[#0F5793]'
                         : isEvFooter
@@ -640,7 +630,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   aria-hidden="true"
                   className={`h-3 w-1 rounded-full ${
                     isSolarDark
-                      ? 'bg-gradient-to-b from-[#38BDF8] to-[#FFB900]'
+                      ? 'bg-gradient-to-b from-[#739A32] to-[#C6E394]'
                       : isEvFooter
                         ? 'bg-gradient-to-b from-[#76C822] to-[#00A651]'
                         : 'bg-gradient-to-b from-[#38BDF8] to-[#22C55E]'
@@ -669,7 +659,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   isSolarLight
                     ? 'text-[#8F641D]'
                     : isSolarDark
-                      ? 'text-[#FFB900]'
+                      ? 'text-[#C6E394]'
                       : isCoolLight
                         ? 'text-[#8F641D]'
                         : isEvFooter
@@ -681,7 +671,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   aria-hidden="true"
                   className={`h-3 w-1 rounded-full ${
                     isSolarDark
-                      ? 'bg-gradient-to-b from-[#FFB900] to-[#FF8A00]'
+                      ? 'bg-gradient-to-b from-[#97C24B] to-[#F3D18B]'
                       : isEvFooter
                         ? 'bg-gradient-to-b from-[#34D399] to-[#14B8A6]'
                         : 'bg-gradient-to-b from-[#FDE68A] to-[#4ADE80]'
@@ -710,7 +700,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   isSolarLight
                     ? 'text-[#7A5312]'
                     : isSolarDark
-                      ? 'text-[#FFB900]'
+                      ? 'text-[#C6E394]'
                       : isCoolLight
                         ? 'text-[#0F375C]'
                         : isEvFooter
@@ -722,7 +712,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   aria-hidden="true"
                   className={`h-3 w-1 rounded-full ${
                     isSolarDark
-                      ? 'bg-gradient-to-b from-[#FFB900] to-[#FF8A00]'
+                      ? 'bg-gradient-to-b from-[#739A32] via-[#97C24B] to-[#F3D18B]'
                       : isEvFooter
                         ? 'bg-gradient-to-b from-[#76C822] via-[#00A651] to-[#14B8A6]'
                         : section === 'portal'
@@ -752,7 +742,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       isSolarLight
                         ? 'text-[#B8862D]'
                         : isSolarDark
-                          ? 'text-[#FFB900]'
+                          ? 'text-[#97C24B]'
                           : isCoolLight
                             ? 'text-[#176EAD]'
                             : isEvFooter
@@ -790,7 +780,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       isSolarLight
                         ? 'text-[#3F3626] hover:text-[#135688]'
                         : isSolarDark
-                          ? 'text-white/95 hover:text-[#FFB900]'
+                          ? 'text-[#E3F1FB]/95 hover:text-[#9BC155]'
                           : isCoolLight
                             ? 'text-[#284762] hover:text-[#0F5793]'
                             : isEvFooter
@@ -803,7 +793,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         isLight
                           ? 'text-[#176EAD] group-hover:border-[#38BDF8] group-hover:bg-white'
                           : isSolarDark
-                            ? 'text-[#7DD3FC] group-hover:border-[#F3D18B]/75 group-hover:bg-[#354F63]'
+                            ? 'text-[#97C24B] group-hover:border-[#97C24B]/75 group-hover:bg-white/[0.14]'
                             : isEvFooter
                               ? 'text-[#76C822] group-hover:border-[#76C822]/65 group-hover:bg-white/[0.14]'
                               : 'text-[#7DD3FC] group-hover:border-[#7DD3FC]/60 group-hover:bg-white/[0.14]'
@@ -817,7 +807,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           isLight
                             ? 'text-[#176EAD]'
                             : isSolarDark
-                              ? 'text-[#F3D18B]'
+                              ? 'text-[#97C24B]'
                               : isEvFooter
                                 ? 'text-[#86EFAC]'
                                 : 'text-[#9BD9F9]'
@@ -835,7 +825,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       isSolarLight
                         ? 'text-[#3F3626] hover:text-[#8F641D]'
                         : isSolarDark
-                          ? 'text-white/95 hover:text-[#F3D18B]'
+                          ? 'text-[#E3F1FB]/95 hover:text-[#9BC155]'
                           : isCoolLight
                             ? 'text-[#284762] hover:text-[#8F641D]'
                             : isEvFooter
@@ -848,7 +838,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         isLight
                           ? 'text-[#B8862D] group-hover:border-[#D9A441] group-hover:bg-white'
                           : isSolarDark
-                            ? 'text-[#F3D18B] group-hover:border-[#F3D18B] group-hover:bg-[#354F63]'
+                            ? 'text-[#9BC155] group-hover:border-[#8DB14B] group-hover:bg-white/[0.14]'
                             : isEvFooter
                               ? 'text-[#5EEAD4] group-hover:border-[#5EEAD4]/70 group-hover:bg-white/[0.14]'
                               : 'text-[#E5B84B] group-hover:border-[#E5B84B]/70 group-hover:bg-white/[0.14]'
@@ -862,7 +852,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                           isLight
                             ? 'text-[#9A6814]'
                             : isSolarDark
-                              ? 'text-[#F3D18B]'
+                              ? 'text-[#9BC155]'
                               : isEvFooter
                                 ? 'text-[#5EEAD4]'
                                 : 'text-[#E5B84B]'
@@ -880,7 +870,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       isSolarLight
                         ? 'text-[#3F3626] hover:text-[#4F6B36]'
                         : isSolarDark
-                          ? 'text-white/95 hover:text-[#F3D18B]'
+                          ? 'text-[#E3F1FB]/95 hover:text-[#9BC155]'
                           : isCoolLight
                             ? 'text-[#284762] hover:text-[#007A40]'
                             : isEvFooter
@@ -892,11 +882,11 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors duration-300 ${iconChipClasses} ${
                         isSolarLight
                           ? 'text-[#5A7542] group-hover:border-[#6F8254] group-hover:bg-white'
-                          : isSolarDark
-                            ? 'text-[#E8C77A] group-hover:border-[#F3D18B]/75 group-hover:bg-[#354F63]'
-                            : isCoolLight
-                              ? 'text-[#008A48] group-hover:border-[#00A859] group-hover:bg-white'
-                              : 'text-[#6EE7B7] group-hover:border-[#6EE7B7]/60 group-hover:bg-white/[0.14]'
+                        : isSolarDark
+                          ? 'text-[#F3D18B] group-hover:border-[#97C24B]/75 group-hover:bg-white/[0.14]'
+                          : isCoolLight
+                            ? 'text-[#008A48] group-hover:border-[#00A859] group-hover:bg-white'
+                            : 'text-[#6EE7B7] group-hover:border-[#6EE7B7]/60 group-hover:bg-white/[0.14]'
                       }`}
                     >
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -925,7 +915,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       isSolarLight
                         ? 'text-[#3F3626] hover:text-[#8F641D]'
                         : isSolarDark
-                          ? 'text-white/95 hover:text-[#F3D18B]'
+                          ? 'text-[#E3F1FB]/95 hover:text-[#9BC155]'
                           : isCoolLight
                             ? 'text-[#284762] hover:text-[#0F5793]'
                             : isEvFooter
@@ -937,13 +927,13 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                       className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors duration-300 ${iconChipClasses} ${
                         isSolarLight
                           ? 'text-[#B8862D] group-hover:border-[#B8862D] group-hover:bg-white'
-                          : isSolarDark
-                            ? 'text-[#F3D18B] group-hover:border-[#F3D18B] group-hover:bg-[#354F63]'
-                            : isCoolLight
-                              ? 'text-[#176EAD] group-hover:border-[#38BDF8] group-hover:bg-white'
-                              : isEvFooter
-                                ? 'text-[#86EFAC] group-hover:border-[#76C822]/65 group-hover:bg-white/[0.14]'
-                                : 'text-[#FDE68A] group-hover:border-[#FDE68A]/60 group-hover:bg-white/[0.14]'
+                        : isSolarDark
+                          ? 'text-[#97C24B] group-hover:border-[#97C24B] group-hover:bg-white/[0.14]'
+                          : isCoolLight
+                            ? 'text-[#176EAD] group-hover:border-[#38BDF8] group-hover:bg-white'
+                            : isEvFooter
+                              ? 'text-[#86EFAC] group-hover:border-[#76C822]/65 group-hover:bg-white/[0.14]'
+                              : 'text-[#FDE68A] group-hover:border-[#FDE68A]/60 group-hover:bg-white/[0.14]'
                       }`}
                     >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
@@ -954,7 +944,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         aria-hidden="true"
                         className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 rounded-full bg-gradient-to-r ${
                           isSolarDark
-                            ? 'from-[#FFB900] via-[#FF8A00] to-[#FFD15C]'
+                            ? 'from-[#739A32] via-[#97C24B] to-[#F3D18B]'
                             : isEvFooter
                               ? 'from-[#76C822] via-[#00A651] to-[#14B8A6]'
                               : 'from-[#38BDF8] via-[#34D399] to-[#F3D18B]'
@@ -981,7 +971,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                         isSolarLight
                           ? 'text-[#5A7542]'
                           : isSolarDark
-                            ? 'text-[#FFB900]'
+                            ? 'text-[#8DB14B]'
                             : isCoolLight
                               ? 'text-[#008A48]'
                               : 'text-[#86EFAC]'
@@ -1002,7 +992,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
               isSolarLight
                 ? 'border-[#E0C790] text-[#5A4F3A]'
                 : isSolarDark
-                  ? 'border-[#FFB900]/28 text-white/90'
+                  ? 'border-white/18 text-[#E3ECEE]/90'
                   : isCoolLight
                     ? 'border-[#CBE3F7] text-[#45647D]'
                     : isEvFooter
@@ -1023,7 +1013,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   isSolarLight
                     ? 'text-[#8F641D] hover:text-[#5B3E0E]'
                     : isSolarDark
-                      ? 'text-[#FFB900] hover:text-white'
+                      ? 'text-[#9BC155] hover:text-white'
                       : isCoolLight
                         ? 'text-[#0F5793] hover:text-[#176EAD]'
                         : isEvFooter
@@ -1036,7 +1026,7 @@ export function Footer({ section, onPortalLogoClick, onSwitchDivision }: FooterP
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 rounded-full bg-gradient-to-r ${
                     isSolarDark
-                      ? 'from-[#FFB900] via-[#FF8A00] to-[#FFD15C]'
+                      ? 'from-[#739A32] via-[#97C24B] to-[#F3D18B]'
                       : isEvFooter
                         ? 'from-[#76C822] via-[#00A651] to-[#14B8A6]'
                         : 'from-[#38BDF8] via-[#34D399] to-[#F3D18B]'

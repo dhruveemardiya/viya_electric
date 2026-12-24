@@ -1433,13 +1433,16 @@ export function EvHome() {
 
       <section id="ev-enquiry" className="py-16 lg:py-24 bg-gradient-to-b from-[#F4FBF6] via-[#FFFFFF] to-[#EBF8EF]">
         <div className="viya-container">
-          <ClipReveal className="mb-10 max-w-2xl">
-            <p className="text-sm font-semibold text-[#00A651]">Direct EV Enquiry</p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#0B3B24]">
+          <ClipReveal className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-[#00A651]">
+              Direct EV Enquiry
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B3B24]">
               Connect with Viya EV Solutions
             </h2>
+            <div className="mx-auto mt-3.5 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822]" />
           </ClipReveal>
-          <div className="rounded-3xl border border-[#BFE5CC] bg-white/95 backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(4,120,59,0.16)] p-2 sm:p-4">
+          <div className="mx-auto max-w-5xl rounded-3xl border border-[#BFE5CC] bg-white/95 backdrop-blur-md shadow-[0_24px_60px_-24px_rgba(4,120,59,0.16)] p-2 sm:p-4">
             <InquiryForm division="ev" hideContactInfo />
           </div>
         </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { Home, Leaf, MapPin, Zap } from 'lucide-react';
 import { EV_STATS } from '../data/evData';
 import { VIYA_EASE } from './MotionPrimitives';
 
@@ -65,45 +66,47 @@ export function NumbersSection({
 
   const surfaceClasses =
     variant === 'solar'
-      ? 'bg-[#FFF3D9]/70 dark:bg-[#304B62] border-y border-[#E9DFC9] dark:border-[#637487]'
+      ? 'bg-gradient-to-r from-[#EEF6FC] via-[#FCFBF6] to-[#F3F8EE] border-y border-[#D5E1EC]'
       : variant === 'ev'
         ? 'bg-gradient-to-r from-[#F4FBF6] via-[#EBF8EF] to-[#E2F5E8] border-y border-[#BFE5CC]'
         : 'bg-gradient-to-r from-[#EEF6FB] via-[#F4F9F0] to-[#EAF5FA] border-y border-[#C5DECF]';
 
   const dividerClasses =
     variant === 'solar'
-      ? 'divide-[#E9DFC9] dark:divide-[#637487]'
+      ? 'divide-[#D5E1EC]'
       : variant === 'ev'
         ? 'divide-[#BFE5CC]'
         : 'divide-[#C5DECF]';
 
   const cellBorderClasses =
     variant === 'solar'
-      ? 'border-[#E9DFC9] dark:border-[#637487]'
+      ? 'border-[#D5E1EC]'
       : variant === 'ev'
         ? 'border-[#BFE5CC]'
         : 'border-[#C5DECF]';
 
   const numberColorClasses =
     variant === 'solar'
-      ? 'text-[#34352F] dark:text-[#FFF8E8]'
+      ? 'text-[#0E294B]'
       : variant === 'ev'
         ? 'text-[#0B3B24]'
         : 'text-[#182D46]';
 
   const labelColorClasses =
     variant === 'solar'
-      ? 'text-[#777365] dark:text-[#E1D9C8]'
+      ? 'text-[#2D4560]'
       : variant === 'ev'
         ? 'text-[#214633]'
         : 'text-[#2E465F]';
 
   const eyebrowColorClasses =
     variant === 'solar'
-      ? 'text-[#B8862D] dark:text-[#E8C77A]'
+      ? 'text-[#184E8A]'
       : variant === 'ev'
         ? 'text-[#00A651]'
         : 'text-[#617E32]';
+
+  const SOLAR_STAT_ICONS = [Leaf, Zap, Home, MapPin];
 
   return (
     <section
@@ -134,38 +137,46 @@ export function NumbersSection({
         <div
           className={`grid grid-cols-2 lg:grid-cols-4 lg:divide-x ${dividerClasses}`}
         >
-          {EV_STATS.map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
-              animate={inView ? { opacity: 1, y: 0 } : undefined}
-              transition={{
-                duration: prefersReduced ? 0 : 0.5,
-                delay: prefersReduced ? 0 : idx * 0.08,
-                ease: VIYA_EASE,
-              }}
-              className={`flex flex-col items-center justify-center px-2.5 sm:px-4 py-5 sm:py-6 text-center ${
-                idx >= 2 ? 'border-t lg:border-t-0' : ''
-              } ${idx % 2 === 1 ? 'border-l lg:border-l-0' : ''} ${cellBorderClasses}`}
-            >
-              <div
-                style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif' }}
-                className={`text-2xl min-[375px]:text-3xl sm:text-4xl lg:text-[2.65rem] font-bold leading-none tracking-tight ${numberColorClasses}`}
+          {EV_STATS.map((stat, idx) => {
+            const SolarStatIcon = SOLAR_STAT_ICONS[idx % SOLAR_STAT_ICONS.length];
+            return (
+              <motion.div
+                key={stat.label}
+                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                animate={inView ? { opacity: 1, y: 0 } : undefined}
+                transition={{
+                  duration: prefersReduced ? 0 : 0.5,
+                  delay: prefersReduced ? 0 : idx * 0.08,
+                  ease: VIYA_EASE,
+                }}
+                className={`flex flex-col items-center justify-center px-2.5 sm:px-4 py-5 sm:py-6 text-center ${
+                  idx >= 2 ? 'border-t lg:border-t-0' : ''
+                } ${idx % 2 === 1 ? 'border-l lg:border-l-0' : ''} ${cellBorderClasses}`}
               >
-                <AnimatedCounter
-                  value={stat.value}
-                  active={inView}
-                  delayMs={idx * 100}
-                  reducedMotion={prefersReduced}
-                />
-              </div>
-              <p
-                className={`mt-2.5 text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase ${labelColorClasses}`}
-              >
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
+                {variant === 'solar' && (
+                  <span className="mb-2.5 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D5E1EC] bg-white text-[#184E8A] shadow-2xs">
+                    <SolarStatIcon className="h-4.5 w-4.5" aria-hidden="true" />
+                  </span>
+                )}
+                <div
+                  style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif' }}
+                  className={`text-2xl min-[375px]:text-3xl sm:text-4xl lg:text-[2.65rem] font-bold leading-none tracking-tight ${numberColorClasses}`}
+                >
+                  <AnimatedCounter
+                    value={stat.value}
+                    active={inView}
+                    delayMs={idx * 100}
+                    reducedMotion={prefersReduced}
+                  />
+                </div>
+                <p
+                  className={`mt-2.5 text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase ${labelColorClasses}`}
+                >
+                  {stat.label}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

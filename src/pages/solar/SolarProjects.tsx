@@ -1,15 +1,24 @@
-import React, { useCallback, useEffect, useLayoutEffect } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigationType, useParams } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  ChevronLeft,
+  ChevronRight,
+  Globe2,
+  Layers,
+  MapPin,
+  Maximize2,
+  Sun,
+  TrendingUp,
+  X,
+} from 'lucide-react';
 import { SOLAR_PROJECTS, SolarProject } from '../../data/solarData';
 import { SafeImage } from '../../components/SafeImage';
-import {
-  ClipReveal,
-  DirectionalReveal,
-  TiltSurface,
-  VIYA_EASE,
-} from '../../components/MotionPrimitives';
+import { VIYA_EASE } from '../../components/MotionPrimitives';
 
 const SCROLL_STORAGE_KEY = 'viya-solar-projects-scroll-y';
 
@@ -35,107 +44,536 @@ function readSavedScrollPosition(): number | null {
   }
 }
 
+function SectionReveal({
+  children,
+  className = '',
+  delay = 0,
+  y = 14,
+  immediate = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  y?: number;
+  immediate?: boolean;
+}) {
+  const prefersReduced = !!useReducedMotion();
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0.25, y }}
+      animate={immediate ? { opacity: 1, y: 0 } : undefined}
+      whileInView={immediate ? undefined : { opacity: 1, y: 0 }}
+      viewport={immediate ? undefined : { once: true, amount: 'some' }}
+      transition={{ duration: 0.48, delay, ease: VIYA_EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface ProjectFactItem {
+  label: string;
+  value: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+function getProjectDetailMeta(project: SolarProject): {
+  category: string;
+  facts: ProjectFactItem[];
+  galleryCaptions: { title: string; subtitle: string }[];
+} {
+  if (project.id === 'indian-residential-solar-rooftop') {
+    return {
+      category: 'Residential · Commercial & Rooftop',
+      facts: [
+        { label: 'Project Type', value: 'Residential, Commercial & Industrial Solar', icon: Layers },
+        { label: 'Coverage & Location', value: 'States Across India', icon: MapPin },
+        { label: 'Government Alignment', value: 'PM Surya Ghar Subsidy Scheme', icon: Building2 },
+        { label: 'Industry Growth', value: 'USD 3.5B by 2025 · 24% CAGR', icon: TrendingUp },
+      ],
+      galleryCaptions: [
+        { title: 'Residential Solar Array View', subtitle: 'Installed rooftop photovoltaic modules' },
+        { title: 'Urban Rooftop Structure', subtitle: 'Elevated rooftop solar mounting frame' },
+      ],
+    };
+  }
+
+  return {
+    category: 'Ground Mount & Rooftop Utility',
+    facts: [
+      { label: 'Project Type', value: 'Ground Mount & Rooftop Solar', icon: Layers },
+      { label: 'Project Locations', value: 'Maharashtra, Odisha & Rajasthan', icon: MapPin },
+      { label: 'Associate Partner', value: 'NACOF INDIA LTD', icon: Globe2 },
+      { label: 'Contract Portfolio Value', value: 'Up to ₹1,750 Crores', icon: TrendingUp },
+    ],
+    galleryCaptions: [
+      { title: 'Utility Ground-Mount Array', subtitle: 'Large-scale solar power plant rows' },
+      { title: 'High-Efficiency Solar Modules', subtitle: 'Commercial and utility PV deployment' },
+    ],
+  };
+}
+
 function SolarProjectDetail({ project }: { project: SolarProject }) {
   const prefersReduced = !!useReducedMotion();
+  const [galleryIdx, setGalleryIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const meta = getProjectDetailMeta(project);
+  const galleryItems = [
+    {
+      src: project.detailImage,
+      alt: `${project.title} — ${meta.galleryCaptions[0].title}`,
+      caption: meta.galleryCaptions[0],
+    },
+    {
+      src: project.cardImage,
+      alt: `${project.title} — ${meta.galleryCaptions[1].title}`,
+      caption: meta.galleryCaptions[1],
+    },
+  ];
+  const activeGallery = galleryItems[galleryIdx] ?? galleryItems[0];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    setGalleryIdx(0);
+    setLightboxOpen(false);
   }, [project.slug]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxOpen(false);
+      } else if (e.key === 'ArrowRight') {
+        setGalleryIdx((prev) => (prev + 1) % galleryItems.length);
+      } else if (e.key === 'ArrowLeft') {
+        setGalleryIdx((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxOpen, galleryItems.length]);
 
   const otherProjects = SOLAR_PROJECTS.filter((p) => p.id !== project.id);
 
   return (
-    <div className="viya-surface pt-[76px] sm:pt-[84px]">
-      <section className="relative overflow-hidden bg-[#FFF9EE] dark:bg-[#263B50] py-16 lg:py-24 border-b viya-border">
-        <SafeImage
-          src={project.detailImage}
-          alt={project.title}
-          priority
-          className="absolute inset-0 h-full w-full object-cover opacity-30 dark:opacity-35"
+    <div className="viya-surface pt-[76px] sm:pt-[84px] bg-[#FFFFFF]">
+      {/* 1. Corporate Project Hero + Breadcrumb Navigation */}
+      <section className="relative overflow-hidden border-b border-[#D5E1EC] bg-gradient-to-br from-[#F4FAFF] via-[#FFFFFF] to-[#EAF4FD] py-10 sm:py-14 lg:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_86%_18%,rgba(243,200,82,0.16),transparent_68%),radial-gradient(ellipse_50%_42%_at_12%_82%,rgba(56,189,248,0.10),transparent_70%)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/95 via-[#FFFAF0]/86 to-[#FFF3D9]/50 dark:from-[#263B50]/92 dark:via-[#304B62]/82 dark:to-[#263B50]/55" />
         <div className="relative z-10 viya-container">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: VIYA_EASE }}
-          >
-            <Link
-              to="/solar/projects/"
-              state={{ restoreScroll: true }}
-              className="group/back inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#D9A441]/40 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/80 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#8F641D] hover:text-[#B8862D] dark:text-[#E8C77A] dark:hover:text-[#FFF8E8] shadow-xs whitespace-nowrap transition-colors"
-            >
-              <ArrowLeft className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/back:-translate-x-1" />
-              <span>Back to All Solar Projects</span>
-            </Link>
-            <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-[#34352F] dark:text-[#FFF8E8] max-w-4xl leading-tight">
-              {project.title}
-            </h1>
-          </motion.div>
-        </div>
-      </section>
+          <div className="mx-auto w-full max-w-[1340px]">
+            {/* Top Navigation Bar: Breadcrumb + Back Link */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#D5E1EC]">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                <Link
+                  to="/solar/"
+                  className="font-medium text-[#46607B] hover:text-[#184E8A] transition-colors"
+                >
+                  Home
+                </Link>
+                <ChevronRight className="h-3.5 w-3.5 text-[#8BA2B9]" aria-hidden="true" />
+                <Link
+                  to="/solar/projects/"
+                  state={{ restoreScroll: true }}
+                  className="font-medium text-[#46607B] hover:text-[#184E8A] transition-colors"
+                >
+                  Projects
+                </Link>
+                <ChevronRight className="h-3.5 w-3.5 text-[#8BA2B9]" aria-hidden="true" />
+                <span className="font-semibold text-[#0E294B] line-clamp-1 max-w-[260px] sm:max-w-md">
+                  {project.title}
+                </span>
+              </nav>
 
-      <section className="py-16 lg:py-24 viya-surface overflow-x-clip">
-        <div className="viya-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            <DirectionalReveal direction="left" className="lg:col-span-6">
-              <div className="rounded-xl overflow-hidden border viya-border h-full min-h-[240px] sm:min-h-[300px] shadow-md">
-                <SafeImage
-                  src={project.detailImage}
-                  alt={project.title}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </DirectionalReveal>
-
-            <DirectionalReveal direction="right" className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-sm font-semibold viya-primary-text">Project Overview</p>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold viya-heading">
-                {project.title}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed viya-body">
-                {project.introParagraph}
-              </p>
-              {project.closingNote && (
-                <p className="mt-4 text-base leading-relaxed viya-body">{project.closingNote}</p>
-              )}
-            </DirectionalReveal>
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {project.sections.map((section, idx) => (
-              <DirectionalReveal key={section.heading} direction="scale" delay={idx * 0.06}>
-                <div className="relative overflow-hidden viya-card rounded-2xl p-7 h-full transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A441] dark:hover:border-[#E8C77A]">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A]"
-                  />
-                  <h3 className="text-xl font-bold viya-heading">{section.heading}</h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed viya-body">
-                    {section.body}
-                  </p>
-                </div>
-              </DirectionalReveal>
-            ))}
-          </div>
-
-          {otherProjects.length > 0 && (
-            <div className="mt-14 rounded-2xl border border-[#E9DFC9] dark:border-[#637487] bg-gradient-to-r from-[#FFFDF7] via-[#FFF8E8] to-[#FFF3D9] dark:from-[#304B62]/90 dark:to-[#263B50]/90 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
-              <div>
-                <p className="text-xs font-semibold viya-muted">Next Project</p>
-                <h3 className="text-xl font-bold viya-heading">{otherProjects[0].title}</h3>
-              </div>
               <Link
-                to={`/solar/projects/${otherProjects[0].slug}`}
-                className="group inline-flex min-h-[46px] items-center gap-2 rounded-lg viya-btn-primary px-6 py-3 text-sm font-semibold whitespace-nowrap"
+                to="/solar/projects/"
+                state={{ restoreScroll: true }}
+                className="group/back inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#D5E1EC] bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#184E8A] hover:border-[#184E8A] hover:text-[#0E294B] shadow-2xs transition-colors whitespace-nowrap"
               >
-                <span>View Project</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
+                <ArrowLeft className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/back:-translate-x-1" />
+                <span>Back to All Projects</span>
               </Link>
             </div>
-          )}
+
+            {/* Split Hero Headline + Cover Photo */}
+            <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <SectionReveal immediate className="lg:col-span-6 flex flex-col items-start">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#CBE0F4] bg-[#EFF6FC] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#184E8A] shadow-2xs">
+                  <Sun className="h-3.5 w-3.5 text-[#E3A02B] shrink-0" aria-hidden="true" />
+                  <span>{meta.category}</span>
+                </div>
+
+                <h1 className="mt-4 font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.12] tracking-tight text-[#0E294B]">
+                  {project.title}
+                </h1>
+
+                <div
+                  aria-hidden="true"
+                  className="mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#184E8A] via-[#38BDF8] to-[#E3A02B]"
+                />
+
+                <p className="mt-4 text-sm sm:text-base leading-[1.74] text-[#2D4560]">
+                  {project.cardExcerpt}
+                </p>
+              </SectionReveal>
+
+              <SectionReveal immediate delay={0.06} className="lg:col-span-6">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGalleryIdx(0);
+                    setLightboxOpen(true);
+                  }}
+                  aria-label={`Enlarge cover photograph for ${project.title}`}
+                  className="group/hero relative block w-full overflow-hidden rounded-2xl border-[3px] border-white bg-white shadow-[0_24px_56px_-22px_rgba(14,41,75,0.24)] cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-[#184E8A]"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EAF4FD]">
+                    <SafeImage
+                      src={project.detailImage}
+                      alt={project.title}
+                      priority
+                      decoding="sync"
+                      sizes="(max-width: 1023px) 92vw, 620px"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/hero:scale-[1.035]"
+                    />
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-[#0E294B]/78 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors group-hover/hero:bg-[#184E8A]"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                    <span>View Gallery</span>
+                  </span>
+                </button>
+              </SectionReveal>
+            </div>
+          </div>
         </div>
       </section>
+
+      {/* 2. Structured Factual Project Information Grid */}
+      <section className="py-10 sm:py-12 bg-[#FFFFFF] border-b border-[#E2ECF5]">
+        <div className="viya-container">
+          <div className="mx-auto w-full max-w-[1340px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {meta.facts.map((fact, idx) => {
+                const FactIcon = fact.icon;
+                return (
+                  <SectionReveal
+                    key={fact.label}
+                    delay={idx * 0.04}
+                    className="flex items-start gap-3.5 rounded-2xl border border-[#D5E1EC] bg-gradient-to-b from-[#FFFFFF] to-[#F6FAFF] p-5 shadow-[0_12px_28px_-18px_rgba(14,41,75,0.12)]"
+                  >
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CBE0F4] bg-[#EFF6FC] text-[#184E8A]">
+                      <FactIcon className="h-4.5 w-4.5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#46607B]">
+                        {fact.label}
+                      </p>
+                      <p className="mt-1 font-display text-sm sm:text-[15px] font-extrabold leading-snug text-[#0E294B]">
+                        {fact.value}
+                      </p>
+                    </div>
+                  </SectionReveal>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Project Overview & Scope Breakdown + Interactive Image Gallery */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#FFFFFF] via-[#F9FCFF] to-[#EEF5FC]">
+        <div className="viya-container">
+          <div className="mx-auto w-full max-w-[1340px] space-y-12 sm:space-y-14">
+            {/* Project Overview & Execution Details */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <SectionReveal className="lg:col-span-5">
+                <div className="rounded-3xl border border-[#D5E1EC] bg-white p-6 sm:p-8 shadow-[0_18px_42px_-22px_rgba(14,41,75,0.14)]">
+                  <p className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.16em] text-[#184E8A]">
+                    Project Overview
+                  </p>
+                  <h2 className="mt-2 font-display text-2xl sm:text-[1.65rem] font-extrabold tracking-tight text-[#0E294B]">
+                    Scope, Strategy &amp; Delivery
+                  </h2>
+                  <div
+                    aria-hidden="true"
+                    className="mt-3.5 h-[3px] w-14 rounded-full bg-gradient-to-r from-[#184E8A] via-[#38BDF8] to-[#E3A02B]"
+                  />
+
+                  <p className="mt-4 text-sm sm:text-[15.5px] leading-[1.76] text-[#2D4560]">
+                    {project.introParagraph}
+                  </p>
+                  {project.closingNote && (
+                    <p className="mt-4 border-t border-[#E6EEF6] pt-4 text-sm sm:text-[15.5px] leading-[1.76] text-[#2D4560]">
+                      {project.closingNote}
+                    </p>
+                  )}
+                </div>
+              </SectionReveal>
+
+              <div className="lg:col-span-7 grid grid-cols-1 gap-5">
+                {project.sections.map((section, idx) => (
+                  <SectionReveal
+                    key={section.heading}
+                    delay={idx * 0.05}
+                    className="rounded-2xl border border-[#D5E1EC] bg-white p-6 sm:p-7 shadow-[0_14px_34px_-20px_rgba(14,41,75,0.12)] transition-all duration-300 hover:border-[#184E8A]/40"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className={`mb-3 h-[3px] w-12 rounded-full ${
+                        idx === 0
+                          ? 'bg-[#184E8A]'
+                          : idx === 1
+                            ? 'bg-[#38BDF8]'
+                            : 'bg-[#E3A02B]'
+                      }`}
+                    />
+                    <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#0E294B]">
+                      {section.heading}
+                    </h3>
+                    <p className="mt-2 text-sm sm:text-[15px] leading-[1.72] text-[#2D4560]">
+                      {section.body}
+                    </p>
+                  </SectionReveal>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Project Gallery */}
+            <SectionReveal>
+              <div className="rounded-3xl border border-[#D5E1EC] bg-white p-5 sm:p-7 lg:p-8 shadow-[0_20px_48px_-22px_rgba(14,41,75,0.14)]">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 mb-6 border-b border-[#E6EEF6]">
+                  <div>
+                    <p className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.16em] text-[#184E8A]">
+                      Project Gallery
+                    </p>
+                    <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0E294B]">
+                      Site &amp; Installation Photography
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#D5E1EC] bg-[#F6FAFF] px-4 py-2 text-xs font-semibold text-[#184E8A] hover:border-[#184E8A] hover:bg-[#184E8A] hover:text-white transition-colors self-start sm:self-auto cursor-pointer"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                    <span>Enlarge Photo</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                  {/* Large Featured Gallery Stage */}
+                  <div className="lg:col-span-8">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxOpen(true)}
+                      aria-label={`Open fullscreen gallery for ${activeGallery.caption.title}`}
+                      className="group/gal relative block w-full overflow-hidden rounded-2xl border border-[#D5E1EC] bg-[#EAF4FD] cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-[#184E8A]"
+                    >
+                      <div className="aspect-[16/9.5] w-full overflow-hidden">
+                        <SafeImage
+                          src={activeGallery.src}
+                          alt={activeGallery.alt}
+                          priority
+                          decoding="sync"
+                          sizes="(max-width: 1023px) 90vw, 800px"
+                          className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/gal:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0E294B]/82 via-[#0E294B]/35 to-transparent p-5 sm:p-6">
+                        <p className="font-display text-base sm:text-lg font-bold text-white">
+                          {activeGallery.caption.title}
+                        </p>
+                        <p className="mt-0.5 text-xs sm:text-sm text-[#DCEAF7]">
+                          {activeGallery.caption.subtitle}
+                        </p>
+                      </div>
+                    </button>
+                  </div>
+
+                  {/* Thumbnail Selector Cards */}
+                  <div className="lg:col-span-4 flex flex-col gap-4">
+                    {galleryItems.map((item, idx) => {
+                      const isSelected = idx === galleryIdx;
+                      return (
+                        <button
+                          key={item.src}
+                          type="button"
+                          onClick={() => setGalleryIdx(idx)}
+                          aria-pressed={isSelected}
+                          className={`group/thumb flex items-center gap-4 rounded-2xl border p-3 text-left transition-all cursor-pointer ${
+                            isSelected
+                              ? 'border-[#184E8A] bg-[#EFF6FC] shadow-sm'
+                              : 'border-[#D5E1EC] bg-[#FFFFFF] hover:border-[#184E8A]/45 hover:bg-[#F9FCFF]'
+                          }`}
+                        >
+                          <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#D5E1EC] bg-[#EAF4FD]">
+                            <SafeImage
+                              src={item.src}
+                              alt={item.alt}
+                              decoding="sync"
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="font-display text-sm sm:text-[15px] font-bold text-[#0E294B]">
+                              {item.caption.title}
+                            </p>
+                            <p className="mt-1 text-xs leading-relaxed text-[#46607B]">
+                              {item.caption.subtitle}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </SectionReveal>
+
+            {/* Next Project Switcher + Back Navigation */}
+            {otherProjects.length > 0 && (
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 rounded-2xl border border-[#0E294B]/10 bg-gradient-to-r from-[#0E294B] via-[#154075] to-[#184E8A] px-7 py-7 sm:px-9 text-white shadow-[0_20px_48px_-20px_rgba(14,41,75,0.28)]">
+                <div>
+                  <p className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.16em] text-[#F3C852]">
+                    Next Solar Project
+                  </p>
+                  <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-white">
+                    {otherProjects[0].title}
+                  </h3>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    to="/solar/projects/"
+                    state={{ restoreScroll: true }}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    <span>All Projects</span>
+                  </Link>
+                  <Link
+                    to={`/solar/projects/${otherProjects[0].slug}`}
+                    className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-[#0E294B] transition-colors hover:bg-[#EAF4FD] whitespace-nowrap"
+                  >
+                    <span>Explore Project</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Portaled Gallery Lightbox Modal */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxOpen && (
+              <motion.div
+                key="solar-project-gallery-lightbox"
+                initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
+                transition={{ duration: prefersReduced ? 0 : 0.2, ease: VIYA_EASE }}
+                onClick={() => setLightboxOpen(false)}
+                className="fixed inset-0 z-[200] flex items-center justify-center bg-[#091E38]/84 p-3 sm:p-6 md:p-10"
+                role="presentation"
+              >
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="project-gallery-lightbox-title"
+                  initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+                  transition={{ duration: prefersReduced ? 0 : 0.24, ease: VIYA_EASE }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative flex max-h-[calc(100dvh-1.5rem)] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#D5E1EC] bg-white shadow-[0_32px_90px_-18px_rgba(9,30,56,0.55)]"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="h-[3px] w-full shrink-0 bg-gradient-to-r from-[#0E294B] via-[#184E8A] to-[#E3A02B]"
+                  />
+                  <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#D5E1EC] bg-[#F8FBFF] px-5 py-3.5 sm:px-7">
+                    <div className="min-w-0">
+                      <p className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.16em] text-[#184E8A]">
+                        {project.title}
+                      </p>
+                      <h4
+                        id="project-gallery-lightbox-title"
+                        className="truncate font-display text-lg font-extrabold text-[#0E294B]"
+                      >
+                        {activeGallery.caption.title}
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxOpen(false)}
+                      aria-label="Close project photo"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D5E1EC] bg-white text-[#0E294B] hover:border-[#184E8A] hover:bg-[#184E8A] hover:text-white transition-colors cursor-pointer"
+                    >
+                      <X className="h-4.5 w-4.5" />
+                    </button>
+                  </div>
+
+                  <div className="flex min-h-0 flex-1 items-center justify-center bg-[#EEF5FC] p-3 sm:p-5">
+                    <img
+                      src={activeGallery.src}
+                      alt={activeGallery.alt}
+                      className="max-h-[58dvh] w-auto max-w-full rounded-2xl object-contain shadow-md sm:max-h-[64dvh]"
+                    />
+                  </div>
+
+                  <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[#D5E1EC] bg-white px-5 py-3.5 sm:px-7">
+                    <p className="text-xs sm:text-sm text-[#2D4560]">
+                      {activeGallery.caption.subtitle}
+                    </p>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setGalleryIdx((prev) => (prev - 1 + galleryItems.length) % galleryItems.length)
+                        }
+                        aria-label="Previous project image"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D5E1EC] bg-[#F7FAFD] text-[#0E294B] hover:border-[#184E8A] hover:bg-[#184E8A] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setGalleryIdx((prev) => (prev + 1) % galleryItems.length)}
+                        aria-label="Next project image"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D5E1EC] bg-[#F7FAFD] text-[#0E294B] hover:border-[#184E8A] hover:bg-[#184E8A] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </div>
   );
 }
@@ -144,7 +582,6 @@ export function SolarProjects() {
   const { slug } = useParams();
   const location = useLocation();
   const navType = useNavigationType();
-  const prefersReduced = !!useReducedMotion();
 
   const handleProjectClick = useCallback(() => {
     saveScrollPosition();
@@ -201,105 +638,185 @@ export function SolarProjects() {
   }
 
   return (
-    <div className="viya-surface pt-[76px] sm:pt-[84px]">
-      <section className="relative overflow-hidden bg-[#FFF9EE] dark:bg-[#263B50] py-16 lg:py-24 border-b viya-border">
-        <SafeImage
-          src="/assets/solar/solar-panels-banner.webp"
-          alt="Viya Solar Projects"
-          priority
-          className="absolute inset-0 h-full w-full object-cover opacity-28 dark:opacity-35"
+    <div className="viya-surface pt-[76px] sm:pt-[84px] bg-[#FFFFFF]">
+      {/* Section 1: Corporate Solar Projects Hero */}
+      <section className="relative overflow-hidden border-b border-[#D5E1EC] bg-gradient-to-br from-[#F4FAFF] via-[#FFFFFF] to-[#EAF4FD] py-12 sm:py-16 lg:py-20">
+        {/* Sophisticated sky-blue & subtle solar-yellow atmospheric lighting */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_48%_at_86%_16%,rgba(243,200,82,0.18),transparent_68%),radial-gradient(ellipse_50%_44%_at_12%_85%,rgba(24,78,138,0.08),transparent_70%)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9EE]/95 via-[#FFFAF0]/86 to-[#FFF3D9]/50 dark:from-[#263B50]/92 dark:via-[#304B62]/82 dark:to-[#263B50]/55" />
+        {/* Subtle thin solar orbit curve */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-40 w-full opacity-50"
+        >
+          <defs>
+            <linearGradient id="solarHeroArc" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#184E8A" stopOpacity="0.16" />
+              <stop offset="55%" stopColor="#38BDF8" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#E3A02B" stopOpacity="0.24" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,190 C380,95 920,235 1440,120"
+            stroke="url(#solarHeroArc)"
+            strokeWidth="2"
+            fill="none"
+          />
+        </svg>
+
         <div className="relative z-10 viya-container">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: VIYA_EASE }}
-          >
-            <div className="inline-flex items-center rounded-full border border-[#D9A441]/35 dark:border-[#E8C77A]/35 bg-[#FFFDF7]/85 dark:bg-[#263B50]/80 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#B8862D] dark:text-[#E8C77A] backdrop-blur-md shadow-xs">
-              Viya Solar Solutions · Portfolio
+          <div className="mx-auto w-full max-w-[1340px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <SectionReveal immediate className="lg:col-span-6 flex flex-col items-start">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#CBE0F4] bg-[#EFF6FC] px-3.5 py-1.5 text-xs font-bold tracking-[0.12em] uppercase text-[#184E8A] shadow-2xs">
+                  <Sun className="h-3.5 w-3.5 text-[#E3A02B] shrink-0" aria-hidden="true" />
+                  <span>Viya Solar Solutions · Portfolio</span>
+                </div>
+
+                <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-[3.15rem] font-extrabold leading-[1.08] tracking-tight text-[#0E294B]">
+                  Our Solar <span className="text-[#184E8A]">Projects</span>
+                </h1>
+
+                <div
+                  aria-hidden="true"
+                  className="mt-4 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#184E8A] via-[#38BDF8] to-[#E3A02B]"
+                />
+
+                <p className="mt-4 max-w-xl text-sm sm:text-base leading-[1.74] text-[#2D4560]">
+                  Residential rooftop programs under PM Surya Ghar Yojana and large-scale utility
+                  ground-mount solar projects executed across India.
+                </p>
+              </SectionReveal>
+
+              <SectionReveal immediate delay={0.06} className="lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl border-[3px] border-white bg-white shadow-[0_24px_56px_-22px_rgba(14,41,75,0.24)]">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EAF4FD]">
+                    <SafeImage
+                      src="/assets/solar/solar-panels-banner.webp"
+                      alt="Viya Solar utility-scale and commercial photovoltaic projects"
+                      priority
+                      decoding="sync"
+                      sizes="(max-width: 1023px) 92vw, 620px"
+                      className="h-full w-full object-cover object-center brightness-[1.04] contrast-[1.04] saturate-[1.08]"
+                    />
+                  </div>
+                </div>
+              </SectionReveal>
             </div>
-            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold text-[#34352F] dark:text-[#FFF8E8]">
-              Our Projects
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-[#34352F]/90 dark:text-[#FFF3D9]/90 leading-relaxed">
-              Residential rooftop programs under PM Surya Ghar Yojana and large-scale utility
-              ground-mount solar projects executed across India.
-            </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 viya-surface overflow-x-clip">
-        <div className="viya-container">
-          <ClipReveal className="mb-10 max-w-2xl">
-            <h2 className="text-3xl font-extrabold viya-heading">Active Solar Initiatives</h2>
-          </ClipReveal>
+      {/* Section 2: Corporate Solar Project Showcase Grid */}
+      <section className="relative py-14 sm:py-18 lg:py-22 bg-gradient-to-b from-[#FFFFFF] via-[#F9FCFF] to-[#EEF5FC]">
+        <div className="relative z-10 viya-container">
+          <div className="mx-auto w-full max-w-[1340px]">
+            <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-[#D5E1EC]">
+              <div>
+                <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.16em] text-[#184E8A]">
+                  Execution Portfolio
+                </p>
+                <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0E294B]">
+                  Active Solar Initiatives
+                </h2>
+              </div>
+              <div
+                aria-hidden="true"
+                className="h-[3px] w-20 rounded-full bg-gradient-to-r from-[#184E8A] via-[#38BDF8] to-[#E3A02B] md:mb-2"
+              />
+            </SectionReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {SOLAR_PROJECTS.map((project, idx) => (
-              <DirectionalReveal
-                key={project.id}
-                direction={idx % 2 === 0 ? 'left' : 'right'}
-                className="h-full"
-              >
-                <TiltSurface intensity={5} className="h-full">
-                  <article className="viya-card relative rounded-2xl overflow-hidden flex flex-col h-full group hover:border-[#D9A441] dark:hover:border-[#E8C77A]">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {SOLAR_PROJECTS.map((project, idx) => (
+                <SectionReveal key={project.id} delay={idx * 0.07} className="h-full">
+                  <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#D5E1EC] bg-white shadow-[0_18px_46px_-22px_rgba(14,41,75,0.16)] transition-all duration-300 hover:-translate-y-1 hover:border-[#184E8A]/45 hover:shadow-[0_26px_60px_-20px_rgba(14,41,75,0.22)]">
+                    {/* Top Blue-to-Solar-Yellow Accent Strip */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] bg-gradient-to-r from-[#D9A441] via-[#E8C77A] to-[#87976A]"
+                      className="h-[3.5px] w-full shrink-0 bg-gradient-to-r from-[#0E294B] via-[#184E8A] to-[#E3A02B]"
                     />
+
+                    {/* Consistent Large Landscape Project Photo with Hover Scale */}
                     <Link
                       to={`/solar/projects/${project.slug}`}
                       onClick={handleProjectClick}
-                      className="h-56 sm:h-72 lg:h-80 xl:h-[340px] w-full overflow-hidden block bg-[var(--viya-bg-section)]"
+                      className="relative block aspect-[16/10] w-full overflow-hidden bg-[#EAF4FD]"
                     >
                       <SafeImage
                         src={project.cardImage}
                         alt={project.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        priority
+                        decoding="sync"
+                        sizes="(max-width: 1023px) 92vw, 640px"
+                        className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045] ${
+                          project.id === 'indian-residential-solar-rooftop'
+                            ? 'object-[50%_42%]'
+                            : 'object-[52%_55%]'
+                        }`}
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E294B]/30 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-75"
                       />
                     </Link>
-                    <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+
+                    {/* Structured Corporate Content Area */}
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                       <div>
-                        <h3 className="text-2xl font-bold viya-heading">
+                        <h3 className="font-display text-2xl sm:text-[1.6rem] font-extrabold leading-snug tracking-tight text-[#0E294B] transition-colors group-hover:text-[#184E8A]">
                           <Link
                             to={`/solar/projects/${project.slug}`}
                             onClick={handleProjectClick}
-                            className="hover:text-[var(--viya-primary)] transition-colors"
                           >
                             {project.title}
                           </Link>
                         </h3>
-                        <p className="mt-3 text-sm sm:text-base leading-relaxed viya-body">
+
+                        <div
+                          aria-hidden="true"
+                          className="mt-3.5 h-[2.5px] w-14 rounded-full bg-gradient-to-r from-[#184E8A] via-[#38BDF8] to-[#E3A02B]"
+                        />
+
+                        <p className="mt-4 text-sm sm:text-[15.5px] leading-[1.72] text-[#2D4560]">
                           {project.cardExcerpt}
                         </p>
-                        <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+
+                        {/* Clean Real Project Scope Highlights */}
+                        <ul className="mt-5 space-y-2.5">
                           {project.sections.map((section) => (
-                            <div
+                            <li
                               key={section.heading}
-                              className="rounded-lg bg-[var(--viya-bg-secondary)] border viya-border px-3 py-2 font-semibold viya-heading"
+                              className="flex items-center justify-between gap-3 rounded-xl border border-[#DCE8F4] bg-gradient-to-r from-[#F6FAFF] to-[#FFFFFF] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#0E294B]"
                             >
-                              {section.heading}
-                            </div>
+                              <span>{section.heading}</span>
+                              <span
+                                aria-hidden="true"
+                                className="h-2 w-2 rounded-full bg-gradient-to-r from-[#184E8A] to-[#E3A02B] shrink-0"
+                              />
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       </div>
-                      <div className="mt-6 pt-5 border-t viya-border">
+
+                      <div className="mt-7 pt-5 border-t border-[#E6EEF6]">
                         <Link
                           to={`/solar/projects/${project.slug}`}
                           onClick={handleProjectClick}
-                          className="group/cta viya-solar-link gap-2 text-sm font-bold text-[#8F641D] hover:text-[#B8862D] dark:text-[#E8C77A] dark:hover:text-[#F3D18B] whitespace-nowrap"
+                          className="group/cta inline-flex min-h-[44px] items-center gap-2 rounded-full viya-btn-primary px-6 py-2.5 text-sm font-semibold whitespace-nowrap"
                         >
                           <span>Read Full Project Details</span>
-                          <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1.5" />
+                          <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1" />
                         </Link>
                       </div>
                     </div>
                   </article>
-                </TiltSurface>
-              </DirectionalReveal>
-            ))}
+                </SectionReveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>

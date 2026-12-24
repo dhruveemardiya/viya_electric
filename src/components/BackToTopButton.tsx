@@ -12,7 +12,7 @@ const SECTION_STYLES: Record<DivisionType, string> = {
   ev:
     'bg-gradient-to-br from-[#04783B] via-[#00A651] to-[#76C822] text-white border-[#86EFAC]/55 shadow-[0_10px_26px_-8px_rgba(0,166,81,0.48)] hover:shadow-[0_14px_30px_-6px_rgba(0,166,81,0.65)] focus-visible:ring-[#76C822]',
   solar:
-    'bg-gradient-to-br from-[#FFF8E8] via-[#F3D18B] to-[#D9A441] dark:from-[#E8C77A] dark:to-[#C68E28] text-[#292A26] border-[#D9A441]/60 dark:border-[#FFF3D9]/45 shadow-[0_10px_26px_-8px_rgba(184,134,45,0.45)] hover:shadow-[0_14px_30px_-6px_rgba(217,164,65,0.6)] focus-visible:ring-[#D9A441]',
+    'bg-gradient-to-br from-[#0E335D] via-[#184E8A] to-[#739A32] text-white border-[#97C24B]/55 shadow-[0_10px_26px_-8px_rgba(14,51,93,0.48)] hover:shadow-[0_14px_30px_-6px_rgba(24,78,138,0.62)] focus-visible:ring-[#739A32]',
 };
 
 export function BackToTopButton({

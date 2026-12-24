@@ -11,7 +11,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ArrowRight, Award, Eye, Plug, Target, Zap } from 'lucide-react';
+import { ArrowRight, Award, BarChart3, Eye, Globe2, Handshake, Plug, Target, Zap } from 'lucide-react';
 import { SafeImage } from '../../components/SafeImage';
 import {
   DirectionalReveal,
@@ -34,24 +34,34 @@ const PILLAR_MEDIA = [
     src: pillarInnovationImg,
     srcSet: `${pillarInnovationSmImg} 768w, ${pillarInnovationImg} 1376w`,
     alt: 'Electric vehicle connected to smart EV charging hardware for technological innovation',
+    icon: Zap,
+    imagePosition: 'object-center',
   },
   {
     src: pillarPartnershipImg,
     srcSet: `${pillarPartnershipSmImg} 560w, ${pillarPartnershipImg} 960w`,
     alt: 'Modern EV charging partner dealership and stakeholder infrastructure hub',
+    icon: Handshake,
+    imagePosition: 'object-center',
   },
   {
     src: pillarInsightsImg,
     alt: 'Smart EV power control module, charging connector, and thermal hardware for data-driven performance',
+    icon: BarChart3,
+    imagePosition: 'object-center',
   },
   {
     src: pillarGlobalImg,
     srcSet: `${pillarGlobalSmImg} 560w, ${pillarGlobalImg} 960w`,
     alt: 'Multi-bay highway EV charging network supporting global infrastructure expansion',
+    icon: Globe2,
+    imagePosition: 'object-center',
   },
   {
     src: pillarImprovementImg,
     alt: 'Certified Viya EV charger lineup showcasing continuous engineering quality improvement',
+    icon: Award,
+    imagePosition: 'object-center',
   },
 ];
 
@@ -82,80 +92,97 @@ function StrategicPillarCard({
   title,
   description,
   reducedMotion,
-  className = '',
 }: {
   index: number;
   title: string;
   description: string;
   reducedMotion: boolean;
-  className?: string;
 }) {
   const imageFrameRef = useRef<HTMLDivElement>(null);
-  const isImageInView = useInView(imageFrameRef, { once: true, amount: 0.12 });
+  const isImageInView = useInView(imageFrameRef, { once: true, amount: 'some' });
   const media = PILLAR_MEDIA[index] ?? PILLAR_MEDIA[0];
+  const IconComp = media.icon;
+  const isReversed = index % 2 === 1;
 
   return (
     <motion.article
       initial={reducedMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.55, delay: index * 0.08, ease: VIYA_EASE }}
-      className={`group relative flex flex-col items-center text-center overflow-hidden rounded-2xl border border-[#BFE5CC] bg-gradient-to-b from-white via-[#F9FDFA] to-[#ECF8F0] p-6 sm:p-7 shadow-[0_16px_38px_-16px_rgba(4,120,59,0.14)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#00A651] hover:shadow-[0_24px_48px_-14px_rgba(0,166,81,0.22)] ${className}`}
+      transition={{ duration: 0.56, delay: index * 0.06, ease: VIYA_EASE }}
+      className="group relative grid grid-cols-1 md:grid-cols-12 items-center gap-6 lg:gap-9 overflow-hidden rounded-2xl border border-[#CBEBD6] bg-white p-5 sm:p-6 lg:p-7 shadow-[0_14px_34px_-18px_rgba(4,120,59,0.14)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#00A651] hover:shadow-[0_22px_46px_-16px_rgba(0,166,81,0.2)]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822] opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+        className={`pointer-events-none absolute top-0 bottom-0 w-1 bg-gradient-to-b from-[#04783B] via-[#00A651] to-[#76C822] opacity-80 transition-opacity duration-300 group-hover:opacity-100 ${
+          isReversed ? 'right-0' : 'left-0'
+        }`}
       />
+
+      {/* Compact Rectangular Image Column (Left on even, Right on odd) */}
       <div
         ref={imageFrameRef}
-        className="relative mx-auto w-[124px] h-[80px] sm:w-[132px] sm:h-[84px] shrink-0 overflow-hidden rounded-lg border border-[#BFE5CC] bg-[#0B3B24] shadow-sm transition-shadow duration-300 group-hover:shadow-[0_8px_22px_-6px_rgba(0,166,81,0.38)]"
+        className={`md:col-span-4 relative h-[170px] sm:h-[188px] md:h-[156px] lg:h-[172px] w-full overflow-hidden rounded-xl border border-[#CBEBD6] bg-[#EAF6EE] shadow-xs ${
+          isReversed ? 'md:order-2' : 'md:order-1'
+        }`}
       >
         {reducedMotion ? (
           <div className="h-full w-full">
             <SafeImage
               src={media.src}
               srcSet={media.srcSet}
-              sizes="132px"
+              sizes="(max-width: 767px) 92vw, 320px"
               alt={media.alt}
               fallbackLabel={title}
               loading="eager"
-              className="h-full w-full object-cover object-center"
+              className={`h-full w-full object-cover ${media.imagePosition}`}
             />
           </div>
         ) : (
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={isImageInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.52, delay: index * 0.08 + 0.04, ease: VIYA_EASE }}
-            className="h-full w-full will-change-[transform,opacity]"
+            initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.25, scale: 1.05 }}
+            animate={
+              isImageInView
+                ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1 }
+                : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.25, scale: 1.05 }
+            }
+            transition={{ duration: 0.68, delay: index * 0.06 + 0.05, ease: VIYA_EASE }}
+            className="h-full w-full will-change-[clip-path,transform,opacity]"
           >
             <SafeImage
               src={media.src}
               srcSet={media.srcSet}
-              sizes="132px"
+              sizes="(max-width: 767px) 92vw, 320px"
               alt={media.alt}
               fallbackLabel={title}
               loading="eager"
-              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              className={`h-full w-full object-cover ${media.imagePosition} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
             />
           </motion.div>
         )}
       </div>
 
-      <div className="mt-5 flex flex-1 flex-col items-center">
-        <h3 className="text-xl sm:text-[1.35rem] font-extrabold text-[#0B3B24] tracking-tight transition-colors duration-300 group-hover:text-[#00A651]">
-          {title}
-        </h3>
+      {/* Text Content Column */}
+      <div
+        className={`md:col-span-8 flex flex-col justify-center ${
+          isReversed ? 'md:order-1 md:pr-2' : 'md:order-2 md:pl-2'
+        }`}
+      >
+        <div className="flex items-center gap-3.5">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CBEBD6] bg-[#F2FBF5] text-[#04783B] transition-colors duration-300 group-hover:border-[#00A651] group-hover:bg-[#00A651] group-hover:text-white">
+            <IconComp className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B3B24] tracking-tight transition-colors duration-200 group-hover:text-[#04783B]">
+            {title}
+          </h3>
+        </div>
 
-        <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#214633]">
+        <p className="mt-3 text-sm sm:text-[15px] lg:text-base leading-relaxed text-[#214633]">
           {description}
         </p>
 
-        <div
-          aria-hidden="true"
-          className="mt-auto pt-5 w-full flex justify-center"
-        >
-          <div className="h-[2px] w-16 overflow-hidden rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822] transition-all duration-500 ease-out group-hover:w-full" />
+        <div aria-hidden="true" className="mt-4">
+          <div className="h-[2px] w-14 rounded-full bg-gradient-to-r from-[#04783B] via-[#00A651] to-[#76C822] transition-all duration-500 ease-out group-hover:w-28" />
         </div>
       </div>
     </motion.article>
@@ -544,7 +571,11 @@ export function EvAbout() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden py-20 lg:py-28 viya-surface">
+      <section className="relative overflow-hidden py-16 sm:py-20 lg:py-28 bg-gradient-to-b from-[#FFFFFF] via-[#F2FBF5] to-[#FFFFFF]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_45%_at_50%_18%,rgba(118,200,34,0.12),transparent_70%)]"
+        />
         <div className="relative z-10 viya-container">
           <div className="mx-auto max-w-2xl text-center">
             <motion.p
@@ -552,7 +583,7 @@ export function EvAbout() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.5, ease: VIYA_EASE }}
-              className="text-sm font-semibold text-[#00A651]"
+              className="inline-flex items-center rounded-full border border-[#00A651]/30 bg-white px-4 py-1 text-xs font-bold tracking-[0.14em] uppercase text-[#04783B] shadow-2xs"
             >
               Strategic Roadmap
             </motion.p>
@@ -565,7 +596,7 @@ export function EvAbout() {
               whileInView={{ opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.7, delay: 0.05, ease: VIYA_EASE }}
-              className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B3B24]"
+              className="mt-3 text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-[#0B3B24]"
             >
               Five Strategic Pillars of Viya EV
             </motion.h2>
@@ -579,7 +610,7 @@ export function EvAbout() {
             />
           </div>
 
-          <div className="mt-12 flex flex-wrap justify-center gap-7 items-stretch">
+          <div className="mx-auto mt-12 max-w-5xl space-y-5 sm:space-y-6">
             {EV_ABOUT_DATA.strategicPillars.map((pillar, idx) => (
               <StrategicPillarCard
                 key={pillar.title}
@@ -587,7 +618,6 @@ export function EvAbout() {
                 title={pillar.title}
                 description={pillar.description}
                 reducedMotion={reducedMotion}
-                className="w-full md:w-[calc((100%-1.8rem)/2)] lg:w-[calc((100%-3.6rem)/3)]"
               />
             ))}
           </div>

@@ -1093,7 +1093,7 @@ export function PortalHome({
             </p>
             <h2
               id="portal-enquiry-heading"
-              className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#182D46]"
+              className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#182D46]"
             >
               Make an Enquiry
             </h2>

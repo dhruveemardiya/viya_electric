@@ -28,11 +28,11 @@ export function ClipReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, clipPath: 'inset(0 0 14% 0)', y: 16 }}
-      animate={immediate ? { opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 } : undefined}
-      whileInView={immediate ? undefined : { opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 }}
-      viewport={immediate ? undefined : { once: true, amount: 0.18 }}
-      transition={{ duration: 0.68, delay, ease: VIYA_EASE }}
+      initial={{ opacity: 0, y: 14 }}
+      animate={immediate ? { opacity: 1, y: 0 } : undefined}
+      whileInView={immediate ? undefined : { opacity: 1, y: 0 }}
+      viewport={immediate ? undefined : { once: true, amount: 'some' }}
+      transition={{ duration: 0.56, delay, ease: VIYA_EASE }}
       className={className}
     >
       {children}
@@ -72,7 +72,7 @@ export function DirectionalReveal({
       initial={initial}
       animate={immediate ? { opacity: 1, x: 0, y: 0, scale: 1 } : undefined}
       whileInView={immediate ? undefined : { opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={immediate ? undefined : { once: true, amount: 0.16 }}
+      viewport={immediate ? undefined : { once: true, amount: 'some' }}
       transition={{ duration: 0.62, delay, ease: VIYA_EASE }}
       className={className}
     >
@@ -228,32 +228,23 @@ export function ImageMaskReveal({
     return <div className={`overflow-hidden ${className}`}>{children}</div>;
   }
 
-  const hiddenClip =
+  const initialOffset =
     direction === 'left'
-      ? 'inset(0% 10% 0% 0%)'
+      ? { opacity: 0, x: -16, scale: 1.03 }
       : direction === 'right'
-        ? 'inset(0% 0% 0% 10%)'
-        : 'inset(7% 0% 0% 0%)';
+        ? { opacity: 0, x: 16, scale: 1.03 }
+        : { opacity: 0, y: 14, scale: 1.03 };
 
   return (
     <motion.div
-      initial={{ opacity: 0, clipPath: hiddenClip }}
-      animate={immediate ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
-      whileInView={immediate ? undefined : { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
-      viewport={immediate ? undefined : { once: true, amount: 0.16 }}
-      transition={{ duration: 0.84, delay, ease: VIYA_EASE }}
+      initial={initialOffset}
+      animate={immediate ? { opacity: 1, x: 0, y: 0, scale: 1 } : undefined}
+      whileInView={immediate ? undefined : { opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={immediate ? undefined : { once: true, amount: 'some' }}
+      transition={{ duration: 0.66, delay, ease: VIYA_EASE }}
       className={`overflow-hidden ${className}`}
     >
-      <motion.div
-        initial={{ scale: 1.07 }}
-        animate={immediate ? { scale: 1 } : undefined}
-        whileInView={immediate ? undefined : { scale: 1 }}
-        viewport={immediate ? undefined : { once: true, amount: 0.16 }}
-        transition={{ duration: 1.02, delay, ease: VIYA_EASE }}
-        className="h-full w-full"
-      >
-        {children}
-      </motion.div>
+      {children}
     </motion.div>
   );
 }
@@ -304,7 +295,7 @@ export function EnergyDividerLine({
     variant === 'ev'
       ? 'from-transparent via-[#00A651]/60 via-[#76C822]/65 to-transparent'
       : variant === 'solar'
-        ? 'from-transparent via-[#D9A441]/55 via-[#E8C77A]/70 to-transparent'
+        ? 'from-[#184E8A]/75 via-[#739A32]/75 to-[#E3A02B]/70'
         : 'from-transparent via-[#7A9B43]/55 via-[#0D69AD]/50 to-transparent';
 
   if (prefersReduced) {
@@ -351,16 +342,9 @@ export function AmbientDivisionField({
   if (variant === 'solar') {
     return (
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{ scale: [1, 1.07, 1], opacity: [0.35, 0.55, 0.35] }}
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-20 right-[6%] h-80 w-80 rounded-full bg-[#F3D18B]/24 dark:bg-[#E8C77A]/14 blur-[110px]"
-        />
-        <motion.div
-          animate={{ x: ['3%', '-3%', '3%'], opacity: [0.22, 0.4, 0.22] }}
-          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-0 left-[12%] h-64 w-96 rounded-full bg-[#E8C77A]/16 dark:bg-[#F3D18B]/10 blur-[110px]"
-        />
+        <div className="absolute -top-20 right-[6%] h-80 w-80 rounded-full bg-[#F3C852]/20 blur-3xl" />
+        <div className="absolute bottom-0 left-[12%] h-64 w-96 rounded-full bg-[#1F68B5]/12 blur-3xl" />
+        <div className="absolute top-[38%] -left-16 h-64 w-64 rounded-full bg-[#739A32]/12 blur-3xl" />
       </div>
     );
   }
@@ -378,6 +362,128 @@ export function AmbientDivisionField({
         className="absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-[#0D69AD]/12 blur-[100px]"
       />
     </div>
+  );
+}
+
+export function SolarWaveTransition({
+  fillColor,
+  flip = false,
+  className = '',
+}: {
+  fillColor: string;
+  flip?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none relative w-full overflow-hidden leading-none select-none ${
+        flip ? 'rotate-180' : ''
+      } ${className}`}
+    >
+      <svg
+        viewBox="0 0 1440 86"
+        preserveAspectRatio="none"
+        className="block w-full h-[36px] sm:h-[52px] lg:h-[68px]"
+      >
+        <path
+          d="M0,48 C280,92 610,4 960,46 C1180,72 1330,28 1440,14 L1440,86 L0,86 Z"
+          fill={fillColor}
+          fillOpacity="0.34"
+        />
+        <path
+          d="M0,62 C320,16 680,88 1060,34 C1240,8 1360,30 1440,42 L1440,86 L0,86 Z"
+          fill={fillColor}
+        />
+      </svg>
+    </div>
+  );
+}
+
+export function SolarOrbitalHalo({
+  className = '',
+  variant = 'dark',
+}: {
+  className?: string;
+  variant?: 'light' | 'dark';
+}) {
+  const innerCircleClass =
+    variant === 'light'
+      ? 'border-[#184E8A]/15 shadow-[0_0_70px_-18px_rgba(243,200,82,0.3)]'
+      : 'border-white/22 shadow-[0_0_64px_-20px_rgba(243,200,82,0.24)]';
+  const outerCircleClass =
+    variant === 'light'
+      ? 'border-dashed border-[#739A32]/26'
+      : 'border-dashed border-[#F3C852]/26';
+
+  return (
+    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
+      <div
+        className={`absolute left-1/2 top-[12%] -translate-x-1/2 h-[340px] w-[340px] sm:h-[460px] sm:w-[460px] rounded-full border opacity-60 ${innerCircleClass}`}
+      />
+      <div
+        className={`absolute left-1/2 top-[10%] -translate-x-1/2 h-[380px] w-[380px] sm:h-[500px] sm:w-[500px] rounded-full border opacity-75 ${outerCircleClass}`}
+      />
+    </div>
+  );
+}
+
+/**
+ * Unified GPU-composited Solar signature image reveal: directional fade &
+ * scale settle on pure transform/opacity + lightweight sunlight sweep.
+ */
+export function SolarCinematicImage({
+  children,
+  className = '',
+  delay = 0,
+  direction = 'top',
+  hoverZoom = true,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  direction?: 'top' | 'left' | 'right';
+  hoverZoom?: boolean;
+}) {
+  const prefersReduced = !!useReducedMotion();
+  if (prefersReduced) {
+    return <div className={`overflow-hidden ${className}`}>{children}</div>;
+  }
+
+  const initialState =
+    direction === 'left'
+      ? { opacity: 0.2, x: -14, scale: 1.025 }
+      : direction === 'right'
+        ? { opacity: 0.2, x: 14, scale: 1.025 }
+        : { opacity: 0.2, y: 12, scale: 1.025 };
+
+  return (
+    <motion.div
+      initial={initialState}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.5, delay, ease: VIYA_EASE }}
+      className={`group/solar-img relative overflow-hidden ${className}`}
+    >
+      <div
+        className={`h-full w-full ${
+          hoverZoom
+            ? 'transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/solar-img:scale-[1.035]'
+            : ''
+        }`}
+      >
+        {children}
+      </div>
+
+      <motion.span
+        aria-hidden="true"
+        initial={{ x: '-120%', opacity: 0 }}
+        whileInView={{ x: '220%', opacity: [0, 0.55, 0] }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.85, delay: delay + 0.18, ease: VIYA_EASE }}
+        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#FFE8A3]/34 to-transparent"
+      />
+    </motion.div>
   );
 }
 
