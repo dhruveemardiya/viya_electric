@@ -249,6 +249,99 @@ body {
   }
 }
 
+/* Trendy animated card border utilities (@property conic spin + SVG perimeter beam) */
+@property --viya-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes viya-border-spin {
+  to {
+    --viya-border-angle: 360deg;
+  }
+}
+
+@keyframes viya-border-beam-dash {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes viya-border-beam-dash-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+.viya-border-aura-ev {
+  background: conic-gradient(
+    from var(--viya-border-angle),
+    transparent 0deg 35deg,
+    rgba(13, 105, 173, 0.72) 78deg,
+    rgba(0, 212, 255, 0.92) 115deg,
+    rgba(46, 142, 87, 0.8) 150deg,
+    transparent 190deg 215deg,
+    rgba(13, 105, 173, 0.65) 260deg,
+    rgba(56, 189, 248, 0.95) 295deg,
+    rgba(34, 197, 94, 0.82) 330deg,
+    transparent 360deg
+  );
+  animation: viya-border-spin 7s linear infinite;
+}
+
+.viya-border-aura-solar {
+  background: conic-gradient(
+    from var(--viya-border-angle),
+    transparent 0deg 35deg,
+    rgba(93, 122, 47, 0.75) 78deg,
+    rgba(245, 183, 0, 0.95) 115deg,
+    rgba(56, 189, 248, 0.72) 150deg,
+    transparent 190deg 215deg,
+    rgba(122, 155, 67, 0.7) 260deg,
+    rgba(227, 160, 43, 0.95) 295deg,
+    rgba(13, 105, 173, 0.72) 330deg,
+    transparent 360deg
+  );
+  animation: viya-border-spin 7s linear infinite;
+}
+
+.group:hover .viya-border-aura-ev,
+.group:hover .viya-border-aura-solar {
+  animation-duration: 3.8s;
+}
+
+.viya-border-beam-primary {
+  stroke-dasharray: 20 80;
+  animation: viya-border-beam-dash 5.2s linear infinite;
+}
+
+.viya-border-beam-secondary {
+  stroke-dasharray: 14 86;
+  animation: viya-border-beam-dash 5.2s linear infinite;
+  animation-delay: -2.6s;
+}
+
+.viya-border-beam-photo {
+  stroke-dasharray: 22 78;
+  animation: viya-border-beam-dash-reverse 6.4s linear infinite;
+}
+
+.group:hover .viya-border-beam-primary,
+.group:hover .viya-border-beam-secondary {
+  animation-duration: 3.2s;
+}
+
+.group:hover .viya-border-beam-photo {
+  animation-duration: 3.8s;
+}
+
 .viya-active-gradient-ev {
   background-image: linear-gradient(115deg, #04783b 0%, #00a651 38%, #0d9488 70%, #76c822 100%);
   background-size: 220% 220%;
@@ -806,7 +899,12 @@ body {
   .viya-value-orbit-reverse,
   .viya-value-pulse,
   .viya-value-float,
-  .viya-value-sheen {
+  .viya-value-sheen,
+  .viya-border-aura-ev,
+  .viya-border-aura-solar,
+  .viya-border-beam-primary,
+  .viya-border-beam-secondary,
+  .viya-border-beam-photo {
     animation: none;
   }
   [data-viya-division="solar"] .viya-btn-primary::before,

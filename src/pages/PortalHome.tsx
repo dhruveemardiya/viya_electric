@@ -4,6 +4,7 @@ import {
   AnimatePresence,
   motion,
   useInView,
+  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -63,12 +64,12 @@ function PortalMorningSunrays({
         <motion.div
           animate={prefersReduced ? undefined : { opacity: [0.38, 0.58, 0.38], scale: [1, 1.03, 1] }}
           transition={prefersReduced ? undefined : { duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(255,255,255,0.76)_0%,rgba(214,243,252,0.34)_34%,rgba(239,246,234,0.12)_58%,transparent_72%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(255,255,255,0.28)_0%,rgba(214,243,252,0.16)_32%,transparent_60%)]"
         />
         <motion.div
           animate={prefersReduced ? undefined : { opacity: [0.22, 0.38, 0.22] }}
           transition={prefersReduced ? undefined : { duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-0 bg-[conic-gradient(from_145deg_at_14%_6%,transparent_0deg,rgba(255,255,255,0.3)_12deg,rgba(122,155,67,0.1)_22deg,transparent_36deg,transparent_48deg,rgba(99,197,238,0.16)_58deg,transparent_74deg)]"
+          className="absolute inset-0 bg-[conic-gradient(from_145deg_at_14%_6%,transparent_0deg,rgba(255,255,255,0.14)_12deg,rgba(122,155,67,0.08)_22deg,transparent_36deg,transparent_48deg,rgba(99,197,238,0.12)_58deg,transparent_74deg)]"
         />
       </div>
     );
@@ -178,8 +179,11 @@ function HeroSlideHeadline({
               delay: prefersReducedMotion ? 0 : 0.06 + idx * 0.045,
               ease: VIYA_EASE,
             }}
-            className={`inline-block pb-[0.04em] ${item.isHighlight ? highlightClass : 'text-[#182D46]'
-              }`}
+            className={`inline-block pb-[0.04em] ${
+              item.isHighlight
+                ? `${highlightClass} drop-shadow-[0_1px_10px_rgba(255,255,255,0.92)]`
+                : 'text-[#13253B] [text-shadow:0_1px_14px_rgba(255,255,255,0.95),0_0_24px_rgba(255,255,255,0.75)]'
+            }`}
           >
             {item.word}
           </motion.span>
@@ -347,15 +351,15 @@ function PortalHeroCarousel({
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.96)_0%,rgba(247,251,248,0.92)_56%,rgba(237,246,251,0.78)_76%,rgba(214,243,252,0.34)_92%,rgba(214,243,252,0.14)_100%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.95)_0%,rgba(247,251,248,0.88)_36%,rgba(237,246,251,0.64)_50%,rgba(214,243,252,0.20)_66%,transparent_80%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.78)_0%,rgba(247,251,248,0.60)_42%,rgba(237,246,251,0.28)_68%,transparent_88%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.78)_0%,rgba(247,251,248,0.56)_24%,rgba(237,246,251,0.22)_38%,transparent_52%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FFFFFF]/72 via-[#F7FBF8]/28 to-transparent pointer-events-none"
+          className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FFFFFF]/40 via-[#F7FBF8]/12 to-transparent pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#EDF6FB]/78 via-[#EDF6FB]/24 to-transparent pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#EDF6FB]/45 via-[#EDF6FB]/12 to-transparent pointer-events-none"
         />
 
         <PortalMorningSunrays variant="hero" />
@@ -395,7 +399,7 @@ function PortalHeroCarousel({
                   delay: prefersReduced ? 0 : 0.22,
                   ease: VIYA_EASE,
                 }}
-                className="mt-4 sm:mt-5 text-base sm:text-lg lg:text-xl font-medium text-[#2C455D] max-w-2xl leading-relaxed"
+                className="mt-4 sm:mt-5 text-base sm:text-lg lg:text-xl font-semibold text-[#182D46] max-w-2xl leading-relaxed [text-shadow:0_1px_14px_rgba(255,255,255,0.96),0_0_22px_rgba(255,255,255,0.8)]"
               >
                 {slide.summary}
               </motion.p>
@@ -782,42 +786,91 @@ function DivisionShowcaseCard({
 }) {
   const isEv = card.id === 'ev';
   const [isHovered, setIsHovered] = useState(false);
+  const [clickBurst, setClickBurst] = useState<{ key: number; x: number; y: number } | null>(null);
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
+  const spotX = useMotionValue(-300);
+  const spotY = useMotionValue(-300);
   const parallaxX = useSpring(rawX, { stiffness: 170, damping: 24, mass: 0.6 });
   const parallaxY = useSpring(rawY, { stiffness: 170, damping: 24, mass: 0.6 });
+
+  const cursorSpotlightBg = useMotionTemplate`radial-gradient(260px circle at ${spotX}px ${spotY}px, ${
+    isEv ? 'rgba(56, 189, 248, 0.92)' : 'rgba(227, 160, 43, 0.92)'
+  }, transparent 70%)`;
 
   const handlePointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
     if (prefersReduced || e.pointerType === 'touch') return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    const localX = e.clientX - rect.left;
+    const localY = e.clientY - rect.top;
+    spotX.set(localX);
+    spotY.set(localY);
+    const nx = localX / rect.width - 0.5;
     rawX.set(nx * -14);
-    rawY.set(ny * -10);
+    rawY.set((localY / rect.height - 0.5) * -10);
   };
 
   const handlePointerLeave = () => {
     setIsHovered(false);
     rawX.set(0);
     rawY.set(0);
+    spotX.set(-300);
+    spotY.set(-300);
   };
+
+  const triggerClickPulse = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (prefersReduced) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX ? e.clientX - rect.left : rect.width * 0.5;
+    const y = e.clientY ? e.clientY - rect.top : rect.height * 0.5;
+    setClickBurst({ key: Date.now(), x, y });
+  };
+
+  const restingBorder = isEv
+    ? 'bg-gradient-to-br from-[#B8DFF2]/90 via-[#93C8E8]/80 to-[#A3DAC0]/90'
+    : 'bg-gradient-to-br from-[#CEE1AA]/90 via-[#B2D17B]/80 to-[#A9D2EC]/90';
+
+  const activeGradient = isEv
+    ? 'bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#2E8E57]'
+    : 'bg-gradient-to-r from-[#5D7A2F] via-[#7A9B43] to-[#0D69AD]';
+
+  const restingPhotoBorder = isEv
+    ? 'bg-gradient-to-br from-[#A8D8F0] via-[#7DC2E6] to-[#94D4B4]'
+    : 'bg-gradient-to-br from-[#C3DB9A] via-[#9DC762] to-[#98CBE8]';
+
+  const outerBeamGradId = `viya-outer-beam-${card.id}`;
+  const outerBeamGrad2Id = `viya-outer-beam-alt-${card.id}`;
+  const photoBeamGradId = `viya-photo-beam-${card.id}`;
+  const beamGlowId = `viya-beam-glow-${card.id}`;
 
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
-      animate={inView ? { opacity: 1 } : undefined}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+      animate={inView ? { opacity: 1, y: 0 } : undefined}
+      whileTap={prefersReduced ? undefined : { scale: 0.985, y: 2 }}
       transition={{
-        duration: prefersReduced ? 0.2 : 0.28,
+        duration: prefersReduced ? 0.2 : 0.42,
         delay: prefersReduced ? 0 : card.delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="h-full"
+      className="group relative h-full"
     >
+      {/* Unclipped soft outer ambient aura halo synced with card border spin */}
+      {!prefersReduced && (
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute -inset-[2px] rounded-[18px] ${
+            isEv ? 'viya-border-aura-ev' : 'viya-border-aura-solar'
+          } opacity-30 blur-[10px] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:opacity-70 group-hover:blur-[14px]`}
+        />
+      )}
+
       <Link
         to={card.to}
         onClick={(e) => {
+          triggerClickPulse(e);
           if (onSwitchDivision) {
             e.preventDefault();
             onSwitchDivision(card.id);
@@ -827,21 +880,207 @@ function DivisionShowcaseCard({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         aria-label={`${card.title} — ${card.ctaLabel}`}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-white transition-all duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${isEv
-            ? 'border-[#B8DCEF] hover:border-[#0D69AD] shadow-[0_16px_40px_-14px_rgba(13,105,173,0.16)] hover:shadow-[0_24px_54px_-14px_rgba(13,105,173,0.24)] focus-visible:ring-[#0D69AD]'
-            : 'border-[#CFE0B6] hover:border-[#7A9B43] shadow-[0_16px_40px_-14px_rgba(122,155,67,0.16)] hover:shadow-[0_24px_54px_-14px_rgba(122,155,67,0.24)] focus-visible:ring-[#7A9B43]'
+        className={`relative flex h-full flex-col overflow-hidden rounded-2xl p-[2.5px] ${restingBorder} transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 active:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${isEv
+            ? 'shadow-[0_18px_42px_-16px_rgba(13,105,173,0.22)] hover:shadow-[0_28px_60px_-16px_rgba(13,105,173,0.36)] active:shadow-[0_20px_44px_-14px_rgba(13,105,173,0.4)] focus-visible:ring-[#0D69AD]'
+            : 'shadow-[0_18px_42px_-16px_rgba(122,155,67,0.22)] hover:shadow-[0_28px_60px_-16px_rgba(122,155,67,0.36)] active:shadow-[0_20px_44px_-14px_rgba(122,155,67,0.4)] focus-visible:ring-[#7A9B43]'
           }`}
       >
-        <div
+        {/* CSS @property dual-comet rotating border layer */}
+        {!prefersReduced && (
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 rounded-[inherit] ${
+              isEv ? 'viya-border-aura-ev' : 'viya-border-aura-solar'
+            } opacity-85 transition-opacity duration-300 group-hover:opacity-100`}
+          />
+        )}
+
+        {/* Cursor-following luminous border spotlight on hover */}
+        {!prefersReduced && (
+          <motion.span
+            aria-hidden="true"
+            style={{ background: cursorSpotlightBg }}
+            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          />
+        )}
+
+        {/* Active / Focus / Click full-border surge */}
+        <span
           aria-hidden="true"
-          className={`h-[3px] w-full ${isEv
-              ? 'bg-gradient-to-r from-[#1B314B] via-[#0D69AD] to-[#2E8E57]'
-              : 'bg-gradient-to-r from-[#5D7A2F] via-[#7A9B43] to-[#0D69AD]'
-            }`}
+          className={`pointer-events-none absolute inset-0 rounded-[inherit] ${activeGradient} opacity-0 transition-opacity duration-200 group-active:opacity-100 group-focus-visible:opacity-95`}
         />
 
-        <div className="px-4 pt-4 sm:px-6 sm:pt-6">
-          <div className="relative h-44 sm:h-48 lg:h-[210px] xl:h-[222px] w-full overflow-hidden rounded-xl border border-[#C5DECF] bg-[#182D46] shadow-sm">
+        {/* Scroll-triggered one-shot border sheen sweep across devices */}
+        {!prefersReduced && (
+          <motion.span
+            aria-hidden="true"
+            initial={{ x: '-115%', opacity: 0.75 }}
+            animate={inView ? { x: '115%', opacity: 0 } : undefined}
+            transition={{
+              duration: 0.95,
+              delay: card.delay + 0.12,
+              ease: VIYA_EASE,
+            }}
+            className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-r from-transparent via-white/85 to-transparent"
+          />
+        )}
+
+        {/* Razor-sharp constant-speed dual SVG perimeter energy beam */}
+        {!prefersReduced && (
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible"
+          >
+            <defs>
+              <filter id={beamGlowId} x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="1.6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <linearGradient id={outerBeamGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+                {isEv ? (
+                  <>
+                    <stop offset="0%" stopColor="#0D69AD" />
+                    <stop offset="48%" stopColor="#00D4FF" />
+                    <stop offset="100%" stopColor="#22C55E" />
+                  </>
+                ) : (
+                  <>
+                    <stop offset="0%" stopColor="#5D7A2F" />
+                    <stop offset="50%" stopColor="#F5B700" />
+                    <stop offset="100%" stopColor="#38BDF8" />
+                  </>
+                )}
+              </linearGradient>
+              <linearGradient id={outerBeamGrad2Id} x1="100%" y1="0%" x2="0%" y2="100%">
+                {isEv ? (
+                  <>
+                    <stop offset="0%" stopColor="#22C55E" />
+                    <stop offset="50%" stopColor="#E0F7FF" />
+                    <stop offset="100%" stopColor="#0D69AD" />
+                  </>
+                ) : (
+                  <>
+                    <stop offset="0%" stopColor="#0D69AD" />
+                    <stop offset="50%" stopColor="#FFF3C4" />
+                    <stop offset="100%" stopColor="#7A9B43" />
+                  </>
+                )}
+              </linearGradient>
+            </defs>
+            <rect
+              x="1.25"
+              y="1.25"
+              rx="15"
+              ry="15"
+              pathLength={100}
+              fill="none"
+              stroke={`url(#${outerBeamGradId})`}
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              filter={`url(#${beamGlowId})`}
+              style={{ width: 'calc(100% - 2.5px)', height: 'calc(100% - 2.5px)' }}
+              className="viya-border-beam-primary opacity-95 transition-opacity duration-300 group-hover:opacity-100"
+            />
+            <rect
+              x="1.25"
+              y="1.25"
+              rx="15"
+              ry="15"
+              pathLength={100}
+              fill="none"
+              stroke={`url(#${outerBeamGrad2Id})`}
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              filter={`url(#${beamGlowId})`}
+              style={{ width: 'calc(100% - 2.5px)', height: 'calc(100% - 2.5px)' }}
+              className="viya-border-beam-secondary opacity-85 transition-opacity duration-300 group-hover:opacity-100"
+            />
+          </svg>
+        )}
+
+        <div className="relative z-10 flex h-full flex-col overflow-hidden rounded-[13.5px] bg-white">
+          {/* Interactive radial click-ripple shockwave inside card on click */}
+          {clickBurst && !prefersReduced && (
+            <motion.span
+              key={clickBurst.key}
+              aria-hidden="true"
+              initial={{ scale: 0, opacity: 0.55 }}
+              animate={{ scale: 18, opacity: 0 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                left: clickBurst.x - 24,
+                top: clickBurst.y - 24,
+                backgroundImage: isEv
+                  ? 'radial-gradient(circle, rgba(56,189,248,0.45) 0%, rgba(13,105,173,0.22) 48%, transparent 72%)'
+                  : 'radial-gradient(circle, rgba(227,160,43,0.45) 0%, rgba(122,155,67,0.22) 48%, transparent 72%)',
+              }}
+              className="pointer-events-none absolute z-30 h-12 w-12 rounded-full"
+            />
+          )}
+
+          <motion.div
+            aria-hidden="true"
+            initial={prefersReduced ? { scaleX: 1, opacity: 0.85 } : { scaleX: 0.25, opacity: 0.55 }}
+            animate={inView ? { scaleX: 1, opacity: 0.85 } : undefined}
+            transition={{
+              duration: prefersReduced ? 0 : 0.7,
+              delay: prefersReduced ? 0 : card.delay + 0.08,
+              ease: VIYA_EASE,
+            }}
+            style={{ transformOrigin: 'left center' }}
+            className={`h-[2px] w-full ${activeGradient} transition-opacity duration-300 group-hover:opacity-100 group-active:opacity-100`}
+          />
+
+          <div className="px-4 pt-4 sm:px-6 sm:pt-6">
+            <div
+              className={`relative rounded-xl p-[2px] overflow-hidden ${restingPhotoBorder} shadow-xs transition-all duration-300 group-hover:shadow-md`}
+            >
+              {/* Counter-tracing constant-speed SVG perimeter beam around division photo */}
+              {!prefersReduced && (
+                <svg
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+                >
+                  <defs>
+                    <linearGradient id={photoBeamGradId} x1="0%" y1="0%" x2="100%" y2="0%">
+                      {isEv ? (
+                        <>
+                          <stop offset="0%" stopColor="#0D69AD" />
+                          <stop offset="50%" stopColor="#00D4FF" />
+                          <stop offset="100%" stopColor="#22C55E" />
+                        </>
+                      ) : (
+                        <>
+                          <stop offset="0%" stopColor="#5D7A2F" />
+                          <stop offset="50%" stopColor="#F5B700" />
+                          <stop offset="100%" stopColor="#38BDF8" />
+                        </>
+                      )}
+                    </linearGradient>
+                  </defs>
+                  <rect
+                    x="1"
+                    y="1"
+                    rx="11"
+                    ry="11"
+                    pathLength={100}
+                    fill="none"
+                    stroke={`url(#${photoBeamGradId})`}
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)' }}
+                    className="viya-border-beam-photo opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                </svg>
+              )}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 rounded-[inherit] ${activeGradient} opacity-0 transition-opacity duration-300 group-hover:opacity-85 group-focus-visible:opacity-90 group-active:opacity-100`}
+              />
+              <div className="relative z-10 h-44 sm:h-48 lg:h-[210px] xl:h-[222px] w-full overflow-hidden rounded-[10px] bg-[#182D46] ring-1 ring-inset ring-white/25">
             <motion.div
               initial={
                 prefersReduced
@@ -912,8 +1151,9 @@ function DivisionShowcaseCard({
                 {card.mediaBadgeText}
               </span>
             </motion.div>
+              </div>
+            </div>
           </div>
-        </div>
 
         <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-7">
           <motion.div
@@ -982,11 +1222,12 @@ function DivisionShowcaseCard({
               />
               <span className="relative">{card.ctaLabel}</span>
               <ArrowRight
-                className="relative h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5"
+                className="relative h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-active:translate-x-1.5"
                 aria-hidden="true"
               />
             </motion.span>
           </motion.div>
+        </div>
         </div>
       </Link>
     </motion.div>
