@@ -101,7 +101,7 @@ export function StaggerGroup({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.14 }}
+      viewport={{ once: true, amount: 'some' }}
       variants={{
         hidden: {},
         visible: {
@@ -306,7 +306,7 @@ export function EnergyDividerLine({
     <motion.div
       initial={{ scaleX: 0, opacity: 0 }}
       whileInView={{ scaleX: 1, opacity: 1 }}
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.85, ease: VIYA_EASE }}
       style={{ transformOrigin: variant === 'solar' ? 'right center' : 'left center' }}
       className={`h-px w-full bg-gradient-to-r ${gradient} ${className}`}
